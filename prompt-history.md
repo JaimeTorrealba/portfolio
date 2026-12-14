@@ -107,3 +107,7 @@
 3. Too much; let's go with 200.
 4. On the Content card, make the whole item the link, not only the text.
 5. Push Security still says "Present"; it should say October 2026.
+
+## node-tar Dependabot advisory (GHSA-343g-5v7x-x325) — 2026-12-14 19:23
+
+1. GitHub is reporting an issue: node-tar uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS (https://github.com/advisories/GHSA-343g-5v7x-x325).
