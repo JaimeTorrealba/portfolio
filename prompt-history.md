@@ -111,3 +111,5 @@
 ## node-tar Dependabot advisory (GHSA-343g-5v7x-x325) — 2026-12-14 19:23
 
 1. GitHub is reporting an issue: node-tar uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS (https://github.com/advisories/GHSA-343g-5v7x-x325).
+2. Can you see my Dependabot dashboard (https://github.com/JaimeTorrealba/portfolio/security/dependabot)? It looks like this repo has a lot of vulnerabilities; why, if it is just a portfolio?
+3. Do it (update Nuxt to 4.7.1 and add pnpm overrides for the remaining flagged packages).
