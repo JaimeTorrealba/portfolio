@@ -127,3 +127,8 @@
 5. Nope, it doesn't work; revert those changes. Let's try option 3.
 6. Almost, but the last 2 items (the ones we added) look animated differently than the others; they are still there when the card opens.
 7. No, they still look glitchy and jaggy. When I click to open the card the older items disappear, but the 2 new items (Creative lab and Demos) remain for a little while. Why do they animate differently? They should be the same objects.
+
+## Digital garden at /garden: router, 404, Nuxt Content, i18n (grill-me) — 2026-12-18 15:00
+
+1. /grill-me: create our digital garden on this repo as another page at `/garden`, so set up the router. Needs: a 404 (as simple as possible); keep our UI library if we have one, otherwise a ticket to choose and set one up; for now the garden is a list of links to the entries (the 3D garden scene is out of scope); Nuxt Content or similar (notes are written in .md); a beautiful transition between the two screens (details when we build that ticket); UK English by default plus Spanish through a lang button at the top of the page (position and styles later), choice kept in localStorage, both copies of each note provided; change the "Content" entry on the index to "Garden", a link to this page.
+2. Create a ticket "design 404"; ask for details when the ticket is picked up.

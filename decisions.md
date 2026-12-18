@@ -14,3 +14,95 @@
 ### Which fix to try for the card/menu overlap (replaces the "Option 2 only" entry above)
 **Answer:** Revert the faster menu exit; try option 3: the card waits for a delay calculated from the menu's exit timing and the number of menu items
 **Why:** Option 2 alone didn't fix the overlap
+
+## Digital garden at /garden: router, 404, Nuxt Content, i18n (grill-me) — 2026-12-18 15:00
+
+### What the garden is and who it's for
+**Answer:** Take inspiration from https://maggieappleton.com/garden; similar to a blog
+
+### What happens to the Content card's talks/podcasts
+**Answer:** Delete the card, keep the data in profile.js
+**Notes:** All that data is going to be an entry on the garden
+
+### Does each entry get its own page in v1
+**Answer:** Yes, /garden/<slug>
+
+### Where the notes are written
+**Answer:** External source
+**Notes:** I'll copy/paste them here when the structure is ready
+
+### Markdown flavour of the notes
+**Answer:** Notion / other export
+**Notes:** Notion
+
+### Content engine
+**Answer:** Nuxt Content v3
+
+### How far the lang button reaches
+**Answer:** Garden only (list, note pages, their UI strings, the 404); button on garden pages only
+
+### URL strategy for Spanish
+**Answer:** One URL + localStorage; Spanish isn't indexed in v1
+
+### Entry types in v1
+**Answer:** Notes, Posts, Talk, Podcast, Others (Others includes Course and OSS)
+
+### Where the talks/podcasts/course/OSS data lives in v1
+**Answer:** Move to content/ as garden entries; profile.js keeps its copy for the SEO layer and llms.txt for now; a follow-up ticket unifies them
+
+### Growth stages and planted/tended dates
+**Answer:** Neither yet
+**Notes:** We will create our own algorithm later, out of the scope of this session
+
+### Filters on the list
+**Answer:** No filters for now
+
+### What makes an entry a Post rather than a Note
+**Answer:** Posts are notes published on other, external sources. A Post is closer to a Podcast: the garden entry is data plus a link to the actual resource
+
+### Course and OSS under Others
+**Answer:** Keep the kind visible (type other + kind course | oss; the badge shows "Course" / "Open source")
+
+### Date, drafts and tags in frontmatter
+**Answer:** No sort; out of the scope
+
+### Pairing the English and Spanish copies
+**Answer:** All entries in my garden will have Spanish, but the resource an entry points to is only in one language (e.g. a talk only in English). In that case the Spanish entry says so
+
+### Name for entries that link out (glossary)
+**Answer:** Pointer
+
+### Router setup and the home page
+**Answer:** Yes, as described: app.vue becomes <NuxtPage />, home moves to pages/index.vue, leaving / unmounts the scene, no loader on /garden, scene persistence left to the transition ticket
+
+### The 404
+**Answer:** Yes: one error.vue for unknown URLs and slugs, links to / and /garden, current fonts and colours, translated
+
+### Getting Notion exports into shape
+**Answer:** I tidy them by hand (YAML frontmatter, <slug>.md, images in public/garden/<slug>/); v1 documents the expected shape
+
+### UI library and transition tickets
+**Answer:** Yes, both as standalone tickets (UI library choice blocks nothing; transition blocked by the router, needs my input)
+
+### Garden SEO in v1
+**Answer:** Prerender + title/description/canonical + sitemap in v1; llms.txt later
+**Notes:** Don't forget a ticket for llms.txt and the Markdown twins later
+
+### Lang button behaviour
+**Answer:** Plain EN / ES toggle at the top of garden pages; first visit UK English, no browser detection; localStorage; <html lang> en-GB / es; UK spelling
+
+### ADR for one URL + client-side language
+**Answer:** Yes, write it
+**ADR:** [docs/adr/0001-garden-language-chosen-client-side.md](docs/adr/0001-garden-language-chosen-client-side.md)
+
+### English flash for returning Spanish readers
+**Answer:** Hide until resolved: an inline <head> script reads localStorage before first paint; if Spanish, garden content stays hidden until the Spanish copy renders
+
+### Shared understanding of the garden v1
+**Answer:** Yes, shared understanding
+
+### Feature name
+**Answer:** Digital garden (slug digital-garden)
+
+### Ticket breakdown for Digital garden
+**Answer:** Approve the 9 tickets as shown, write the files
