@@ -113,3 +113,17 @@
 1. GitHub is reporting an issue: node-tar uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS (https://github.com/advisories/GHSA-343g-5v7x-x325).
 2. Can you see my Dependabot dashboard (https://github.com/JaimeTorrealba/portfolio/security/dependabot)? It looks like this repo has a lot of vulnerabilities; why, if it is just a portfolio?
 3. Do it (update Nuxt to 4.7.1 and add pnpm overrides for the remaining flagged packages).
+
+## Separate the field smoke from the sky clouds — 2026-12-18 14:06
+
+1. The smoke on the field merges with the background clouds, probably because they are the same colour. How can we make them different?
+
+## Menu: hide Projects, add Creative lab and Demos external links — 2026-12-18 14:10
+
+1. On the initial menu links, hide Projects for now (only comment it) and add 2 new items: Creative labs, a direct link to my creative lab https://lab.jaimetorrealba.com/ (remove it from the links on the About card), and Demos: https://demos.jaimetorrealba.com/. Both new items have to come with a Lucide icon that indicates an external link.
+2. "Creative lab" is not plural; small typo, remove the ending "s".
+3. Animation problem: when a card opens it appears fast, and the menu items have not disappeared yet, so they are still visible when the card first appears. How would you solve it?
+4. Let's try option 2 (faster menu exit) to see if it works.
+5. Nope, it doesn't work; revert those changes. Let's try option 3.
+6. Almost, but the last 2 items (the ones we added) look animated differently than the others; they are still there when the card opens.
+7. No, they still look glitchy and jaggy. When I click to open the card the older items disappear, but the 2 new items (Creative lab and Demos) remain for a little while. Why do they animate differently? They should be the same objects.

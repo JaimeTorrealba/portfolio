@@ -7,6 +7,7 @@ import {
   animateCardOut,
   animateMenuButtonIn,
   animateMenuButtonOut,
+  getMenuExitTime,
 } from "@/utils/menuTransitions.js";
 import { keepFocusInside } from "@/utils/focusTrap.js";
 import { registerCardEdgePane } from "@/utils/cardEdge.js";
@@ -20,6 +21,7 @@ import AboutMeCard from "@/components/cards/AboutMeCard.vue";
 import ContentCard from "@/components/cards/ContentCard.vue";
 import ExperienceCard from "@/components/cards/ExperienceCard.vue";
 import MenuButton from "@/components/common/MenuButton.vue";
+import { sites } from "#shared/profile";
 
 const store = useMainStore();
 const showAboutMeCard = ref(false);
@@ -42,6 +44,7 @@ const cardVisibility = {
 const aboutBtnRef = ref(null);
 const contentBtnRef = ref(null);
 const experienceBtnRef = ref(null);
+const menuGroupRef = ref(null);
 const menuButtonRefs = {
   about: aboutBtnRef,
   content: contentBtnRef,
@@ -84,7 +87,9 @@ const onEnter = (el, done) => {
   if (isUISoundOn()) playCardOpenSound();
   // The close button is the red button in CardFrame.vue's footer.
   el.querySelector(".card-frame__footer .cf-btn")?.focus({ preventScroll: true });
-  animateCardIn(el, done);
+  // The buttons are still in the DOM here, playing their leave animation.
+  const menuButtonCount = menuGroupRef.value?.$el.querySelectorAll(".menu-btn").length ?? 0;
+  animateCardIn(el, done, getMenuExitTime(menuButtonCount));
 };
 
 const onLeave = (el, done) => {
@@ -108,6 +113,7 @@ const onLeave = (el, done) => {
   </Transition>
 
   <TransitionGroup
+    ref="menuGroupRef"
     :css="false"
     @enter="animateMenuButtonIn"
     @leave="animateMenuButtonOut"
@@ -144,6 +150,7 @@ const onLeave = (el, done) => {
     >
       Experience
     </MenuButton>
+    <!-- Hidden for now; brings the struck-through "Work in progress" entry back.
     <MenuButton
       v-if="showMenuButtons"
       key="projects"
@@ -152,6 +159,25 @@ const onLeave = (el, done) => {
       work-in-progress
     >
       Projects
+    </MenuButton>
+    -->
+    <MenuButton
+      v-if="showMenuButtons"
+      key="lab"
+      @pointerenter="playHoverSoundOnMouseEnter"
+      data-index="3"
+      :external-href="sites.lab.url"
+    >
+      {{ sites.lab.label }}
+    </MenuButton>
+    <MenuButton
+      v-if="showMenuButtons"
+      key="demos"
+      @pointerenter="playHoverSoundOnMouseEnter"
+      data-index="4"
+      :external-href="sites.demos.url"
+    >
+      {{ sites.demos.label }}
     </MenuButton>
   </TransitionGroup>
 </template>

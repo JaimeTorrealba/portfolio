@@ -10,7 +10,6 @@ import Github from "@/assets/icons/RRSS/Github.vue";
 import Linkedin from "@/assets/icons/RRSS/Linkedin.vue";
 import Codepen from "@/assets/icons/RRSS/Codepen.vue";
 import BlueSky from "@/assets/icons/RRSS/Bluesky.vue";
-import Lab from "@/assets/icons/RRSS/Lab.vue";
 import { person, socials } from "#shared/profile";
 
 const store = useMainStore();
@@ -47,7 +46,6 @@ const showTooltipTwitter = ref(false);
 const showTooltipGithub = ref(false);
 const showTooltipLinkedin = ref(false);
 const showTooltipCodepen = ref(false);
-const showTooltipLab = ref(false);
 </script>
 <template>
   <section ref="rrssRef" class="icon-containers">
@@ -138,23 +136,6 @@ const showTooltipLab = ref(false);
           </div>
         </a>
       </Tooltip>
-      <Tooltip text="Lab" :show="showTooltipLab" anchor="bottom center">
-        <a
-          :href="socials.lab.url"
-          target="_blank"
-          rel="me noopener noreferrer"
-          :aria-label="`${person.name} on ${socials.lab.label}`"
-          @pointerenter="playHoverSoundOnMouseEnter"
-          @mouseenter="showTooltipLab = true"
-          @mouseleave="showTooltipLab = false"
-          @focus="showTooltipLab = true"
-          @blur="showTooltipLab = false"
-        >
-          <div class="icon-container icon-centered">
-            <Lab />
-          </div>
-        </a>
-      </Tooltip>
     </div>
   </section>
 </template>
@@ -164,10 +145,6 @@ const showTooltipLab = ref(false);
   max-width: 600px;
   margin: 0 auto;
   overflow: hidden;
-}
-.icon-centered {
-  display: grid;
-  place-items: center;
 }
 
 .rrss-container {

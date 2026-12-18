@@ -1,7 +1,7 @@
 <script setup>
 import { defineAsyncComponent } from "vue";
 import { useHead, useSeoMeta } from "#imports";
-import { site, person, socials, experiences } from "#shared/profile";
+import { site, person, socials, sites, experiences } from "#shared/profile";
 import AccessibleContent from "@/components/AccessibleContent.vue";
 import LoadingScreen from "@/components/common/LoadingScreen.vue";
 import SoundToggle from "@/components/SoundToggle.vue";
@@ -18,7 +18,7 @@ const TheExperience = defineAsyncComponent(() =>
 
 const pageUrl = `${site.url}/`;
 const imageUrl = `${site.url}${site.image.path}`;
-const sameAs = Object.values(socials).map((social) => social.url);
+const sameAs = [...Object.values(socials), ...Object.values(sites)].map((link) => link.url);
 
 useSeoMeta({
   title: site.title,

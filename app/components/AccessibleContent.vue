@@ -2,6 +2,7 @@
 import {
   person,
   socials,
+  sites,
   experiences,
   content,
   contentTypeLabels,
@@ -24,7 +25,14 @@ import {
       <ul>
         <li v-for="social in socials" :key="social.url">
           <a :href="social.url" rel="me" tabindex="-1">{{ social.label }}</a>
-          <template v-if="social.description"> — {{ social.description }}</template>
+        </li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Other sites">
+      <ul>
+        <li v-for="item in sites" :key="item.url">
+          <a :href="item.url" tabindex="-1">{{ item.label }}</a> — {{ item.description }}
         </li>
       </ul>
     </nav>

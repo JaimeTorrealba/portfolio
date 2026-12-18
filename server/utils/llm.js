@@ -8,6 +8,7 @@ import {
   site,
   person,
   socials,
+  sites,
   experiences,
   content,
   contentTypeLabels,
@@ -15,7 +16,7 @@ import {
 } from '#shared/profile'
 
 const pageUrl = `${site.url}/`
-const { lab, ...profiles } = socials
+const siteLink = item => `- [${item.label}](${item.url}): ${item.description}`
 
 const typeLabel = item => contentTypeLabels[item.type] ?? item.type
 const languageNote = item => (item.lang ? ` (in ${languageNames[item.lang]})` : '')
@@ -38,14 +39,14 @@ export const buildLlmsTxt = () =>
   join([
     `# ${person.name}`,
     `> ${person.bio[0]} Currently ${currentRolesText}.`,
-    `${site.url.replace('https://', '')} is a single-page portfolio shown as an interactive, real-time 3D night scene. All of its text lives in three cards opened from the menu: "About me", "Content" and "Experience". The files below carry the same information as plain text.`,
+    `${site.url.replace('https://', '')} is a single-page portfolio shown as an interactive, real-time 3D night scene. All of its text lives in three cards opened from the menu: "About me", "Content" and "Experience". The menu also links to Jaime's other sites: "${sites.lab.label}" and "${sites.demos.label}". The files below carry the same information as plain text.`,
     `## Pages
 
 - [Home page as Markdown](${site.url}/index.md): every piece of text on the home screen, in reading order, with what each element does.
 - [Full profile](${site.url}/llms-full.txt): bio, work history, talks, podcasts, courses, open source, profiles and FAQ in one file.`,
     `## Profiles
 
-${Object.values(profiles)
+${Object.values(socials)
   .map(social => `- [${social.label}](${social.url})`)
   .join('\n')}`,
     `## Talks and podcasts
@@ -56,7 +57,7 @@ ${ofType('Talk', 'Podcast').map(contentLink).join('\n')}`,
 ${ofType('Course', 'OSS', 'game').map(contentLink).join('\n')}`,
     `## Optional
 
-- [${lab.label}](${lab.url}): ${lab.description}`,
+${Object.values(sites).map(siteLink).join('\n')}`,
   ])
 
 export const buildLlmsFullTxt = () => {
@@ -100,7 +101,7 @@ export const buildLlmsFullTxt = () => {
     ],
     [
       `How can I contact ${person.name}?`,
-      `Through any of these profiles: ${Object.values(profiles)
+      `Through any of these profiles: ${Object.values(socials)
         .map(social => `${social.label} (${social.url})`)
         .join(', ')}.`,
     ],
@@ -144,7 +145,7 @@ ${content
   .join('\n\n')}`,
     `## Profiles and contact
 
-${Object.values(socials)
+${[...Object.values(socials), ...Object.values(sites)]
   .map(social => `- ${social.label}: ${social.url}${social.description ? ` (${social.description})` : ''}`)
   .join('\n')}`,
     `## About this website
@@ -152,7 +153,7 @@ ${Object.values(socials)
 - Built with Nuxt (Vue.js), prerendered as static HTML and hosted on Netlify.
 - The home screen is a real-time 3D scene made with TresJS and Three.js (WebGPU renderer with TSL node materials): a first-person walk at night down a lane between two stands of wind-blown grass, with trees passing by, drifting mist, fireflies, a moon, a cloudy sky and fog. A spotlight follows the pointer, the camera sways with a walking gait, and depth of field and film grain are applied in post-processing.
 - The scene adapts its detail to the visitor's GPU, and respects the reduced-motion preference: the scene stops animating, text animations are skipped and the footsteps sound is disabled.
-- The page's text lives in three cards opened from the menu (About me, Content, Experience); see ${site.url}/index.md for all of it in reading order.`,
+- The page's text lives in three cards opened from the menu (About me, Content, Experience), which also links to ${sites.lab.label} and ${sites.demos.label}; see ${site.url}/index.md for all of it in reading order.`,
     `## Frequently asked questions
 
 ${faq.map(([question, answer]) => `### ${question}\n\n${answer}`).join('\n\n')}`,
@@ -173,7 +174,7 @@ language: ${site.language}
     `> Markdown version of ${pageUrl}, the portfolio of ${person.name}. It lists every piece of text on the home screen in reading order and explains what each element is. Full profile: ${site.url}/llms-full.txt.`,
     `## How the page works
 
-The home screen is not a scrolling page. It is a full-screen, real-time 3D night scene: a first-person walk down a lane between tall grass, with trees passing by, mist, fireflies, a moon and a cloudy sky. A loading screen is shown while the scene loads. Then three menu buttons appear at the bottom centre. Each opens a glass card over the scene, and the card's close button (×, top-left corner) closes it and brings the menu back. A round sound button in the top-right corner plays or mutes a looping footsteps sound; it is hidden when the visitor prefers reduced motion.`,
+The home screen is not a scrolling page. It is a full-screen, real-time 3D night scene: a first-person walk down a lane between tall grass, with trees passing by, mist, fireflies, a moon and a cloudy sky. A loading screen is shown while the scene loads. Then the menu appears at the bottom centre: three buttons and two external links. Each button opens a glass card over the scene, and the card's close button (×, top-left corner) closes it and brings the menu back. A round sound button in the top-right corner plays or mutes a looping footsteps sound; it is hidden when the visitor prefers reduced motion.`,
     `## Loading screen
 
 A dark screen with a small emblem in the centre, surrounded by three rings of slowly rotating text:
@@ -186,6 +187,9 @@ A dark screen with a small emblem in the centre, surrounded by three rings of sl
 - **About me**: opens the About me card.
 - **Content**: opens the Content card (talks, podcasts, courses, open source and games).
 - **Experience**: opens the Experience card (work history).
+${Object.values(sites)
+  .map(item => `- **${item.label}** (external-link icon): opens [${item.url}](${item.url}) in a new tab. ${item.description}`)
+  .join('\n')}
 - Sound button (icon only): labelled "Unmute" while muted and "Mute" while the footsteps play.`,
     `## About me card
 

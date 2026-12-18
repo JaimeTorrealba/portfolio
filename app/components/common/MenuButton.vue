@@ -1,12 +1,22 @@
 <script setup>
 import { ref } from "vue";
+import ExternalLinkIcon from "@/assets/icons/ExternalLink.vue";
 
 // The text button used by the menu and the sound choice screen, so one style and one
 // hover state cover both. Their containers carry the menu-btn-group class (see below).
+//
+// Keep HTML comments out of the template's top level. Vue keeps them in dev, so the root
+// becomes comment + element, and <TransitionGroup> in theMenu.vue then removes the
+// button at once instead of playing its leave animation (production strips comments,
+// so it only shows in dev).
 defineProps({
   // A menu entry that exists but has nothing to open yet: struck through, with a
-  // "Work in progress" tooltip on hover or focus.
+  // "Work in progress" tooltip on hover or focus. Marked aria-disabled rather than
+  // disabled, so the button stays focusable and keyboard users can read the tooltip.
   workInProgress: { type: Boolean, default: false },
+  // Turns the entry into a link to another site: opens in a new tab, with an
+  // external-link icon after the label.
+  externalHref: { type: String, default: "" },
 });
 
 const buttonRef = ref(null);
@@ -16,9 +26,22 @@ defineExpose({ focus: () => buttonRef.value?.focus() });
 </script>
 
 <template>
-  <!-- aria-disabled rather than disabled: the button stays focusable, so keyboard
-       users can reach it and read the tooltip. -->
+  <a
+    v-if="externalHref"
+    ref="buttonRef"
+    class="menu-btn"
+    :href="externalHref"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <span class="menu-btn__label">
+      <slot />
+      <ExternalLinkIcon class="menu-btn__external-icon" />
+    </span>
+    <span class="visually-hidden">(opens in a new tab)</span>
+  </a>
   <button
+    v-else
     ref="buttonRef"
     class="menu-btn"
     :class="{ 'menu-btn--wip': workInProgress }"
@@ -46,6 +69,18 @@ defineExpose({ focus: () => buttonRef.value?.focus() });
   /* The labels sit straight on the scene, which brightens under the moon and the
      spotlight; a soft dark halo keeps them readable wherever they land. */
   text-shadow: 0 0 0.75rem rgb(0 0 0 / 0.85), 0 1px 2px rgb(0 0 0 / 0.9);
+  /* The link variant is an <a>: centre it like the buttons beside it. */
+  text-align: center;
+}
+
+/* Inside the label so it scales with it on hover. text-shadow does not reach SVGs, so
+   the same dark halo is drawn with a drop-shadow. */
+.menu-btn__external-icon {
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 0.25em;
+  vertical-align: 0.15em;
+  filter: drop-shadow(0 0 0.375rem rgb(0 0 0 / 0.85));
 }
 
 /* The hover scale goes on the label, not the button: GSAP animates the button's

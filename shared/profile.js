@@ -55,10 +55,19 @@ export const socials = {
   github: { label: 'GitHub', url: 'https://github.com/JaimeTorrealba' },
   linkedin: { label: 'LinkedIn', url: 'https://www.linkedin.com/in/jaime-torrealba-cordova/' },
   codepen: { label: 'CodePen', url: 'https://codepen.io/jaime_torrealba' },
+}
+
+// Jaime's own sites, linked straight from the menu (theMenu.vue); each opens in a new tab.
+export const sites = {
   lab: {
-    label: 'Lab',
+    label: 'Creative lab',
     url: 'https://lab.jaimetorrealba.com/',
     description: 'Creative lab of standalone 3D, shader and animation demos.',
+  },
+  demos: {
+    label: 'Demos',
+    url: 'https://demos.jaimetorrealba.com/',
+    description: 'Collection of demos.',
   },
 }
 

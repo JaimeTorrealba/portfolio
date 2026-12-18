@@ -4,7 +4,17 @@ import { prefersReducedMotion } from '@/utils/motion.js'
 // JS transition hooks for theMenu.vue: the cards (<Transition>) and the menu buttons
 // (<TransitionGroup>, staggered through each button's data-index).
 
-export const animateCardIn = (el, done) => {
+const MENU_BUTTON_EXIT_DURATION = 0.2
+const MENU_BUTTON_EXIT_STAGGER = 0.06
+
+// Seconds until the last of `buttonCount` menu buttons has finished animateMenuButtonOut.
+// The card waits this long, so adding or removing menu entries keeps the two in sequence.
+export const getMenuExitTime = buttonCount =>
+  Math.max(buttonCount - 1, 0) * MENU_BUTTON_EXIT_STAGGER + MENU_BUTTON_EXIT_DURATION
+
+// `delay` is the menu's exit time (see getMenuExitTime). The card starts invisible, and
+// fromTo applies that state at once, so it stays hidden while the buttons leave.
+export const animateCardIn = (el, done, delay = 0) => {
   if (prefersReducedMotion()) {
     done()
     return
@@ -15,15 +25,17 @@ export const animateCardIn = (el, done) => {
   el.style.willChange = 'transform'
   gsap.fromTo(
     el,
-    { scale: 0.88, y: 48 },
+    { scale: 0.88, y: 48, opacity: 0 },
     {
       scale: 1,
       y: 0,
+      opacity: 1,
       duration: 0.65,
+      delay,
       ease: 'power3.out',
       // Hand positioning back to the stylesheet. GSAP's inline transform would pin the
       // card to the breakpoint it opened in, and it would sit wrong after a resize or zoom.
-      clearProps: 'transform',
+      clearProps: 'transform,opacity',
       onComplete: () => {
         el.style.willChange = ''
         done()
@@ -81,8 +93,8 @@ export const animateMenuButtonOut = (el, done) => {
     opacity: 0,
     scale: 0.85,
     y: 16,
-    duration: 0.2,
-    delay: index * 0.06,
+    duration: MENU_BUTTON_EXIT_DURATION,
+    delay: index * MENU_BUTTON_EXIT_STAGGER,
     ease: 'power2.in',
     onComplete: done,
   })
