@@ -1,0 +1,85 @@
+<script setup>
+import { computed } from "vue";
+import { NuxtLink } from "#components";
+import { getPointerBadgeLabel, isPointer } from "#shared/garden";
+import ExternalLinkIcon from "@/assets/icons/ExternalLink.vue";
+
+// One Entry in the Garden list. A Note links to its own page; a Pointer opens its
+// Resource in a new tab and carries a badge with its type (or its Kind, for an Other).
+const props = defineProps({
+  gardenEntry: { type: Object, required: true },
+});
+
+const isPointerEntry = computed(() => isPointer(props.gardenEntry));
+
+const entryLinkTag = computed(() => (isPointerEntry.value ? "a" : NuxtLink));
+const entryLinkAttributes = computed(() =>
+  isPointerEntry.value
+    ? { href: props.gardenEntry.url, target: "_blank", rel: "noopener noreferrer" }
+    : { to: props.gardenEntry.path }
+);
+</script>
+
+<template>
+  <li>
+    <component :is="entryLinkTag" v-bind="entryLinkAttributes" class="garden-list-entry">
+      <div class="garden-list-entry__heading">
+        <h2 class="garden-list-entry__title">
+          {{ gardenEntry.title
+          }}<ExternalLinkIcon v-if="isPointerEntry" class="garden-list-entry__external-icon" />
+        </h2>
+        <span v-if="isPointerEntry" class="garden-list-entry__badge">
+          {{ getPointerBadgeLabel(gardenEntry) }}
+        </span>
+      </div>
+      <p class="garden-list-entry__description">{{ gardenEntry.description }}</p>
+      <span v-if="isPointerEntry" class="visually-hidden">(opens in a new tab)</span>
+    </component>
+  </li>
+</template>
+
+<style scoped>
+.garden-list-entry {
+  display: block;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.garden-list-entry__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+}
+
+.garden-list-entry__title {
+  min-width: 0;
+  font-size: 1.35rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+
+/* Sized to the text, like the external-link icon in the home menu (MenuButton.vue). */
+.garden-list-entry__external-icon {
+  width: 0.55em;
+  height: 0.55em;
+  margin-left: 0.3em;
+  vertical-align: 0.15em;
+}
+
+.garden-list-entry__badge {
+  flex-shrink: 0;
+  padding: 0.15em 0.6em;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.garden-list-entry__description {
+  opacity: 0.75;
+}
+</style>

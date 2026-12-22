@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { defineNuxtConfig } from 'nuxt/config'
+import { rejectIncompleteGardenEntry } from './content.schema.js'
 
 const GA_ID = 'G-LFGTZQVZEG'
 
@@ -7,7 +8,19 @@ const GA_ID = 'G-LFGTZQVZEG'
 export default defineNuxtConfig({
   compatibilityDate: '2026-09-27',
 
-  modules: ['@pinia/nuxt'],
+  modules: ['@pinia/nuxt', '@nuxt/content'],
+
+  content: {
+    experimental: {
+      // Node's built-in SQLite (Node 22.5+; Netlify builds on 24). Otherwise Nuxt Content
+      // falls back to better-sqlite3, a native addon whose build script pnpm blocks here.
+      sqliteConnector: 'native',
+    },
+  },
+
+  hooks: {
+    'content:file:afterParse': rejectIncompleteGardenEntry,
+  },
 
   css: ['~/assets/style/main.css'],
 
@@ -49,9 +62,11 @@ gtag('config', '${GA_ID}')`,
       },
     ],
     prerender: {
-      // `/` is prerendered by default. These are the server routes in server/routes/, which
-      // nothing links to with an <a>, so the prerender crawler would never find them.
-      routes: ['/sitemap.xml', '/llms.txt', '/llms-full.txt', '/index.md', '/index.html.md'],
+      // `/` is prerendered by default. The server routes in server/routes/ have no <a>
+      // pointing at them, so the prerender crawler would never find them. `/garden` is
+      // listed too: the home menu's link to it only renders in the browser, so the
+      // prerendered `/` has no <a> to it. The crawler reaches every Note from its list.
+      routes: ['/sitemap.xml', '/llms.txt', '/llms-full.txt', '/index.md', '/index.html.md', '/garden'],
     },
   },
 })

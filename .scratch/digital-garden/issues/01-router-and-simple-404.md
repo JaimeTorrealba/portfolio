@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Visiting `/` looks and behaves exactly as before: loader, sound prompt, menu, cards, scene, sounds, focus handling
 - [ ] The home page's head (title, meta, canonical, Markdown alternate, `rel="me"`, JSON-LD, noscript fallback) is unchanged in the generated HTML
@@ -15,3 +15,13 @@
 - [ ] Leaving `/` unmounts the scene; coming back plays the loader again but does not show the sound prompt a second time in the same session
 
 **Visual:** [01 Router and simple 404](01-router-and-simple-404.html)
+
+## Comments
+
+**2026-12-19** — Built the router: the home page moved from the app shell to `pages/index.vue` (its head moved, unchanged, into `useHomePageHead`), and a plain `error.vue` shows "Page not found" with links to `/` and `/garden`. Leaving `/` resets the loader state (the sound choice is kept) and stops the home audio.
+
+- Files: `app/app.vue`, `app/pages/index.vue` (was `app/app.vue`), `app/composables/useHomePageHead.js`, `app/error.vue`, `app/stores/index.js` (`resetSceneReveal`), `app/components/SoundToggle.vue` (pause audio and drop the pending first-click listener on unmount), `app/components/webgl/theExperience.vue` (cancel the reveal frames on unmount).
+- Not checked by me: the visual and generated-HTML boxes above (no dev, build or generate was run). Needs a visual pass and a `nuxt generate` diff of `dist/index.html`.
+- Follow-ups:
+  - `404.html` is still Nuxt's SPA shell, so "Page not found" only shows once JS runs (Netlify still sends the 404 status). `experimental.prerenderErrorPages` would SSR it, but the prerender crawler would then follow the `/garden` link and fail the build until ticket 02 lands. Revisit in ticket 10 (design 404).
+  - `#debug` only: `theExperience.vue` adds its Motion/Performance folders to the global Tweakpane on every mount, so each return to `/` duplicates them.

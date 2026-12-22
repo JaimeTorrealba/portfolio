@@ -132,3 +132,12 @@
 
 1. /grill-me: create our digital garden on this repo as another page at `/garden`, so set up the router. Needs: a 404 (as simple as possible); keep our UI library if we have one, otherwise a ticket to choose and set one up; for now the garden is a list of links to the entries (the 3D garden scene is out of scope); Nuxt Content or similar (notes are written in .md); a beautiful transition between the two screens (details when we build that ticket); UK English by default plus Spanish through a lang button at the top of the page (position and styles later), choice kept in localStorage, both copies of each note provided; change the "Content" entry on the index to "Garden", a link to this page.
 2. Create a ticket "design 404"; ask for details when the ticket is picked up.
+
+## Build tickets 01–04: router, 404, garden pages, home menu entry, Pointers — 2026-12-19 10:00
+
+1. /build-ticket 01
+2. Those follow-ups are ok. /build-ticket 02
+3. Define a rejected entry?
+4. /build-ticket 03
+5. /build-ticket 04 (2026-12-22)
+6. /verify

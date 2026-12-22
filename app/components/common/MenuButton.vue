@@ -17,6 +17,9 @@ defineProps({
   // Turns the entry into a link to another site: opens in a new tab, with an
   // external-link icon after the label.
   externalHref: { type: String, default: "" },
+  // Turns the entry into a link to another page of this site (e.g. /garden): same tab,
+  // no icon, client-side navigation.
+  internalHref: { type: String, default: "" },
 });
 
 const buttonRef = ref(null);
@@ -40,6 +43,9 @@ defineExpose({ focus: () => buttonRef.value?.focus() });
     </span>
     <span class="visually-hidden">(opens in a new tab)</span>
   </a>
+  <NuxtLink v-else-if="internalHref" class="menu-btn" :to="internalHref">
+    <span class="menu-btn__label"><slot /></span>
+  </NuxtLink>
   <button
     v-else
     ref="buttonRef"

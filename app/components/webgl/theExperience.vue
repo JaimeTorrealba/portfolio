@@ -54,16 +54,19 @@ watch(cameraRef, (camera) => {
 // instead, so it stays correct even if one of them is tier-gated off.
 let pendingScenes = 3;
 let loaderFallback = null;
+// Kept so unmount can cancel it: leaving `/` in those two frames must not mark the next
+// visit's scene as loaded (the store resets finishLoading when the page unmounts).
+let revealFrame = null;
 
 const onSceneChildResolve = () => {
   if (--pendingScenes > 0) return;
   // Let a frame actually paint before tearing the loader down, otherwise the reveal
   // lands on an empty canvas.
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
+  revealFrame = requestAnimationFrame(() => {
+    revealFrame = requestAnimationFrame(() => {
       store.finishLoading = true;
-    })
-  );
+    });
+  });
 };
 
 watch(
@@ -73,7 +76,10 @@ watch(
   }
 );
 
-onUnmounted(() => clearTimeout(loaderFallback));
+onUnmounted(() => {
+  clearTimeout(loaderFallback);
+  cancelAnimationFrame(revealFrame);
+});
 
 const showDebug = ref(false);
 onMounted(() => {

@@ -33,6 +33,12 @@ export const useMainStore = defineStore('main', () => {
   // Set by LoadingScreen.vue near the end of its exit, so the menu enters as it clears
   // instead of while it is still on screen.
   const loaderAlmostGone = ref(false)
+  // Called when `/` unmounts (pages/index.vue). The next visit builds a new scene, so the
+  // loader plays again; soundPreference is left alone, so the choice is not asked twice.
+  const resetSceneReveal = () => {
+    finishLoading.value = false
+    loaderAlmostGone.value = false
+  }
 
   // null = use whatever detect-gpu reports. The #debug pane writes a tier here to see
   // how the scene builds itself for another class of GPU. Session-scoped, so closing
@@ -88,6 +94,7 @@ export const useMainStore = defineStore('main', () => {
   return {
     finishLoading, gpuTier, reducedMotion, followSystemMotion, resolveGPUTier,
     soundPreference, setSoundPreference, soundChosen, sceneRevealed, loaderAlmostGone,
+    resetSceneReveal,
     tierOverride, setTierOverride, activeTier, staticScene,
   }
 })

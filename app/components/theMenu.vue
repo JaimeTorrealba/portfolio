@@ -18,36 +18,29 @@ import {
   playCardCloseSound,
 } from "@/utils/uiSounds.js";
 import AboutMeCard from "@/components/cards/AboutMeCard.vue";
-import ContentCard from "@/components/cards/ContentCard.vue";
 import ExperienceCard from "@/components/cards/ExperienceCard.vue";
 import MenuButton from "@/components/common/MenuButton.vue";
 import { sites } from "#shared/profile";
 
 const store = useMainStore();
 const showAboutMeCard = ref(false);
-const showContentCard = ref(false);
 const showExperienceCard = ref(false);
-
-const showMenuButtons = computed(
-  () =>
-    store.loaderAlmostGone &&
-    !showAboutMeCard.value &&
-    !showContentCard.value &&
-    !showExperienceCard.value
-);
 
 const cardVisibility = {
   about: showAboutMeCard,
-  content: showContentCard,
   experience: showExperienceCard,
 };
+
+// The menu shows once the loader has cleared, and hides while any card is open.
+const isAnyCardOpen = computed(() =>
+  Object.values(cardVisibility).some((isCardVisible) => isCardVisible.value)
+);
+const showMenuButtons = computed(() => store.loaderAlmostGone && !isAnyCardOpen.value);
 const aboutBtnRef = ref(null);
-const contentBtnRef = ref(null);
 const experienceBtnRef = ref(null);
 const menuGroupRef = ref(null);
 const menuButtonRefs = {
   about: aboutBtnRef,
-  content: contentBtnRef,
   experience: experienceBtnRef,
 };
 
@@ -105,10 +98,6 @@ const onLeave = (el, done) => {
   </Transition>
 
   <Transition :css="false" @enter="onEnter" @leave="onLeave">
-    <ContentCard v-if="showContentCard" @close="showContentCard = false" />
-  </Transition>
-
-  <Transition :css="false" @enter="onEnter" @leave="onLeave">
     <ExperienceCard v-if="showExperienceCard" @close="showExperienceCard = false" />
   </Transition>
 
@@ -132,13 +121,12 @@ const onLeave = (el, done) => {
     </MenuButton>
     <MenuButton
       v-if="showMenuButtons"
-      key="content"
+      key="garden"
       @pointerenter="playHoverSoundOnMouseEnter"
       data-index="1"
-      ref="contentBtnRef"
-      @click="openCard('content')"
+      internal-href="/garden"
     >
-      Content
+      Garden
     </MenuButton>
     <MenuButton
       v-if="showMenuButtons"

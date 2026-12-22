@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { ref, onMounted, onUnmounted, watch } from "vue";
 import { useMainStore } from "@/stores";
 
 const store = useMainStore();
@@ -51,17 +51,25 @@ watch(() => store.soundPreference, (preference, previous) => {
   if (previous === null && preference === 'on') startWalkingAudio();
 }, { flush: 'sync' });
 
+const startAudioOnFirstClick = () => {
+  if (store.reducedMotion || store.soundPreference !== 'on') return;
+  startWalkingAudio();
+};
+
 onMounted(() => {
   // The loop is a walking sound: with the scene frozen there is nothing to be
   // walking through, so never arm the autoplay under reduced motion.
   if (store.reducedMotion) return;
-  // Only a reload with "on" already saved lands here: there was no click to play from,
-  // so wait for the first one.
+  // Only a reload (or a return to `/`) with "on" already saved lands here: there was no
+  // click to play from, so wait for the first one.
   if (store.soundPreference !== 'on') return;
-  document.addEventListener('pointerdown', () => {
-    if (store.reducedMotion || store.soundPreference !== 'on') return;
-    startWalkingAudio();
-  }, { once: true });
+  document.addEventListener('pointerdown', startAudioOnFirstClick, { once: true });
+});
+
+// The Audio objects are not in the DOM, so they would keep playing on other pages.
+onUnmounted(() => {
+  document.removeEventListener('pointerdown', startAudioOnFirstClick);
+  pauseAllAudio();
 });
 
 watch(() => store.reducedMotion, (reduce) => {

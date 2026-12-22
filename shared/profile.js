@@ -134,7 +134,8 @@ export const experiences = [
   },
 ]
 
-// Talks, podcasts, courses, open source and games, in the order of the Content card.
+// Talks, podcasts, courses, open source and games, in the order the old Content card listed
+// them. Still read by the hidden accessible layer, llms.txt and the Markdown twins.
 // `url: ''` means there is no public link; `lang` is set when the item is not in English.
 export const content = [
   {
@@ -197,8 +198,8 @@ export const content = [
   },
 ]
 
-// Readable names for `content[].type` and `content[].lang`, for text outside the cards
-// (the cards show the raw type as a badge).
+// Readable names for `content[].type` and `content[].lang`, for the hidden accessible
+// layer, llms.txt and the Markdown twins.
 export const contentTypeLabels = {
   Talk: 'Talk',
   Podcast: 'Podcast',

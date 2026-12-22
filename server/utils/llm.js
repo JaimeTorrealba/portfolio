@@ -39,7 +39,7 @@ export const buildLlmsTxt = () =>
   join([
     `# ${person.name}`,
     `> ${person.bio[0]} Currently ${currentRolesText}.`,
-    `${site.url.replace('https://', '')} is a single-page portfolio shown as an interactive, real-time 3D night scene. All of its text lives in three cards opened from the menu: "About me", "Content" and "Experience". The menu also links to Jaime's other sites: "${sites.lab.label}" and "${sites.demos.label}". The files below carry the same information as plain text.`,
+    `${site.url.replace('https://', '')} is a portfolio whose home screen is an interactive, real-time 3D night scene. Its text lives in two cards opened from the menu: "About me" and "Experience". The menu also links to the Garden (${site.url}/garden), Jaime's digital garden of notes and links to work published elsewhere, and to Jaime's other sites: "${sites.lab.label}" and "${sites.demos.label}". The files below carry the same information as plain text.`,
     `## Pages
 
 - [Home page as Markdown](${site.url}/index.md): every piece of text on the home screen, in reading order, with what each element does.
@@ -153,7 +153,7 @@ ${[...Object.values(socials), ...Object.values(sites)]
 - Built with Nuxt (Vue.js), prerendered as static HTML and hosted on Netlify.
 - The home screen is a real-time 3D scene made with TresJS and Three.js (WebGPU renderer with TSL node materials): a first-person walk at night down a lane between two stands of wind-blown grass, with trees passing by, drifting mist, fireflies, a moon, a cloudy sky and fog. A spotlight follows the pointer, the camera sways with a walking gait, and depth of field and film grain are applied in post-processing.
 - The scene adapts its detail to the visitor's GPU, and respects the reduced-motion preference: the scene stops animating, text animations are skipped and the footsteps sound is disabled.
-- The page's text lives in three cards opened from the menu (About me, Content, Experience), which also links to ${sites.lab.label} and ${sites.demos.label}; see ${site.url}/index.md for all of it in reading order.`,
+- The home screen's text lives in two cards opened from the menu (About me, Experience), which also links to the Garden (${site.url}/garden), ${sites.lab.label} and ${sites.demos.label}; see ${site.url}/index.md for all of it in reading order.`,
     `## Frequently asked questions
 
 ${faq.map(([question, answer]) => `### ${question}\n\n${answer}`).join('\n\n')}`,
@@ -174,7 +174,7 @@ language: ${site.language}
     `> Markdown version of ${pageUrl}, the portfolio of ${person.name}. It lists every piece of text on the home screen in reading order and explains what each element is. Full profile: ${site.url}/llms-full.txt.`,
     `## How the page works
 
-The home screen is not a scrolling page. It is a full-screen, real-time 3D night scene: a first-person walk down a lane between tall grass, with trees passing by, mist, fireflies, a moon and a cloudy sky. A loading screen is shown while the scene loads. Then the menu appears at the bottom centre: three buttons and two external links. Each button opens a glass card over the scene, and the card's close button (×, top-left corner) closes it and brings the menu back. A round sound button in the top-right corner plays or mutes a looping footsteps sound; it is hidden when the visitor prefers reduced motion.`,
+The home screen is not a scrolling page. It is a full-screen, real-time 3D night scene: a first-person walk down a lane between tall grass, with trees passing by, mist, fireflies, a moon and a cloudy sky. A loading screen is shown while the scene loads. Then the menu appears at the bottom centre: two buttons, a link to the Garden and two external links. Each button opens a glass card over the scene, and the card's close button (×, top-left corner) closes it and brings the menu back. A round sound button in the top-right corner plays or mutes a looping footsteps sound; it is hidden when the visitor prefers reduced motion.`,
     `## Loading screen
 
 A dark screen with a small emblem in the centre, surrounded by three rings of slowly rotating text:
@@ -185,7 +185,7 @@ A dark screen with a small emblem in the centre, surrounded by three rings of sl
     `## Menu
 
 - **About me**: opens the About me card.
-- **Content**: opens the Content card (talks, podcasts, courses, open source and games).
+- **Garden**: goes to the Garden at [${site.url}/garden](${site.url}/garden) in the same tab: Jaime's notes and links to work published elsewhere.
 - **Experience**: opens the Experience card (work history).
 ${Object.values(sites)
   .map(item => `- **${item.label}** (external-link icon): opens [${item.url}](${item.url}) in a new tab. ${item.description}`)
@@ -204,14 +204,14 @@ A handwritten "JT" signature sits in the corner (decorative). Below it, a row of
 ${Object.values(socials)
   .map(social => `- [${social.label}](${social.url})${social.description ? `: ${social.description}` : ''}`)
   .join('\n')}`,
-    `## Content card
+    `## Talks, podcasts, courses and open source
 
-Title: **Content**. Each entry shows a title (a link when there is one), a one-line description and a type badge.
+Not shown on the home screen. Each entry has a title (a link when there is one), its type and a one-line description.
 
 ${content
   .map(
     (item, index) =>
-      `${index + 1}. ${item.url ? `**[${item.title}](${item.url})**` : `**${item.title}** (no link)`}: badge "${item.type.toUpperCase()}"${languageNote(item)}. ${sentence(item.description)}`
+      `${index + 1}. ${item.url ? `**[${item.title}](${item.url})**` : `**${item.title}** (no link)`}: ${typeLabel(item)}${languageNote(item)}. ${sentence(item.description)}`
   )
   .join('\n')}`,
     `## Experience card

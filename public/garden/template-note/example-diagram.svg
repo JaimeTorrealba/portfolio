@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 640 200" role="img" aria-labelledby="title">
+  <title id="title">A Notion page, tidied by hand, becomes a Garden Note</title>
+  <rect width="640" height="200" rx="12" fill="#1b1b1b"/>
+  <g fill="none" stroke="#f7f7f7" stroke-width="2">
+    <rect x="40" y="60" width="150" height="80" rx="8"/>
+    <rect x="245" y="60" width="150" height="80" rx="8"/>
+    <rect x="450" y="60" width="150" height="80" rx="8"/>
+    <path d="M195 100h44m-10-8 10 8-10 8M400 100h44m-10-8 10 8-10 8"/>
+  </g>
+  <g fill="#f7f7f7" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+    <text x="115" y="106">Notion export</text>
+    <text x="320" y="106">Tidy by hand</text>
+    <text x="525" y="106">Garden Note</text>
+  </g>
+</svg>
