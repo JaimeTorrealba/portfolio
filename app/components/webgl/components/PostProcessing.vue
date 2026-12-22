@@ -1,11 +1,12 @@
 <script setup>
-import { shallowRef, ref, watch, onUnmounted, reactive, onMounted } from 'vue'
+import { shallowRef, ref, watch, reactive, onMounted } from 'vue'
 import { useLoop, useTresContext } from '@tresjs/core'
 import { PostProcessing } from 'three/webgpu'
 import { pass, uniform, uv, mix, vec4, vec2, vec3, dot, fract, sin, time } from 'three/tsl'
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js'
 import { usePaneStore } from '@/stores/pane'
 import { useMainStore } from '@/stores'
+import { onBeforeRendererDispose } from '../beforeRendererDispose.js'
 
 const { render } = useLoop()
 const { renderer, scene, camera } = useTresContext()
@@ -188,7 +189,9 @@ watch(
   }
 )
 
-onUnmounted(() => {
+// Its full-screen quad material lives outside the scene, so it has to be released while
+// the renderer is still alive (see beforeRendererDispose.js).
+onBeforeRendererDispose(() => {
   if (postProcessing.value?.dispose) {
     postProcessing.value.dispose()
   }

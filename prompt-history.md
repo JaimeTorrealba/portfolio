@@ -141,3 +141,10 @@
 4. /build-ticket 03
 5. /build-ticket 04 (2026-12-22)
 6. /verify
+7. Can you open a Chrome instance and check the regression risk? Only the medium-risk point.
+8. (Answer) Scene fix: dispose it ourselves in onBeforeUnmount.
+9. Close, stop all the servers you open
+
+## Scene freeze on the second trip to /garden, and the Garden dev tabs — 2026-12-22 21:03
+
+1. Big problem: the scene looks like it is still running in the background or not being disposed correctly. Going index → garden → index → garden freezes the page with a massive error. What is happening? We need to solve it. Separate question: what are all those "tabs" at the bottom of my Garden, is it dummy data? Weird entries and tabs like "empty" or "worst case".

@@ -1,9 +1,10 @@
 <script setup>
 import { WebGPURenderer } from 'three/webgpu'
-import { ref, watch, toValue, onMounted, onUnmounted } from "vue";
+import { ref, watch, toValue, onMounted, onBeforeUnmount, onUnmounted } from "vue";
 import { TresCanvas } from "@tresjs/core";
 import { Stats } from "@tresjs/cientos";
 import { useMainStore } from "@/stores";
+import { provideBeforeRendererDispose } from "./beforeRendererDispose.js";
 import { usePaneStore } from "@/stores/pane";
 import { SRGBColorSpace, ACESFilmicToneMapping } from "three";
 import Lights from "./components/Lights.vue";
@@ -81,6 +82,31 @@ onUnmounted(() => {
   cancelAnimationFrame(revealFrame);
 });
 
+// Leaving `/` unmounts the scene. TresJS (5.10, unchanged in 5.13) disposes the renderer
+// first and the scene's materials after; with three's WebGPURenderer each late material
+// disposal then throws in Nodes.delete ("reading 'usedTimes'"), which stops the teardown
+// and, in dev, the route change. Disposing the scene here, while the renderer is still
+// alive, lets three release everything cleanly; TresJS's own pass then finds nothing left.
+// This hook runs before the canvas and its children unmount. Components inside the canvas
+// with renderer resources outside the scene (PostProcessing.vue) register theirs through
+// beforeRendererDispose.js, and run first.
+const runRendererCleanups = provideBeforeRendererDispose();
+let tresContext = null;
+const keepTresContext = (context) => {
+  tresContext = context;
+};
+
+const disposeMaterials = (material) => [material].flat().forEach((each) => each.dispose());
+
+const disposeSceneBeforeRenderer = () => {
+  runRendererCleanups();
+  tresContext?.scene.value.traverse((object) => {
+    object.geometry?.dispose();
+    if (object.material) disposeMaterials(object.material);
+  });
+};
+onBeforeUnmount(disposeSceneBeforeRenderer);
+
 const showDebug = ref(false);
 onMounted(() => {
   // Never trap a visitor behind the loader if a child never resolves.
@@ -142,6 +168,7 @@ onMounted(() => {
     window-size
     :renderer="createWebGPURenderer"
     :render-mode="store.staticScene ? 'on-demand' : 'always'"
+    @ready="keepTresContext"
   >
     <TresPerspectiveCamera ref="cameraRef" :position="[0, 5, 25]" />
     <Stats v-if="showDebug" />

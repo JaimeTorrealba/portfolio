@@ -106,3 +106,13 @@
 
 ### Ticket breakdown for Digital garden
 **Answer:** Approve the 9 tickets as shown, write the files
+
+## Open Chrome and check the medium regression risk (scene unmount) — 2026-12-22 21:00
+
+### Scene fix
+**Answer:** Dispose it ourselves: in theExperience.vue, dispose the scene's materials and geometries in onBeforeUnmount while the renderer is still alive, then re-check the trips in Chrome
+
+## Scene freeze on the second trip to /garden — 2026-12-22 21:05
+
+### Freeze debug
+**Answer:** Open Chrome: start the dev server, reproduce index → garden → index → garden in Chrome DevTools, read the error, fix and re-check, then stop the server and close Chrome

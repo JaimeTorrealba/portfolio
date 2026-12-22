@@ -1,0 +1,17 @@
+diff --git a/dist/src-DL__Foe9.js b/dist/src-DL__Foe9.js
+index 3d1221a6ab2f28a3fa21eb01edf407c9488ce9ae..ffc9ce0957eb24da639fabacbdf88bf3cbe4ec22 100644
+--- a/dist/src-DL__Foe9.js
++++ b/dist/src-DL__Foe9.js
+@@ -1034,6 +1034,12 @@ const nodeOps = ({ context, options = { primitivePrefix: "" } }) => {
+ 		parent = parent || scene;
+ 		if (isTextNode(child) || isCommentNode(child)) {
+ 			const parentInstance = parent.__tres ? parent : prepareTresInstance(parent, {}, context);
++			// Patched: Vue moves anchors with insert() (e.g. when <Suspense> resolves). Take the
++			// node out of its old place first, as the DOM does, so it is never listed twice; a
++			// duplicate makes nextSibling() return the node itself, and Vue's removeFragment then
++			// loops forever on unmount.
++			const previousSiblings = child.__tres.parent?.__tres?.objects;
++			if (previousSiblings) filterInPlace(previousSiblings, (obj) => obj !== child);
+ 			child.__tres.parent = parentInstance;
+ 			if (parentInstance.__tres.objects) {
+ 				const insertIndex = anchor ? parentInstance.__tres.objects.findIndex((obj) => obj === anchor) : -1;

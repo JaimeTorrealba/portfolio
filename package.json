@@ -57,6 +57,9 @@
     },
     "onlyBuiltDependencies": [
       "esbuild"
-    ]
+    ],
+    "patchedDependencies": {
+      "@tresjs/core@5.10.0": "patches/@tresjs__core@5.10.0.patch"
+    }
   }
 }
