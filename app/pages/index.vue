@@ -1,7 +1,8 @@
 <script setup>
-import { defineAsyncComponent, onUnmounted } from "vue";
+import { defineAsyncComponent, onUnmounted, watch } from "vue";
 import { useMainStore } from "@/stores";
 import { useHomePageHead } from "@/composables/useHomePageHead.js";
+import { playFogClear } from "@/utils/homeGardenTransition.js";
 import AccessibleContent from "@/components/AccessibleContent.vue";
 import LoadingScreen from "@/components/common/LoadingScreen.vue";
 import SoundToggle from "@/components/SoundToggle.vue";
@@ -22,6 +23,15 @@ useHomePageHead();
 // wait for it again. The sound choice is kept for the session (see the store).
 const store = useMainStore();
 onUnmounted(store.resetSceneReveal);
+
+// Back from the Garden, the rebuilt scene starts behind the dark fog; it clears as the
+// loader lifts (utils/homeGardenTransition.js). A first visit has none, so nothing runs.
+watch(
+  () => store.sceneRevealed,
+  (isSceneRevealed) => {
+    if (isSceneRevealed) playFogClear();
+  }
+);
 </script>
 
 <template>
@@ -35,4 +45,21 @@ onUnmounted(store.resetSceneReveal);
     </Suspense>
     <SoundToggle />
   </ClientOnly>
+  <div
+    v-if="store.screenVeil > 0"
+    class="home-garden-veil"
+    :style="{ opacity: store.screenVeil }"
+    aria-hidden="true"
+  />
 </template>
+
+<style scoped>
+/* The #111 cover the home page leaves for the Garden under (utils/homeGardenTransition.js).
+   It also takes clicks, so nothing on the way out can be pressed. */
+.home-garden-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: #111;
+}
+</style>

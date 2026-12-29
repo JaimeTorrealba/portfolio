@@ -31,11 +31,14 @@ const cardVisibility = {
   experience: showExperienceCard,
 };
 
-// The menu shows once the loader has cleared, and hides while any card is open.
+// The menu shows once the loader has cleared, and hides while any card is open or the
+// page is leaving for the Garden.
 const isAnyCardOpen = computed(() =>
   Object.values(cardVisibility).some((isCardVisible) => isCardVisible.value)
 );
-const showMenuButtons = computed(() => store.loaderAlmostGone && !isAnyCardOpen.value);
+const showMenuButtons = computed(
+  () => store.loaderAlmostGone && !isAnyCardOpen.value && !store.isLeavingHome
+);
 const aboutBtnRef = ref(null);
 const experienceBtnRef = ref(null);
 const menuGroupRef = ref(null);

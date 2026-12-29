@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineNuxtConfig } from 'nuxt/config'
 import { rejectIncompleteGardenEntry } from './content.schema.js'
+import { READING_LANGUAGE_GATE_STYLE, READING_LANGUAGE_HEAD_SCRIPT } from './shared/readingLanguage.js'
 
 const GA_ID = 'G-LFGTZQVZEG'
 
@@ -39,7 +40,12 @@ export default defineNuxtConfig({
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
         { rel: 'preload', href: '/fonts/Sentient-Regular.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
       ],
+      // Keeps garden content hidden for returning Spanish readers until the Spanish copy has
+      // rendered (shared/readingLanguage.js). Static, so it runs once per full page load and
+      // never again on client-side navigation.
+      style: [{ innerHTML: READING_LANGUAGE_GATE_STYLE }],
       script: [
+        { innerHTML: READING_LANGUAGE_HEAD_SCRIPT },
         { src: `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`, async: true },
         {
           innerHTML: `window.dataLayer = window.dataLayer || []

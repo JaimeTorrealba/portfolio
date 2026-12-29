@@ -116,3 +116,61 @@
 
 ### Freeze debug
 **Answer:** Open Chrome: start the dev server, reproduce index → garden → index → garden in Chrome DevTools, read the error, fix and re-check, then stop the server and close Chrome
+
+## /build-ticket 08, propose to me ideas — 2026-12-28 22:10
+
+### Scene
+**Answer:** Keep destroying it
+**Notes:** It is mandatory that the scene gets destroyed, so the transition has to work with this requirement.
+
+### Concept
+**Answer:** Into the fog
+**Notes:** The fog gets dense; at some point, when the leave finishes, we swap to the background colour of the Garden index page, then start the "enter" animation.
+
+### Sound
+**Answer:** No sound
+
+### Length
+**Answer:** About 1.2 s
+
+### Return trip
+**Answer:** Fade, loader, fog clears: the Garden text fades into the #111 background, the loader plays as now, and when it lifts the rebuilt scene starts in dense fog that thins out. Only after coming back from the Garden; the first visit is unchanged.
+
+### Camera push
+**Answer:** Fog only: the camera stays put; only the fog thickens, then the background-colour swap.
+
+## Are you using GSAP for this transition? Put the GSAP devtool — 2026-12-28 22:50
+
+### What's off
+**Answer:** "The fog doesn't fill the view, everything just feels like it turns down to the #111"
+
+## 1) Home → Garden needs to be 1.2s. 2) Animate the "volumetric fog", not the one you're using — 2026-12-28 23:05
+
+### Transition length (replaces "Length: About 1.2 s")
+**Answer:** The home → Garden transition needs to be 1.2s
+
+### Which fog the transition animates (replaces the "Into the fog" implementation, not the concept)
+**Answer:** Animate the "volumetric fog" (Smoke.vue, "not volumetric anymore"), not the scene fog / post-processing mist. The fog needs to grow, maybe go full opacity, then change its colour gradually to #111.
+
+## Keep tweaking: billboard fog from the start, menu fades once covered — 2026-12-28 23:30
+
+### Smoke growth phase
+**Answer:** Remove the initial growing and opacity phase of the current fog (Smoke.vue); start with the billboard fog in front from the beginning (saves about 0.25s)
+
+### Menu links
+**Answer:** Start fading the menu links when the billboard covers the view, about 0.3s after it first appears
+
+## The billboard is appearing way too fast; make it 90% cover at 0.3s — 2026-12-28 23:40
+
+### Billboard timing
+**Answer:** The fog billboard should hide about 90% of the view at 0.3s, not at 0.1s.
+
+## Stretch the start, reduce the fog colour change drastically; whole view fog at 0.9 — 2026-12-28 23:55
+
+### Fog timing
+**Answer:** Stretch the start of the animation so the whole view is fog at about 0.9s, and make the colour change to #111 much shorter: at 0.77s it was already basically black and the rest was wasted black time.
+
+## Start changing the billboard fog colour to #111 at about 0.3s — 2026-12-29 00:10
+
+### Fog darkening start
+**Answer:** Start turning the billboard fog toward #111 at about 0.3s, before the fog fills the view. This replaces the "short and late" darkening from the 23:55 entry.

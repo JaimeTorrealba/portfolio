@@ -144,7 +144,27 @@
 7. Can you open a Chrome instance and check the regression risk? Only the medium-risk point.
 8. (Answer) Scene fix: dispose it ourselves in onBeforeUnmount.
 9. Close, stop all the servers you open
+10. Create a new ticket: recheck typography (2026-12-28)
+11. Add to ticket 10 a note: "3D model of me doing breakdance, could it be in particles or real, we need to test it"
 
 ## Scene freeze on the second trip to /garden, and the Garden dev tabs — 2026-12-22 21:03
 
 1. Big problem: the scene looks like it is still running in the background or not being disposed correctly. Going index → garden → index → garden freezes the page with a massive error. What is happening? We need to solve it. Separate question: what are all those "tabs" at the bottom of my Garden, is it dummy data? Weird entries and tabs like "empty" or "worst case".
+2. What's the next garden ticket? (2026-12-28)
+
+## Build tickets 05–06 and 08: Reading language, Garden SEO, index ↔ Garden transition — 2026-12-28 21:20
+
+1. /build-ticket 05
+2. /build-ticket 06
+3. Keep all the follow-ups and the "to check or decide" in a new ticket, added at the end.
+4. /build-ticket 08, propose to me ideas
+5. Are you using GSAP for this transition? Put the GSAP devtool. I don't find it well; in fact I found it not good.
+6. (Answer) The fog doesn't fill the view; everything just feels like it turns down to the #111.
+7. Why does the animation on the GSAP debug panel last 2.4s and start in reverse, like the fog full and then disappearing?
+8. 1) The home → Garden transition needs to be 1.2s. 2) The approach is wrong: we have the "volumetric fog" (not volumetric anymore, I know); that is what we should animate, not the one you're using. The fog needs to grow, maybe go full opacity, then change its colour gradually to #111.
+9. The big problem: growing the fog and raising its opacity was a technique, not the goal. The scene must get fully foggy; right now, even after the colour change, I can still see the grass and holes where parts of the scene show. The whole view must be hidden by the fog (e.g. move a big fog billboard in front of the camera to block ALL the view).
+10. Keep tweaking: 1) remove the initial growing/opacity phase of the current fog; start with the billboard fog in front from the beginning (saves about 0.25s). 2) When the billboard covers the view (about 0.3s after it first appears), start fading the menu links.
+11. The billboard appears way too fast: you say 0.3s, but at 0.1s it's about 90% covered. Make it 90% covered at 0.3s.
+12. ok, we need to strech init of the animation and reduce drastically the fog colour change, currently at 0.77 is basically black and the rest of the animation is not visible is black wasted time, The whol view is fog should be my guess is at 0.9
+13. add to the ticket 10 a note "3D model of me doing breakdance could it be in particles or real we need to test it"
+14. What if we start changin the colour of the fog before the full view, can we start changing the fog colour billborad to #111 like at minute 0.3

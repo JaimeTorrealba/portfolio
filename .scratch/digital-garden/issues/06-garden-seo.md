@@ -4,7 +4,7 @@
 
 **Blocked by:** 02 (Garden list and Note pages)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/garden` has its own title, description and canonical in the prerendered HTML
 - [ ] Each Note page has a title and description from its frontmatter and a canonical to its own URL
@@ -12,3 +12,18 @@
 - [ ] The home page's SEO is unchanged
 
 **Visual:** [06 Garden SEO](06-garden-seo.html)
+
+## Comments
+
+**2026-12-28** — `/garden` and every Note page set their own title (`<title> — Jaime Torrealba`), description, canonical (`https://jaimetorrealba.com/garden[/<slug>]`) and Open Graph basics, always from the English copy (ADR 0001), so the Reading language never changes them. `sitemap.xml` now lists `/` (with its lastmod, unchanged), `/garden` and every English Note, queried with Nuxt Content's server `queryCollection`; Pointers are left out. The home page head is untouched.
+
+- Files: `app/composables/useGardenPageHead.js` (new), `app/pages/garden/index.vue`, `app/pages/garden/[slug].vue`, `server/routes/sitemap.xml.js`.
+- Checked: the sitemap handler in Node with the content query stubbed (home entry byte-identical, Notes only, XML-escaped `<loc>`); both pages compile; `nuxt prepare`. Not run: `nuxt generate`, so the real prerendered head and sitemap are unchecked.
+- Beyond the ticket's wording: `og:image` (the portrait), `og:site_name`, `og:locale` and `twitter:card` / `twitter:site`.
+- Follow-ups:
+  - After deploy, `curl -I https://jaimetorrealba.com/garden`: Nuxt writes `garden/index.html`. If Netlify answers with a 301 to `/garden/`, canonicals and sitemap entries point at a redirect and must match whatever Netlify serves (or set `prerender.autoSubfolderIndex: false`).
+  - Decide: `template-note` is a Note, so it is listed on `/garden`, in the sitemap and indexed. Keep it public, or add a draft/hidden flag?
+  - Garden pages declare `og:locale` `en_GB`; the home page uses `site.locale` (`en_US`).
+  - The `<title>` stays English for Spanish readers (the 404's follows the Reading language).
+  - Entries have no dates, so Garden URLs have no `<lastmod>`.
+- Every follow-up above now lives in [11: Reading language and Garden SEO follow-ups](11-reading-language-and-seo-follow-ups.md).

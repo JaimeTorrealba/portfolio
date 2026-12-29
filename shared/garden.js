@@ -14,16 +14,32 @@ export const OTHER_KINDS = ['course', 'oss']
 // The one language a Resource exists in.
 export const RESOURCE_LANGUAGES = ['en', 'es']
 
-const POINTER_BADGE_LABELS = {
-  post: 'Post',
-  talk: 'Talk',
-  podcast: 'Podcast',
-  course: 'Course',
-  oss: 'Open source',
-}
-
 export const isPointer = (gardenEntry) => gardenEntry.type !== 'note'
 
-// An Other is labelled by its Kind; every other Pointer by its type.
-export const getPointerBadgeLabel = (pointer) =>
-  POINTER_BADGE_LABELS[pointer.type === 'other' ? pointer.kind : pointer.type]
+// A Pointer says so when its Resource is not in the language the visitor is reading.
+export const isResourceInOtherLanguage = (gardenEntry, readingLanguage) =>
+  isPointer(gardenEntry) && gardenEntry.resourceLang !== readingLanguage
+
+// An Other is labelled by its Kind; every other Pointer by its type. The label itself is
+// in the UI strings table (shared/gardenUiStrings.js), per Reading language.
+export const getPointerBadgeKey = (pointer) => (pointer.type === 'other' ? pointer.kind : pointer.type)
+
+// Runs `queryCopy` against each language's collection and returns the results keyed by
+// language: { en, es }. Pages fetch every copy up front, so switching the Reading language
+// needs no query.
+export const queryEveryLanguageCopy = async (queryCopy) =>
+  Object.fromEntries(
+    await Promise.all(
+      Object.entries(GARDEN_COLLECTIONS).map(async ([language, collection]) => [
+        language,
+        await queryCopy(collection),
+      ])
+    )
+  )
+
+// The English list, with each Entry swapped for its copy in the Reading language. English
+// sets the order, and an Entry with no copy in that language keeps its English one.
+export const getEntriesInReadingLanguage = (entriesByLanguage, readingLanguage) => {
+  const copiesByPath = new Map(entriesByLanguage[readingLanguage].map((copy) => [copy.path, copy]))
+  return entriesByLanguage.en.map((englishCopy) => copiesByPath.get(englishCopy.path) ?? englishCopy)
+}

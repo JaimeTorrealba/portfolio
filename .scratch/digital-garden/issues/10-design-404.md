@@ -13,3 +13,7 @@
 - [ ] It keeps working in both Reading languages once ticket 05 lands
 - [ ] Respects reduced motion
 - [ ] Criteria refined once the design is settled
+
+## Notes
+
+- **Idea from Jaime (2026-12-28):** a 3D model of Jaime breakdancing. It could be rendered as particles or as the real model; both need to be tested before choosing.

@@ -19,6 +19,7 @@ import Moon from "./components/Moon.vue";
 import Clouds from "./components/Clouds.vue";
 import Atmosphere from "./components/Atmosphere.vue";
 import StillFrame from "./components/StillFrame.vue";
+import FogCurtain from "./components/FogCurtain.vue";
 
 // TODO: addons like SPACE for running
 // TODO: Add variation to the floor
@@ -189,6 +190,7 @@ onMounted(() => {
     <Moon />
     <Clouds />
     <Lights />
+    <FogCurtain />
     <PostProcessing />
   </TresCanvas>
 </template>

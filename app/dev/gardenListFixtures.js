@@ -4,13 +4,15 @@
 // the first rows. The schema puts no length limit on title or description.
 
 const toNote = (slug, title, description) => ({ path: `/garden/${slug}`, title, description, type: 'note' })
-const toPointer = (slug, { type, kind, url }, title, description) => ({
+// `resourceLang` defaults to English, as the Entry schema does.
+const toPointer = (slug, { type, kind, url, resourceLang = 'en' }, title, description) => ({
   path: `/garden/${slug}`,
   title,
   description,
   type,
   kind,
   url,
+  resourceLang,
 })
 
 const WORST_CASE_ENTRIES = [
@@ -39,7 +41,7 @@ const WORST_CASE_ENTRIES = [
   toPointer('go', { type: 'post', url: 'https://example.com/go' }, 'Go', 'WIP.'),
   toPointer(
     'graficos-3d-web',
-    { type: 'other', kind: 'course', url: 'https://ed.team/cursos/threejs' },
+    { type: 'other', kind: 'course', url: 'https://ed.team/cursos/threejs', resourceLang: 'es' },
     'Gráficos 3D en la web: ¿WebGL o WebGPU? 🌱',
     'Notas de la charla de Aleksandra Wiśniewska-Kowalczyk sobre compute shaders, y por qué Łódź tiene el mejor café.'
   ),

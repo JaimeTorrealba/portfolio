@@ -1,24 +1,37 @@
 <script setup>
+import { computed } from "vue";
 import { createError, definePageMeta, queryCollection, useAsyncData, useRoute } from "#imports";
-import { GARDEN_COLLECTIONS } from "#shared/garden";
+import { queryEveryLanguageCopy } from "#shared/garden";
+import { useReadingLanguage } from "@/composables/useReadingLanguage";
+import { useGardenPageHead } from "@/composables/useGardenPageHead";
 
 definePageMeta({ layout: "garden" });
 
 const route = useRoute();
 const noteSlug = route.params.slug;
+const { readingLanguage } = useReadingLanguage();
 
-const { data: note } = await useAsyncData(`garden-note-${noteSlug}`, () =>
-  queryCollection(GARDEN_COLLECTIONS.en)
-    .path(`/garden/${noteSlug}`)
-    .where("type", "=", "note")
-    .first()
+// Both copies of the Note go into the page's payload, so the Reading language switches
+// without a query.
+const { data: noteCopies } = await useAsyncData(`garden-note-${noteSlug}`, () =>
+  queryEveryLanguageCopy((collection) =>
+    queryCollection(collection).path(`/garden/${noteSlug}`).where("type", "=", "note").first()
+  )
 );
 
-// Only Notes have a page. An unknown slug, or a Pointer's (it links out to its Resource
-// instead), gets the same 404 page as any unknown URL (error.vue).
-if (!note.value) {
+// Only Notes have a page, and the English copy decides whether there is one. An unknown
+// slug, or a Pointer's (it links out to its Resource instead), gets the same 404 page as
+// any unknown URL (error.vue).
+if (!noteCopies.value?.en) {
   throw createError({ status: 404, statusText: "Page not found", fatal: true });
 }
+
+// Search engines only get the English copy (docs/adr/0001).
+const { path: notePath, title: noteTitle, description: noteDescription } = noteCopies.value.en;
+useGardenPageHead({ path: notePath, title: noteTitle, description: noteDescription, ogType: "article" });
+
+// A Note with no copy in the Reading language falls back to English.
+const note = computed(() => noteCopies.value[readingLanguage.value] ?? noteCopies.value.en);
 </script>
 
 <template>

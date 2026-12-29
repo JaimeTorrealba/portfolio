@@ -33,11 +33,27 @@ export const useMainStore = defineStore('main', () => {
   // Set by LoadingScreen.vue near the end of its exit, so the menu enters as it clears
   // instead of while it is still on screen.
   const loaderAlmostGone = ref(false)
+
+  // The home ↔ Garden transition (utils/homeGardenTransition.js), each value 0..1.
+  // fogCover billows the fog billboard in front of the camera (FogCurtain.vue) in until it
+  // hides the whole view; fogDarkening then turns it to #111. Both outlive the scene on
+  // purpose: a scene rebuilt after the Garden starts behind the dark fog, which clears.
+  // screenVeil covers the home page in #111 (pages/index.vue): the hand-off to the
+  // Garden's exact #111. gardenVeil fades the Garden frame out (layouts/garden.vue).
+  const fogCover = ref(0)
+  const fogDarkening = ref(0)
+  const screenVeil = ref(0)
+  const gardenVeil = ref(0)
+  // Hides the menu (theMenu.vue) once the fog covers the view on the way to the Garden.
+  const isLeavingHome = ref(false)
+
   // Called when `/` unmounts (pages/index.vue). The next visit builds a new scene, so the
   // loader plays again; soundPreference is left alone, so the choice is not asked twice.
   const resetSceneReveal = () => {
     finishLoading.value = false
     loaderAlmostGone.value = false
+    screenVeil.value = 0
+    isLeavingHome.value = false
   }
 
   // null = use whatever detect-gpu reports. The #debug pane writes a tier here to see
@@ -94,7 +110,7 @@ export const useMainStore = defineStore('main', () => {
   return {
     finishLoading, gpuTier, reducedMotion, followSystemMotion, resolveGPUTier,
     soundPreference, setSoundPreference, soundChosen, sceneRevealed, loaderAlmostGone,
-    resetSceneReveal,
+    resetSceneReveal, fogCover, fogDarkening, screenVeil, gardenVeil, isLeavingHome,
     tierOverride, setTierOverride, activeTier, staticScene,
   }
 })
