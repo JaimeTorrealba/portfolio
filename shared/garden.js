@@ -15,7 +15,8 @@ export const findLanguageByCollectionName = (collectionName) =>
 export const findOtherCopyLanguage = (language) =>
   Object.keys(GARDEN_COLLECTIONS).find((copyLanguage) => copyLanguage !== language)
 
-// A Note is read on its own page; every other type is a Pointer to a Resource elsewhere.
+// Every Entry has its own page. A Note's is its text; every other type is a Pointer, whose
+// page describes a Resource published elsewhere and links out to it.
 export const ENTRY_TYPES = ['note', 'post', 'talk', 'podcast', 'other']
 
 // What an Other is: its Kind.
@@ -42,7 +43,7 @@ export const isResourceInOtherLanguage = (gardenEntry, readingLanguage) =>
   isPointer(gardenEntry) && gardenEntry.resourceLang !== readingLanguage
 
 // An Other is labelled by its Kind; every other Pointer by its type. The label itself is
-// in the UI strings table (shared/gardenUiStrings.js), per Reading language.
+// in the i18n messages (i18n/messages/, garden.pointerBadges), per Reading language.
 export const getPointerBadgeKey = (pointer) =>
   pointer.type === 'other' ? pointer.kind : pointer.type
 

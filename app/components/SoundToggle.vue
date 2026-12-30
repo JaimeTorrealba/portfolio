@@ -1,8 +1,10 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { useI18n } from '#imports'
 import { useMainStore } from '@/stores'
 
 const store = useMainStore()
+const { t } = useI18n()
 
 // Created on the first click rather than at load: the MP3 is large, and `new Audio()`
 // starts downloading straight away, even for visitors who never hear it.
@@ -105,7 +107,7 @@ function toggle() {
     @pointerdown.stop
     @click="toggle"
     class="sound-btn"
-    :aria-label="playing ? 'Mute' : 'Unmute'"
+    :aria-label="t(playing ? 'sound.mute' : 'sound.unmute')"
   >
     <svg
       aria-hidden="true"

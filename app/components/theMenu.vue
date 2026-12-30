@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed, watch, nextTick, onMounted } from 'vue'
 import { useEventListener } from '@vueuse/core'
+import { useI18n } from '#imports'
 import { useMainStore } from '@/stores'
 import {
   animateCardIn,
@@ -20,9 +21,11 @@ import {
 import AboutMeCard from '@/components/cards/AboutMeCard.vue'
 import ExperienceCard from '@/components/cards/ExperienceCard.vue'
 import MenuButton from '@/components/common/MenuButton.vue'
-import { sites } from '#shared/profile'
+import { useProfileInReadingLanguage } from '@/composables/useProfileInReadingLanguage'
 
 const store = useMainStore()
+const { t } = useI18n()
+const { sitesInReadingLanguage } = useProfileInReadingLanguage()
 const showAboutMeCard = ref(false)
 const showExperienceCard = ref(false)
 
@@ -120,7 +123,7 @@ const onLeave = (el, done) => {
       ref="aboutBtnRef"
       @click="openCard('about')"
     >
-      About me
+      {{ t('menu.aboutMe') }}
     </MenuButton>
     <MenuButton
       v-if="showMenuButtons"
@@ -129,7 +132,7 @@ const onLeave = (el, done) => {
       data-index="1"
       internal-href="/garden"
     >
-      Garden
+      {{ t('menu.garden') }}
     </MenuButton>
     <MenuButton
       v-if="showMenuButtons"
@@ -139,7 +142,7 @@ const onLeave = (el, done) => {
       ref="experienceBtnRef"
       @click="openCard('experience')"
     >
-      Experience
+      {{ t('menu.experience') }}
     </MenuButton>
     <!-- Hidden for now; brings the struck-through "Work in progress" entry back.
     <MenuButton
@@ -157,18 +160,18 @@ const onLeave = (el, done) => {
       key="lab"
       @pointerenter="playHoverSoundOnMouseEnter"
       data-index="3"
-      :external-href="sites.lab.url"
+      :external-href="sitesInReadingLanguage.lab.url"
     >
-      {{ sites.lab.label }}
+      {{ sitesInReadingLanguage.lab.label }}
     </MenuButton>
     <MenuButton
       v-if="showMenuButtons"
       key="demos"
       @pointerenter="playHoverSoundOnMouseEnter"
       data-index="4"
-      :external-href="sites.demos.url"
+      :external-href="sitesInReadingLanguage.demos.url"
     >
-      {{ sites.demos.label }}
+      {{ sitesInReadingLanguage.demos.label }}
     </MenuButton>
   </TransitionGroup>
 </template>

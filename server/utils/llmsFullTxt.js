@@ -32,11 +32,17 @@ const getGardenEntryLanguageName = (gardenEntry) =>
     ? RESOURCE_LANGUAGE_NAMES.en
     : RESOURCE_LANGUAGE_NAMES[gardenEntry.resourceLang]
 
+// The Entry's page in the Garden, and for a Pointer the Resource that page links out to.
+const toGardenEntryLinkLines = (gardenEntry) =>
+  isNote(gardenEntry)
+    ? `- Link: ${getGardenEntryLink(gardenEntry)}`
+    : `- Link: ${getGardenEntryLink(gardenEntry)}\n- Resource: ${gardenEntry.url}`
+
 const toGardenEntryDetails = (gardenEntry) => `### ${gardenEntry.title}
 
 - Type: ${getGardenEntryTypeLabel(gardenEntry)}
 - Language: ${getGardenEntryLanguageName(gardenEntry)}
-- Link: ${getGardenEntryLink(gardenEntry)}
+${toGardenEntryLinkLines(gardenEntry)}
 - Description: ${toPlainTextSentence(gardenEntry.description)}`
 
 const toExperienceDetails = (experience) => `### ${experience.title}: ${experience.role}

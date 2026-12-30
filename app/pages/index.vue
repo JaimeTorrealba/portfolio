@@ -1,12 +1,14 @@
 <script setup>
 import { defineAsyncComponent, onUnmounted, watch } from 'vue'
 import { useMainStore } from '@/stores'
+import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
 import { useHomePageHead } from '@/composables/useHomePageHead.js'
 import { playFogClear } from '@/utils/homeGardenTransition.js'
 import AccessibleContent from '@/components/AccessibleContent.vue'
 import LoadingScreen from '@/components/common/LoadingScreen.vue'
 import SoundToggle from '@/components/SoundToggle.vue'
 import SoundPrompt from '@/components/SoundPrompt.vue'
+import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
 
 // The page is prerendered, but the menu/cards and the WebGPU scene only make sense in a
 // browser (GSAP SplitText, three/webgpu). Loading them async inside <ClientOnly> keeps
@@ -42,6 +44,9 @@ watch(
       <TheExperience />
     </Suspense>
     <SoundToggle />
+    <div :class="['home-reading-language', READING_LANGUAGE_GATE_CLASS]">
+      <ReadingLanguageToggle />
+    </div>
   </ClientOnly>
   <div
     v-if="store.screenVeil > 0"
@@ -52,6 +57,24 @@ watch(
 </template>
 
 <style scoped>
+/* Temporary spot for the EN / ES toggle, left of the sound button (SoundToggle.vue: 2.25rem
+   wide, 1rem from the right) in the same glass style. Placement gets its own pass. */
+.home-reading-language {
+  position: fixed;
+  top: 1rem;
+  right: 3.75rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 1.125rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  color: white;
+}
+
 /* The #111 cover the home page leaves for the Garden under (utils/homeGardenTransition.js).
    It also takes clicks, so nothing on the way out can be pressed. */
 .home-garden-veil {

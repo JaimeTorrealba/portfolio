@@ -1,19 +1,22 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { useI18n } from '#imports'
 import { useReadingLanguage } from '@/composables/useReadingLanguage'
 
-// Plain EN / ES switch at the top of the Garden pages and the 404 (position and styling
-// get refined later). One button: its accessible name starts with the visible "EN / ES"
-// (so voice control can target it), then says the current Reading language and what
-// pressing it does. The status line confirms the switch to screen readers.
-const { readingLanguage, uiStrings, setReadingLanguage } = useReadingLanguage()
+// Plain EN / ES switch at the top of the home page, the Garden pages and the error page
+// (position and styling get refined later). One button: its accessible name starts with
+// the visible "EN / ES" (so voice control can target it), then says the current Reading
+// language and what pressing it does. The status line confirms the switch to screen
+// readers, in the new language.
+const { t } = useI18n()
+const { readingLanguage, setReadingLanguage } = useReadingLanguage()
 
 const isReadingInSpanish = computed(() => readingLanguage.value === 'es')
 const readingLanguageChangeAnnouncement = ref('')
 
-const switchReadingLanguage = () => {
-  setReadingLanguage(isReadingInSpanish.value ? 'en' : 'es')
-  readingLanguageChangeAnnouncement.value = uiStrings.value.readingLanguageChanged
+const switchReadingLanguage = async () => {
+  await setReadingLanguage(isReadingInSpanish.value ? 'en' : 'es')
+  readingLanguageChangeAnnouncement.value = t('readingLanguage.changed')
 }
 </script>
 
@@ -27,7 +30,7 @@ const switchReadingLanguage = () => {
       <span class="reading-language-toggle__language" :class="{ 'is-current': isReadingInSpanish }"
         >ES</span
       >
-      <span class="visually-hidden">. {{ uiStrings.readingLanguageToggleLabel }}</span>
+      <span class="visually-hidden">. {{ t('readingLanguage.toggleLabel') }}</span>
     </button>
     <span class="visually-hidden" role="status">{{ readingLanguageChangeAnnouncement }}</span>
   </div>

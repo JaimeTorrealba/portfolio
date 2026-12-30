@@ -1,14 +1,30 @@
 import { useHead, useSeoMeta } from '#imports'
 import { site } from '#shared/profile'
 
+// The link-preview image: a Pointer's cover (its size is not known, so none is given), or
+// the site's portrait for the Garden list and Notes.
+const getPreviewImageMeta = (image) =>
+  image
+    ? {
+        ogImage: `${site.url}${image.path}`,
+        ogImageAlt: image.alt,
+        twitterCard: 'summary_large_image'
+      }
+    : {
+        ogImage: `${site.url}${site.image.path}`,
+        ogImageWidth: site.image.width,
+        ogImageHeight: site.image.height,
+        ogImageAlt: site.image.alt,
+        twitterCard: 'summary'
+      }
+
 // Garden pages are indexed in English only (docs/adr/0001), so the head always describes
 // the English copy, whatever the Reading language. Title, description, canonical and Open
 // Graph basics, rendered into the prerendered HTML. Page-scoped, so nothing follows the
-// visitor to other routes.
-export const useGardenPageHead = ({ path, title, description, ogType }) => {
+// visitor to other routes. `image` ({ path, alt }) is a Pointer's cover.
+export const useGardenPageHead = ({ path, title, description, ogType, image }) => {
   const pageUrl = `${site.url}${path}`
   const pageTitle = `${title} — ${site.name}`
-  const imageUrl = `${site.url}${site.image.path}`
 
   useSeoMeta({
     title: pageTitle,
@@ -19,11 +35,7 @@ export const useGardenPageHead = ({ path, title, description, ogType }) => {
     ogUrl: pageUrl,
     ogSiteName: site.name,
     ogLocale: site.locale,
-    ogImage: imageUrl,
-    ogImageWidth: site.image.width,
-    ogImageHeight: site.image.height,
-    ogImageAlt: site.image.alt,
-    twitterCard: 'summary',
+    ...getPreviewImageMeta(image),
     twitterSite: site.twitter
   })
 

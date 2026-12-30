@@ -1,5 +1,6 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { useI18n } from '#imports'
 import { createRedButton } from '@/utils/redButton/red-button.js'
 import { playHoverSoundOnMouseEnter } from '@/utils/uiSounds.js'
 import { cardEdgeOptions as edge } from '@/utils/cardEdge.js'
@@ -11,6 +12,7 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['close'])
+const { t } = useI18n()
 
 const edgeFilterId = `card-edge-${useId()}`
 const closeButtonRef = ref(null)
@@ -30,6 +32,14 @@ onMounted(() => {
 watch(
   () => props.seed,
   (seed) => closeButton?.setSeed(getButtonSeed(seed))
+)
+// The label sits in its own .cf-btn__label span, which the red button keeps (a bare text
+// child would make Vue reset the whole button's textContent, art included, on a language
+// switch). The button also copies the label into data-label for its etched duplicate, so
+// a new Reading language goes through setLabel.
+watch(
+  () => t('cards.close'),
+  (closeLabel) => closeButton?.setLabel(closeLabel)
 )
 // keepDom: the card is still animating out when this runs; Vue removes it afterwards.
 onBeforeUnmount(() => closeButton?.destroy({ keepDom: true }))
@@ -99,11 +109,11 @@ onBeforeUnmount(() => closeButton?.destroy({ keepDom: true }))
       <button
         ref="closeButtonRef"
         type="button"
-        aria-label="Close card"
+        :aria-label="t('cards.closeLabel')"
         @pointerenter="playHoverSoundOnMouseEnter"
         @click="emit('close')"
       >
-        Close
+        <span class="cf-btn__label">{{ t('cards.close') }}</span>
       </button>
     </div>
   </div>

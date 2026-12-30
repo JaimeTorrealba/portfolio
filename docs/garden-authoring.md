@@ -24,38 +24,66 @@ type: note
 
 ## Pointers
 
-A Pointer is an Entry that links out to a Resource published elsewhere (a post, a talk, a podcast episode, a course, a repository). It has no page of its own and no body: just frontmatter.
+A Pointer is an Entry about a Resource published elsewhere (a post, a talk, a podcast episode, a course, a repository). Like a Note, it has its own page at `/garden/<slug>`, and the Garden list opens that page. The page shows, in this order: the cover image, the badge, the title, the description, a button out to the Resource, the optional body, then the link groups (Also on, More from the Creator, Share, Find me on).
 
 ```yaml
 ---
-title: "Three.js desde 0"
-description: "My three.js course on the EDteam platform."
-type: other
-kind: course
-url: https://ed.team/cursos/threejs
+title: "S3 E13: 3D en el browser con Jaime Torrealba"
+description: "Podcast with My Typeof Radio."
+type: podcast
+url: https://www.youtube.com/watch?v=InP3xzPDKTE
 resourceLang: es
+image: /garden/my-typeof-radio-podcast/cover.webp
+imageAlt: "Jaime and the My Typeof Radio hosts on a video call"
+platforms:
+  - label: Spotify
+    url: https://open.spotify.com/episode/...
+  - label: Apple Podcasts
+    url: https://podcasts.apple.com/...
+creator:
+  name: My Typeof Radio
+  links:
+    - label: X
+      url: https://x.com/...
+    - label: Website
+      url: https://...
 ---
+
+Optional Markdown: your notes about the Resource, shown under the button.
 ```
 
-- `type` is `post`, `talk`, `podcast` or `other`; the Garden list shows it as a badge.
+Required on every Pointer:
+
+- `type` is `post`, `talk`, `podcast` or `other`; the Garden list and the page show it as a badge, and it picks the button's text ("Watch the talk", "Listen to the episode"…).
 - `kind` is required when `type` is `other`: `course` or `oss` (shown as "Course" or "Open source").
-- `url` is the Resource's address, required for every Pointer.
+- `url` is the Resource's address: the button on the page.
+- `image` is the cover, at the top of the page and as the link preview on social networks. Put the file in `public/garden/<slug>/` and write its path from the root, without `public` (`/garden/<slug>/cover.webp`). It is shown at 16:9 and cropped to fill, so use a 16:9 image (1600×900 WebP is plenty). A Pointer whose image file is missing is left out.
+- `imageAlt` describes the image for screen readers. Translate it in the Spanish copy.
+
+Optional:
+
 - `resourceLang` is the one language the Resource exists in: `en` (the default, so it can be left out) or `es`.
-- The title is the Resource's own title, left untranslated in the Spanish copy.
+- `platforms` lists the other places the same Resource is published, each with a `label` (the platform's name) and a `url`. Shown as "Also on". Leave it out when there are none.
+- `creator` is whoever hosted or published the Resource, when it is not you: a `name` and at least one link in `links` (same shape as `platforms`). Shown as "More from <name>".
+- A body under the frontmatter, written like a Note's body. Leave it empty until there is something to say.
+
+The Share links (Bluesky, LinkedIn, X) and Find me on (your profiles from `shared/profile.js`) are added to every Pointer page; nothing to write for them.
+
+The title is the Resource's own title, left untranslated in the Spanish copy.
 
 ## The two copies
 
 - Give the Spanish copy the **same filename** in `content/es/`, even though its text is in Spanish. That is how the two copies are paired.
 - Both copies are required: a copy whose other copy is missing is left out.
-- `type`, `kind`, `url` and `resourceLang` must be the same in both copies; only `title`, `description` and the body are translated. A copy that disagrees with the other one is left out (on a full check, both are).
-- Keep those four fields as plain one-line values (`type: talk`, `url: https://…`): the check reads them straight from the other copy's frontmatter.
+- `type`, `kind`, `url`, `resourceLang`, `image`, `platforms` and `creator` must be the same in both copies; only `title`, `description`, `imageAlt` and the body are translated. A copy that disagrees with the other one is left out (on a full check, both are).
+- Keep the single fields as plain one-line values (`type: talk`, `url: https://…`), and copy the `platforms` and `creator` blocks across exactly, indentation included: the check compares them as text, straight from the other copy's frontmatter.
 
 ## Filename and slug
 
-The filename is the slug, and the slug is the URL: `content/en/my-first-shader.md` is read at `/garden/my-first-shader`.
+The filename is the slug, and the slug is the URL: `content/en/my-first-shader.md` is read at `/garden/my-first-shader`. Notes and Pointers alike.
 
 1. Use lowercase English words joined by hyphens.
-2. Don't rename a published Note: its URL would change.
+2. Don't rename a published Entry: its URL would change.
 
 ## After adding or changing an Entry
 

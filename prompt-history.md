@@ -176,3 +176,13 @@
 3. /build-ticket 11
 4. /verify
 5. Fix the UI annoyances. I don't understand both medium risks. Low risk: why you mention it, ignore it, it's my decision; I don't understand; ignore it. Fix all the pre-existing issues.
+
+## Translating the home page: i18n vs the Markdown language split — 2026-12-30 11:01
+
+1. Question: currently I got the lang division by files, these files are stored in Markdown. Is there a way to use i18n for them? The reason is that I would like to add the language division to the home page, including all its dialogs.
+2. Ok, in that case update the previous definitions, set up the i18n, and start the whole architecture of the language split on the home page and all its text, including modals. The English version stays as it is; draft the Spanish version and I will correct it by hand. For now put the language selector at the top of the page next to the sound toggle (another prompt will handle it). It must stay in sync with the existing language memory: a choice made in the Garden carries to the home page and back, and on later visits.
+3. (Answer) i18n setup: install @nuxtjs/i18n.
+
+## Pointer pages: one page per Garden Pointer (image, title, description, link, RRSS) — 2026-12-30 11:34
+
+1. If you visit the garden of maggie for example you can see that each entry is a page (not a direct link). Let's start creating separate pages for each section, both in Spanish and English. The content will be added later, but we need to define a format: image, title, description, link, RRSS. The minimal structure for each of these small pages. I'm talking about the links we got on the garden (the podcasts, the OSS, the courses, etc).

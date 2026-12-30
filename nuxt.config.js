@@ -1,7 +1,12 @@
 import { fileURLToPath } from 'node:url'
 import { defineNuxtConfig } from 'nuxt/config'
 import { rejectInvalidGardenEntry } from './content.schema.js'
-import { READING_LANGUAGE_GATE_STYLE, READING_LANGUAGE_HEAD_SCRIPT } from './shared/readingLanguage.js'
+import {
+  DEFAULT_READING_LANGUAGE,
+  READING_LANGUAGE_GATE_STYLE,
+  READING_LANGUAGE_HEAD_SCRIPT,
+  READING_LANGUAGE_LOCALES,
+} from './shared/readingLanguage.js'
 
 const GA_ID = 'G-LFGTZQVZEG'
 
@@ -9,7 +14,18 @@ const GA_ID = 'G-LFGTZQVZEG'
 export default defineNuxtConfig({
   compatibilityDate: '2026-09-27',
 
-  modules: ['@pinia/nuxt', '@nuxt/content'],
+  modules: ['@pinia/nuxt', '@nuxt/content', '@nuxtjs/i18n'],
+
+  // The Reading language, site-wide (docs/adr/0002). One URL per page (no_prefix), and no
+  // browser or cookie detection: first visits get English, and the visitor's choice lives
+  // in localStorage (plugins/reading-language.client.js). Messages come from
+  // i18n/i18n.config.js.
+  i18n: {
+    strategy: 'no_prefix',
+    defaultLocale: DEFAULT_READING_LANGUAGE,
+    locales: READING_LANGUAGE_LOCALES,
+    detectBrowserLanguage: false,
+  },
 
   content: {
     experimental: {
@@ -35,12 +51,13 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en', 'data-theme': 'dark' },
+      // `lang` follows the Reading language from app.vue and error.vue.
+      htmlAttrs: { lang: 'en-GB', 'data-theme': 'dark' },
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
         { rel: 'preload', href: '/fonts/Sentient-Regular.woff2', as: 'font', type: 'font/woff2', crossorigin: 'anonymous' },
       ],
-      // Keeps garden content hidden for returning Spanish readers until the Spanish copy has
+      // Keeps gated text hidden for returning Spanish readers until the Spanish copy has
       // rendered (shared/readingLanguage.js). Static, so it runs once per full page load and
       // never again on client-side navigation.
       style: [{ innerHTML: READING_LANGUAGE_GATE_STYLE }],

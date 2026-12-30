@@ -209,3 +209,29 @@
 
 ### Prettier
 **Answer:** Format all but vendor: run Prettier on app/, server/ and shared/, with a .prettierignore for app/vendor/ so ez-tree keeps its upstream format
+
+## Set up i18n and translate the home page (all text, including modals) — 2026-12-30 11:10
+
+### i18n setup
+**Answer:** Install @nuxtjs/i18n (no_prefix strategy, one URL per page; replaces useReadingLanguage, its plugin and the localStorage gate)
+
+## Pointer pages: each Garden Pointer gets its own page (image, title, description, link, RRSS) — 2026-12-30 11:34
+
+### RRSS on a Pointer page
+**Answer:** Resource on other platforms (per-Entry links to the same Resource elsewhere)
+**Notes:** All of them
+
+### Image on every Pointer page
+**Answer:** Required (the content check leaves out a Pointer without an image)
+
+### Where a Pointer goes from the /garden list
+**Answer:** Its own page (/garden/<slug>); the page holds the outbound link
+
+### Markdown body on a Pointer page
+**Answer:** Optional body, same styles as a Note
+
+### What "All of them" meant for RRSS (clarifies the RRSS entry above)
+**Answer:** All four options: the Resource on other platforms (per Entry), share buttons, Jaime's own profiles, and the creator's accounts (per Entry)
+
+### Image alt text
+**Answer:** Required alt: `image` (shared by both copies) and `imageAlt` (translated) are both required on a Pointer

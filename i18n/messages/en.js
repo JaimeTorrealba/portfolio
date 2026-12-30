@@ -1,0 +1,105 @@
+// Every UI string on the site in UK English, per screen: the labels, buttons, dialogs and
+// screen-reader text around the content. The content itself lives elsewhere, split per
+// language in files: Garden Entries in content/en and content/es, and the profile (bio,
+// job title, experiences, site descriptions) in shared/profile.js (English) and
+// i18n/profileSpanish.js. Keep this file and es.js in the same shape (same keys).
+//
+// Read through vue-i18n's `t()`, so `{name}` is a placeholder, and `@`, `{`, `}` and `|`
+// are special: write a literal one as {'@'}, {'{'}, {'}'} or {'|'}.
+//
+// The server (llms.txt, the Markdown twins) also reads the Garden badges from here: those
+// surfaces are always in English (docs/adr/0001).
+
+export default {
+  common: {
+    homeLink: 'Home',
+    gardenLink: 'Garden',
+    opensInNewTab: '(opens in a new tab)'
+  },
+
+  readingLanguage: {
+    // The toggle's accessible name continues after the visible "EN / ES".
+    toggleLabel: 'Reading language: English. Switch to Spanish',
+    changed: 'Now reading in English'
+  },
+
+  // The sound choice over the loading screen, and the mute button at the top right.
+  sound: {
+    promptLabel: 'How do you want to enter?',
+    fullExperience: 'Full experience',
+    muted: 'Better mute, please',
+    mute: 'Mute',
+    unmute: 'Unmute'
+  },
+
+  loader: {
+    loading: 'Loading'
+  },
+
+  menu: {
+    aboutMe: 'About me',
+    garden: 'Garden',
+    experience: 'Experience',
+    workInProgress: 'Work in progress'
+  },
+
+  // The About me and Experience cards (dialogs).
+  cards: {
+    close: 'Close',
+    closeLabel: 'Close card',
+    socialProfileLabel: '{name} on {network}',
+    experienceHeading: 'Experience',
+    companyLogoAlt: '{company} logo'
+  },
+
+  // The text version of the home page (AccessibleContent.vue): visually hidden, read by
+  // screen readers.
+  homeText: {
+    socialProfiles: 'Social profiles',
+    otherSites: 'Other sites',
+    experienceHeading: 'Experience',
+    roleAtCompany: '{role} at {company}',
+    gardenHeading: 'Garden',
+    gardenIntro: 'Notes, and links to talks, podcasts, courses and open source published elsewhere.',
+    noteLabel: 'Note',
+    // After a Pointer's badge when its Resource is in the other language.
+    resourceLanguageSuffixes: { en: ' (in English)', es: ' (in Spanish)' }
+  },
+
+  garden: {
+    heading: 'Garden',
+    isEmpty: 'Nothing planted yet.',
+    navLabel: 'Garden',
+    // Keyed by the badge key: the Pointer's type, or its Kind for an Other.
+    pointerBadges: {
+      post: 'Post',
+      talk: 'Talk',
+      podcast: 'Podcast',
+      course: 'Course',
+      oss: 'Open source'
+    },
+    // Shown on a Pointer whose Resource language differs from the Reading language.
+    resourceLanguageNotes: { en: 'In English', es: 'In Spanish' },
+    // A Pointer's own page (GardenPointer.vue).
+    pointerPage: {
+      // The main link out to the Resource, keyed like pointerBadges.
+      openResource: {
+        post: 'Read the post',
+        talk: 'Watch the talk',
+        podcast: 'Listen to the episode',
+        course: 'Go to the course',
+        oss: 'See the repository'
+      },
+      platformsHeading: 'Also on',
+      creatorHeading: 'More from {name}',
+      shareHeading: 'Share',
+      profilesHeading: 'Find me on'
+    }
+  },
+
+  error: {
+    pageNotFound: 'Page not found',
+    somethingWentWrong: 'Something went wrong',
+    navLabel: 'Where to go next'
+  }
+}

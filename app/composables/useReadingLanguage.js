@@ -1,16 +1,14 @@
 import { computed } from 'vue'
-import { useHead, useState } from '#imports'
+import { useHead, useI18n } from '#imports'
 import {
-  DEFAULT_READING_LANGUAGE,
   HTML_LANG_BY_READING_LANGUAGE,
   READING_LANGUAGES,
   READING_LANGUAGE_STORAGE_KEY
 } from '#shared/readingLanguage'
-import { GARDEN_UI_STRINGS } from '#shared/gardenUiStrings'
 
-// localStorage can throw (blocked storage, some private modes). The Garden then stays in
+// localStorage can throw (blocked storage, some private modes). The site then stays in
 // English and the choice lasts until the page is left.
-const readStoredReadingLanguage = () => {
+export const readStoredReadingLanguage = () => {
   try {
     const storedReadingLanguage = localStorage.getItem(READING_LANGUAGE_STORAGE_KEY)
     return READING_LANGUAGES.includes(storedReadingLanguage) ? storedReadingLanguage : null
@@ -27,27 +25,23 @@ const storeReadingLanguage = (readingLanguage) => {
   }
 }
 
-// The visitor's Reading language and the Garden's UI strings in it. The server and the
-// first client render always use English (that is the prerendered copy); the
-// reading-language plugin swaps in the stored choice once the page has hydrated.
+// The visitor's Reading language: @nuxtjs/i18n's locale, kept in localStorage so the
+// choice follows the visitor between the home page and the Garden, and to later visits.
+// The server and the first client render always use English (the prerendered copy); the
+// reading-language plugin applies the stored choice once the page has hydrated.
 export const useReadingLanguage = () => {
-  const readingLanguage = useState('reading-language', () => DEFAULT_READING_LANGUAGE)
-  const uiStrings = computed(() => GARDEN_UI_STRINGS[readingLanguage.value])
+  const { locale, setLocale } = useI18n()
 
-  const setReadingLanguage = (nextReadingLanguage) => {
-    readingLanguage.value = nextReadingLanguage
+  const setReadingLanguage = async (nextReadingLanguage) => {
     storeReadingLanguage(nextReadingLanguage)
+    await setLocale(nextReadingLanguage)
   }
 
-  const restoreStoredReadingLanguage = () => {
-    readingLanguage.value = readStoredReadingLanguage() ?? DEFAULT_READING_LANGUAGE
-  }
-
-  return { readingLanguage, uiStrings, setReadingLanguage, restoreStoredReadingLanguage }
+  return { readingLanguage: locale, setReadingLanguage }
 }
 
-// <html lang> follows the Reading language on the pages that have one (the Garden and the
-// 404). Other pages keep the site default from nuxt.config.js.
+// <html lang> follows the Reading language. Called by app.vue, and by error.vue, which
+// renders instead of app.vue.
 export const useReadingLanguageHtmlLang = () => {
   const { readingLanguage } = useReadingLanguage()
   useHead({

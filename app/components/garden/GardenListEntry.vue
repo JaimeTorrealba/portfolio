@@ -1,58 +1,27 @@
 <script setup>
 import { computed } from 'vue'
-import { NuxtLink } from '#components'
-import { getPointerBadgeKey, isPointer, isResourceInOtherLanguage } from '#shared/garden'
-import { useReadingLanguage } from '@/composables/useReadingLanguage'
-import ExternalLinkIcon from '@/assets/icons/ExternalLink.vue'
+import { isPointer } from '#shared/garden'
+import GardenPointerLabels from '@/components/garden/GardenPointerLabels.vue'
 
-// One Entry in the Garden list, in the Reading language. A Note links to its own page; a
-// Pointer opens its Resource in a new tab and carries a badge with its type (or its Kind,
-// for an Other), plus a note when its Resource is in the other language.
+// One Entry in the Garden list, in the Reading language. Every Entry opens its own page
+// (/garden/<slug>); a Pointer also carries its badge and, when its Resource is in the
+// other language, a note that says so. The Pointer's page links out to the Resource.
 const props = defineProps({
   gardenEntry: { type: Object, required: true }
 })
 
-const { readingLanguage, uiStrings } = useReadingLanguage()
-
 const isPointerEntry = computed(() => isPointer(props.gardenEntry))
-const pointerBadgeLabel = computed(
-  () => uiStrings.value.pointerBadges[getPointerBadgeKey(props.gardenEntry)]
-)
-const resourceLanguageNote = computed(() =>
-  isResourceInOtherLanguage(props.gardenEntry, readingLanguage.value)
-    ? uiStrings.value.resourceLanguageNotes[props.gardenEntry.resourceLang]
-    : null
-)
-
-const entryLinkTag = computed(() => (isPointerEntry.value ? 'a' : NuxtLink))
-const entryLinkAttributes = computed(() =>
-  isPointerEntry.value
-    ? {
-        href: props.gardenEntry.url,
-        hreflang: props.gardenEntry.resourceLang,
-        target: '_blank',
-        rel: 'noopener noreferrer'
-      }
-    : { to: props.gardenEntry.path }
-)
 </script>
 
 <template>
   <li>
-    <component :is="entryLinkTag" v-bind="entryLinkAttributes" class="garden-list-entry">
+    <NuxtLink :to="gardenEntry.path" class="garden-list-entry">
       <div class="garden-list-entry__heading">
-        <h2 class="garden-list-entry__title">
-          {{ gardenEntry.title
-          }}<ExternalLinkIcon v-if="isPointerEntry" class="garden-list-entry__external-icon" />
-        </h2>
-        <span v-if="isPointerEntry" class="garden-list-entry__badge">{{ pointerBadgeLabel }}</span>
-        <span v-if="resourceLanguageNote" class="garden-list-entry__resource-language">
-          {{ resourceLanguageNote }}
-        </span>
+        <h2 class="garden-list-entry__title">{{ gardenEntry.title }}</h2>
+        <GardenPointerLabels v-if="isPointerEntry" :pointer="gardenEntry" />
       </div>
       <p class="garden-list-entry__description">{{ gardenEntry.description }}</p>
-      <span v-if="isPointerEntry" class="visually-hidden">{{ uiStrings.opensInNewTab }}</span>
-    </component>
+    </NuxtLink>
   </li>
 </template>
 
@@ -76,33 +45,6 @@ const entryLinkAttributes = computed(() =>
   text-decoration: underline;
   text-underline-offset: 0.25em;
   text-decoration-thickness: 1px;
-}
-
-/* Sized to the text, like the external-link icon in the home menu (MenuButton.vue). */
-.garden-list-entry__external-icon {
-  width: 0.55em;
-  height: 0.55em;
-  margin-left: 0.3em;
-  vertical-align: 0.15em;
-}
-
-.garden-list-entry__badge {
-  flex-shrink: 0;
-  padding: 0.15em 0.6em;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.garden-list-entry__resource-language {
-  flex-shrink: 0;
-  font-size: 0.85rem;
-  font-style: italic;
-  opacity: 0.75;
-  white-space: nowrap;
 }
 
 .garden-list-entry__description {

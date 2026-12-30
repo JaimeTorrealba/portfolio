@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { definePageMeta, queryCollection, useAsyncData } from '#imports'
+import { definePageMeta, queryCollection, useAsyncData, useI18n } from '#imports'
 import { getEntriesInReadingLanguage, queryEveryLanguageCopy } from '#shared/garden'
 import { useReadingLanguage } from '@/composables/useReadingLanguage'
 import { useGardenPageHead } from '@/composables/useGardenPageHead'
@@ -16,7 +16,8 @@ useGardenPageHead({
   ogType: 'website'
 })
 
-const { readingLanguage, uiStrings } = useReadingLanguage()
+const { t } = useI18n()
+const { readingLanguage } = useReadingLanguage()
 
 // Every Entry (Notes and Pointers) in both languages, in Nuxt Content's default order: no
 // sort, filters, dates or tags. Both copies are in the page's payload, so the list
@@ -36,7 +37,7 @@ const gardenEntries = computed(
 </script>
 
 <template>
-  <h1 class="garden-list__heading">{{ uiStrings.gardenHeading }}</h1>
+  <h1 class="garden-list__heading">{{ t('garden.heading') }}</h1>
   <ul v-if="gardenEntries?.length" class="garden-list">
     <GardenListEntry
       v-for="gardenEntry in gardenEntries"
@@ -44,7 +45,7 @@ const gardenEntries = computed(
       :garden-entry="gardenEntry"
     />
   </ul>
-  <p v-else>{{ uiStrings.gardenIsEmpty }}</p>
+  <p v-else>{{ t('garden.isEmpty') }}</p>
 </template>
 
 <style scoped>

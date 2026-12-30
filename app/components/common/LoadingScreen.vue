@@ -1,5 +1,8 @@
 <script setup>
 import { onMounted, onUnmounted, nextTick, ref } from 'vue'
+import { useI18n } from '#imports'
+import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
+import { useProfileInReadingLanguage } from '@/composables/useProfileInReadingLanguage'
 import { useMainStore } from '@/stores'
 import { prefersReducedMotion } from '@/utils/motion.js'
 import { createLoaderClock } from '@/utils/spiralLoader/clock.js'
@@ -7,6 +10,8 @@ import { createLoaderClock } from '@/utils/spiralLoader/clock.js'
 // import Azathoth from "@/assets/icons/Lovecraft/Azathoth.vue";
 
 const store = useMainStore()
+const { t } = useI18n()
+const { personInReadingLanguage } = useProfileInReadingLanguage()
 const foregroundRef = ref(null)
 
 // Each ring and the direction it spins in.
@@ -62,7 +67,7 @@ onMounted(async () => {
 <template>
   <Transition mode="out-in" :css="false" @leave="playLoaderExit" @after-leave="onLoaderRemoved">
     <div v-if="!store.sceneRevealed" class="perfect-center" role="status">
-      <span class="visually-hidden">Loading</span>
+      <span class="visually-hidden">{{ t('loader.loading') }}</span>
       <!-- Decorative: the ring text would otherwise be read out in three languages. -->
       <div aria-hidden="true">
         <div ref="foregroundRef">
@@ -102,8 +107,10 @@ onMounted(async () => {
           </text>
         </svg>
         -->
+        <!-- The job title ring is translated, so it waits behind the reading-language gate
+             for a returning Spanish reader; the name ring never changes. -->
         <svg
-          class="center-svg-second"
+          :class="['center-svg-second', READING_LANGUAGE_GATE_CLASS]"
           id="secondText"
           width="400%"
           viewBox="0 0 500 500"
@@ -129,7 +136,9 @@ onMounted(async () => {
             y="195.63"
             x="134.492"
           >
-            <textPath startOffset="127" xlink:href="#ring-path-second">Creative developer</textPath>
+            <textPath startOffset="127" xlink:href="#ring-path-second">{{
+              personInReadingLanguage.jobTitle
+            }}</textPath>
           </text>
         </svg>
         <svg

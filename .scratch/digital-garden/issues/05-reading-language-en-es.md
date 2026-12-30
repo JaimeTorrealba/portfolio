@@ -33,3 +33,5 @@
   - The toggle and Spanish text appear on every error page, not only the 404.
   - Check visually that a Note page reloaded with Spanish stored shows no English frame (the gate opens after one `nextTick`; `ContentRenderer` resolves components only on its first setup).
 - Every follow-up above now lives in [11: Reading language and Garden SEO follow-ups](11-reading-language-and-seo-follow-ups.md).
+
+**2026-12-30** — Scope changed: the Reading language is now site-wide, and the home page (menu, cards, sound choice, loader, hidden text version) is translated too. `@nuxtjs/i18n` (no_prefix) replaced the strings table (`shared/gardenUiStrings.js` → `i18n/messages/en.js` and `es.js`) and the `useState` behind `useReadingLanguage`. The localStorage key, the head-script gate and "first visit is English" are unchanged. The toggle moved to `app/components/common/ReadingLanguageToggle.vue` and also sits on `/`. See [ADR 0002](../../../docs/adr/0002-site-wide-reading-language-with-nuxt-i18n.md). The "not `@nuxtjs/i18n`" and "The home page is not translated" lines above are superseded.

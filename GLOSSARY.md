@@ -17,12 +17,20 @@ An Entry whose body is written in the Garden itself and is read on its own page.
 _Avoid_: Article, essay
 
 **Pointer**:
-An Entry that describes a Resource published elsewhere and links out to it. Its type is Post, Talk, Podcast or Other.
+An Entry that describes a Resource published elsewhere. It has its own page, with a cover image, that links out to the Resource and lists its Platforms and Creator. Its type is Post, Talk, Podcast or Other.
 _Avoid_: External entry, link
 
 **Resource**:
 The piece of work a Pointer links to (a published article, a talk video, a podcast episode, a course, a repository). Lives outside the site and exists in exactly one language.
 _Avoid_: Source, target
+
+**Platform**:
+Another place the same Resource is published (a podcast episode on Spotify as well as YouTube, a package on npm as well as GitHub). Listed on the Pointer's page under "Also on".
+_Avoid_: Mirror, channel
+
+**Creator**:
+Whoever hosted or published a Resource that is not Jaime's own (a podcast, a conference, a course platform), with links to their accounts on the Pointer's page.
+_Avoid_: Host, organiser, publisher
 
 **Post**:
 A Pointer to a written piece published on another site.
@@ -44,8 +52,8 @@ _Avoid_: Subtype, category
 ## Language
 
 **Reading language**:
-The language the visitor chose for the Garden: UK English (default) or Spanish.
-_Avoid_: Locale (in conversation), site language
+The language the visitor chose for the whole site (the home page, the Garden and the error pages): UK English (default) or Spanish. One choice, shared by every page and kept for later visits.
+_Avoid_: Locale (in conversation), site language, Garden language
 
 **Resource language**:
 The one language a Resource exists in. When it differs from the Reading language, the Entry says so.

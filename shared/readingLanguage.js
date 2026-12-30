@@ -1,18 +1,29 @@
-// The Garden's Reading language (GLOSSARY.md): UK English by default, or Spanish. Chosen
-// client-side and kept in localStorage, on one URL per Entry (docs/adr/0001). Plain code
-// with no Nuxt imports: nuxt.config.js imports the head script and style below.
+// The site's Reading language (GLOSSARY.md): UK English by default, or Spanish, shared by
+// the home page, the Garden and the error pages. Chosen client-side and kept in
+// localStorage, on one URL per page (docs/adr/0001, docs/adr/0002). Plain code with no
+// Nuxt imports: nuxt.config.js imports the i18n locales, head script and style below.
 
 export const READING_LANGUAGES = ['en', 'es']
 
 // First visits get English, whatever the browser language.
 export const DEFAULT_READING_LANGUAGE = 'en'
 
+// Named when only the Garden had a Reading language. Kept as-is: renaming it would make
+// every returning visitor lose their choice.
 export const READING_LANGUAGE_STORAGE_KEY = 'garden-reading-language'
 
 export const HTML_LANG_BY_READING_LANGUAGE = { en: 'en-GB', es: 'es' }
 
-// Garden content carries the gate class. While <html> has the pending class, the gate is
-// hidden, so a returning Spanish reader never sees the prerendered English copy.
+// @nuxtjs/i18n's `locales` option: `language` becomes <html lang>.
+export const READING_LANGUAGE_LOCALES = READING_LANGUAGES.map((readingLanguage) => ({
+  code: readingLanguage,
+  language: HTML_LANG_BY_READING_LANGUAGE[readingLanguage]
+}))
+
+// Text that renders before the stored choice is applied carries the gate class (the Garden
+// frame, the error page, and on the home page the sound choice, the loader's text ring,
+// the language toggle and the hidden text version). While <html> has the pending class,
+// the gate is hidden, so a returning Spanish reader never sees the prerendered English.
 export const READING_LANGUAGE_GATE_CLASS = 'reading-language-gate'
 export const READING_LANGUAGE_PENDING_CLASS = 'reading-language-pending'
 

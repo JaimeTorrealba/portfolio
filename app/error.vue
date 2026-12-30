@@ -1,23 +1,24 @@
 <script setup>
 import { computed } from 'vue'
-import { useHead } from '#imports'
+import { useHead, useI18n } from '#imports'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
-import { useReadingLanguage, useReadingLanguageHtmlLang } from '@/composables/useReadingLanguage'
-import ReadingLanguageToggle from '@/components/garden/ReadingLanguageToggle.vue'
+import { useReadingLanguageHtmlLang } from '@/composables/useReadingLanguage'
+import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
 
 // Shown for every error, most often an unknown URL. Deliberately plain: no scene and no
-// loading screen, just the site's fonts and colours. Its text follows the Garden's
-// Reading language, with the same toggle and the same gate as the Garden pages.
+// loading screen, just the site's fonts and colours. Its text follows the Reading
+// language, with the same toggle and the same gate as the Garden pages. It renders instead
+// of app.vue, so it sets <html lang> itself.
 const props = defineProps({
   error: { type: Object, required: true }
 })
 
-const { uiStrings } = useReadingLanguage()
+const { t } = useI18n()
 useReadingLanguageHtmlLang()
 
 const isPageNotFound = computed(() => props.error.status === 404)
 const errorHeading = computed(() =>
-  isPageNotFound.value ? uiStrings.value.pageNotFound : uiStrings.value.somethingWentWrong
+  t(isPageNotFound.value ? 'error.pageNotFound' : 'error.somethingWentWrong')
 )
 
 useHead({
@@ -34,13 +35,13 @@ useHead({
     <main class="error-page__main">
       <p class="error-page__status">{{ error.status }}</p>
       <h1 class="error-page__heading">{{ errorHeading }}</h1>
-      <nav :aria-label="uiStrings.errorNavLabel">
+      <nav :aria-label="t('error.navLabel')">
         <ul class="error-page__links">
           <li>
-            <NuxtLink to="/">{{ uiStrings.homeLink }}</NuxtLink>
+            <NuxtLink to="/">{{ t('common.homeLink') }}</NuxtLink>
           </li>
           <li>
-            <NuxtLink to="/garden">{{ uiStrings.gardenLink }}</NuxtLink>
+            <NuxtLink to="/garden">{{ t('common.gardenLink') }}</NuxtLink>
           </li>
         </ul>
       </nav>

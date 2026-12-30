@@ -1,21 +1,19 @@
 <script setup>
 import { computed, onMounted } from 'vue'
-import { useRoute } from '#imports'
+import { useI18n, useRoute } from '#imports'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
-import { useReadingLanguage, useReadingLanguageHtmlLang } from '@/composables/useReadingLanguage'
 import { useMainStore } from '@/stores'
 import { playGardenEnter } from '@/utils/homeGardenTransition.js'
-import ReadingLanguageToggle from '@/components/garden/ReadingLanguageToggle.vue'
+import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
 
-// Shared frame for the Garden list and the Note pages: no loading screen and no scene,
-// just the site's fonts and colours, and the Reading language toggle. Note pages link
+// Shared frame for the Garden list and the Entry pages: no loading screen and no scene,
+// just the site's fonts and colours, and the Reading language toggle. Entry pages link
 // back to the Garden and home; the list only needs home. The whole frame sits behind the
 // reading-language gate, so a returning Spanish reader never sees it in English.
 const route = useRoute()
-const isOnNotePage = computed(() => route.name === 'garden-slug')
+const isOnEntryPage = computed(() => route.name === 'garden-slug')
 
-const { uiStrings } = useReadingLanguage()
-useReadingLanguageHtmlLang()
+const { t } = useI18n()
 
 // The home ↔ Garden transition (utils/homeGardenTransition.js): the frame rises out of
 // the #111 background on arrival from home and sinks back into it on the way there; with
@@ -33,12 +31,12 @@ onMounted(playGardenEnter)
 <template>
   <div :class="['garden', READING_LANGUAGE_GATE_CLASS]" :style="gardenVeilStyle">
     <header class="garden__header">
-      <nav class="garden__nav" :aria-label="uiStrings.gardenNavLabel">
-        <NuxtLink v-if="isOnNotePage" to="/garden">
-          <span aria-hidden="true">← </span>{{ uiStrings.gardenLink }}
+      <nav class="garden__nav" :aria-label="t('garden.navLabel')">
+        <NuxtLink v-if="isOnEntryPage" to="/garden">
+          <span aria-hidden="true">← </span>{{ t('common.gardenLink') }}
         </NuxtLink>
         <NuxtLink to="/">
-          <span v-if="!isOnNotePage" aria-hidden="true">← </span>{{ uiStrings.homeLink }}
+          <span v-if="!isOnEntryPage" aria-hidden="true">← </span>{{ t('common.homeLink') }}
         </NuxtLink>
       </nav>
       <ReadingLanguageToggle />

@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { useI18n } from '#imports'
 import ExternalLinkIcon from '@/assets/icons/ExternalLink.vue'
 
 // The text button used by the menu and the sound choice screen, so one style and one
@@ -22,6 +23,7 @@ defineProps({
   internalHref: { type: String, default: '' }
 })
 
+const { t } = useI18n()
 const buttonRef = ref(null)
 
 // theMenu.vue sends focus back to the button that opened a card.
@@ -41,7 +43,7 @@ defineExpose({ focus: () => buttonRef.value?.focus() })
       <slot />
       <ExternalLinkIcon class="menu-btn__external-icon" />
     </span>
-    <span class="visually-hidden">(opens in a new tab)</span>
+    <span class="visually-hidden">{{ t('common.opensInNewTab') }}</span>
   </a>
   <NuxtLink v-else-if="internalHref" class="menu-btn" :to="internalHref">
     <span class="menu-btn__label"><slot /></span>
@@ -54,7 +56,9 @@ defineExpose({ focus: () => buttonRef.value?.focus() })
     :aria-disabled="workInProgress || undefined"
   >
     <span class="menu-btn__label"><slot /></span>
-    <span v-if="workInProgress" class="menu-btn__tooltip" role="tooltip"> Work in progress </span>
+    <span v-if="workInProgress" class="menu-btn__tooltip" role="tooltip">
+      {{ t('menu.workInProgress') }}
+    </span>
   </button>
 </template>
 

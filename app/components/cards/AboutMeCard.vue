@@ -7,10 +7,14 @@ import { prefersReducedMotion } from '@/utils/motion.js'
 import RRSS from '@/components/common/RRSS.vue'
 import SignatureJT from '@/assets/icons/SignatureJT.vue'
 import CardFrame from '@/components/cards/CardFrame.vue'
-import { person } from '#shared/profile'
+import { useReadingLanguage } from '@/composables/useReadingLanguage'
+import { useProfileInReadingLanguage } from '@/composables/useProfileInReadingLanguage'
 gsap.registerPlugin(SplitText)
 
 const emit = defineEmits(['close'])
+
+const { readingLanguage } = useReadingLanguage()
+const { personInReadingLanguage } = useProfileInReadingLanguage()
 
 const titleRef = ref(null)
 const subTitleRef = ref(null)
@@ -71,13 +75,15 @@ onBeforeUnmount(() => animationContext.kill())
   <section class="container" role="dialog" aria-modal="true" aria-labelledby="about-card-title">
     <CardFrame class="card-panel" :seed="7" @close="emit('close')">
       <div class="glass-content">
-        <div class="content-glass">
+        <!-- Keyed by the Reading language: SplitText rebuilds these paragraphs' DOM, so Vue
+             could no longer update their text in place; a new language re-creates them. -->
+        <div :key="readingLanguage" class="content-glass">
           <div class="overflow-hidden">
-            <h2 id="about-card-title" ref="titleRef" class="is-size-1">{{ person.name }}</h2>
-            <p ref="subTitleRef" class="is-size-2">{{ person.jobTitle }}</p>
+            <h2 id="about-card-title" ref="titleRef" class="is-size-1">{{ personInReadingLanguage.name }}</h2>
+            <p ref="subTitleRef" class="is-size-2">{{ personInReadingLanguage.jobTitle }}</p>
           </div>
-          <p ref="firstTextRef" class="text-container">{{ person.bio[0] }}</p>
-          <p ref="secondTextRef">{{ person.bio[1] }}</p>
+          <p ref="firstTextRef" class="text-container">{{ personInReadingLanguage.bio[0] }}</p>
+          <p ref="secondTextRef">{{ personInReadingLanguage.bio[1] }}</p>
         </div>
         <span class="signature">
           <SignatureJT />

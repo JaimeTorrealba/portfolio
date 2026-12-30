@@ -1,10 +1,11 @@
 // How the plain-text surfaces describe a Garden Entry: llms.txt, llms-full.txt, the
-// Markdown twin of the home page (server/utils/) and the hidden accessible layer
-// (AccessibleContent.vue). They are always in English and read the English copy of every
-// Entry: only English is indexed (docs/adr/0001-garden-language-chosen-client-side.md).
+// Markdown twin of the home page (server/utils/). They are always in English and read the
+// English copy of every Entry: only English is indexed
+// (docs/adr/0001-garden-language-chosen-client-side.md). The hidden accessible layer
+// (AccessibleContent.vue) follows the Reading language instead, with the same fields.
 
 import { site } from './profile.js'
-import { GARDEN_UI_STRINGS } from './gardenUiStrings.js'
+import englishMessages from '../i18n/messages/en.js'
 import { getPointerBadgeKey, isPointer, isResourceInOtherLanguage } from './garden.js'
 
 // The fields every plain-text surface reads, for Nuxt Content's `.select()`.
@@ -20,14 +21,14 @@ export const GARDEN_ENTRY_TEXT_FIELDS = [
 
 export const RESOURCE_LANGUAGE_NAMES = { en: 'English', es: 'Spanish' }
 
-// A Pointer links out to its Resource; a Note to its own page in the Garden.
-export const getGardenEntryLink = (gardenEntry) =>
-  isPointer(gardenEntry) ? gardenEntry.url : `${site.url}${gardenEntry.path}`
+// Every Entry, Note or Pointer, links to its own page in the Garden; a Pointer's page
+// links out to its Resource.
+export const getGardenEntryLink = (gardenEntry) => `${site.url}${gardenEntry.path}`
 
 // "Note", or the Pointer's badge as the English Garden list shows it (Talk, Course…).
 export const getGardenEntryTypeLabel = (gardenEntry) =>
   isPointer(gardenEntry)
-    ? GARDEN_UI_STRINGS.en.pointerBadges[getPointerBadgeKey(gardenEntry)]
+    ? englishMessages.garden.pointerBadges[getPointerBadgeKey(gardenEntry)]
     : 'Note'
 
 // " (in Spanish)" for a Pointer whose Resource is not in English, otherwise empty.

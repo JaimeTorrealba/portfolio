@@ -10,9 +10,15 @@ import Github from '@/assets/icons/RRSS/Github.vue'
 import Linkedin from '@/assets/icons/RRSS/Linkedin.vue'
 import Codepen from '@/assets/icons/RRSS/Codepen.vue'
 import BlueSky from '@/assets/icons/RRSS/Bluesky.vue'
+import { useI18n } from '#imports'
 import { person, socials } from '#shared/profile'
 
 const store = useMainStore()
+const { t } = useI18n()
+
+// "Jaime Torrealba on Bluesky", in the Reading language.
+const getSocialProfileLabel = (social) =>
+  t('cards.socialProfileLabel', { name: person.name, network: social.label })
 const rrssRef = ref(null)
 
 // Scoped to this component (the selector used to match the whole document) and killed
@@ -55,7 +61,7 @@ const showTooltipCodepen = ref(false)
           :href="socials.bluesky.url"
           target="_blank"
           rel="me noopener noreferrer"
-          :aria-label="`${person.name} on ${socials.bluesky.label}`"
+          :aria-label="getSocialProfileLabel(socials.bluesky)"
           @pointerenter="playHoverSoundOnMouseEnter"
           @mouseenter="showTooltipBlueSky = true"
           @mouseleave="showTooltipBlueSky = false"
@@ -72,7 +78,7 @@ const showTooltipCodepen = ref(false)
           :href="socials.twitter.url"
           target="_blank"
           rel="me noopener noreferrer"
-          :aria-label="`${person.name} on ${socials.twitter.label}`"
+          :aria-label="getSocialProfileLabel(socials.twitter)"
           @pointerenter="playHoverSoundOnMouseEnter"
           @mouseenter="showTooltipTwitter = true"
           @mouseleave="showTooltipTwitter = false"
@@ -90,7 +96,7 @@ const showTooltipCodepen = ref(false)
           :href="socials.github.url"
           target="_blank"
           rel="me noopener noreferrer"
-          :aria-label="`${person.name} on ${socials.github.label}`"
+          :aria-label="getSocialProfileLabel(socials.github)"
           @pointerenter="playHoverSoundOnMouseEnter"
           @mouseenter="showTooltipGithub = true"
           @mouseleave="showTooltipGithub = false"
@@ -107,7 +113,7 @@ const showTooltipCodepen = ref(false)
           :href="socials.linkedin.url"
           target="_blank"
           rel="me noopener noreferrer"
-          :aria-label="`${person.name} on ${socials.linkedin.label}`"
+          :aria-label="getSocialProfileLabel(socials.linkedin)"
           @pointerenter="playHoverSoundOnMouseEnter"
           @mouseenter="showTooltipLinkedin = true"
           @mouseleave="showTooltipLinkedin = false"
@@ -124,7 +130,7 @@ const showTooltipCodepen = ref(false)
           :href="socials.codepen.url"
           target="_blank"
           rel="me noopener noreferrer"
-          :aria-label="`${person.name} on ${socials.codepen.label}`"
+          :aria-label="getSocialProfileLabel(socials.codepen)"
           @pointerenter="playHoverSoundOnMouseEnter"
           @mouseenter="showTooltipCodepen = true"
           @mouseleave="showTooltipCodepen = false"

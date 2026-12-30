@@ -4,9 +4,13 @@ import { gsap } from 'gsap'
 import { fadeInText } from '@/utils/gsaps.js'
 import CardFrame from '@/components/cards/CardFrame.vue'
 import AnimatedList from '@/components/common/AnimatedList.vue'
-import { experiences } from '#shared/profile'
+import { useI18n } from '#imports'
+import { useProfileInReadingLanguage } from '@/composables/useProfileInReadingLanguage'
 
 const emit = defineEmits(['close'])
+
+const { t } = useI18n()
+const { experiencesInReadingLanguage } = useProfileInReadingLanguage()
 
 const titleRef = ref(null)
 
@@ -28,10 +32,12 @@ onBeforeUnmount(() => titleContext?.kill())
     <CardFrame class="card-panel" :seed="41" @close="emit('close')">
       <div class="glass-content">
         <div class="overflow-hidden">
-          <h2 id="experience-card-title" ref="titleRef" class="is-size-1">Experience</h2>
+          <h2 id="experience-card-title" ref="titleRef" class="is-size-1">
+            {{ t('cards.experienceHeading') }}
+          </h2>
         </div>
         <AnimatedList
-          :items="experiences"
+          :items="experiencesInReadingLanguage"
           list-class="experience-list"
           item-class="experience-item"
         >
@@ -40,7 +46,7 @@ onBeforeUnmount(() => titleContext?.kill())
               :src="item.logo"
               class="experience-logo"
               :style="item.logoBg && { background: item.logoBg }"
-              :alt="`${item.title} logo`"
+              :alt="t('cards.companyLogoAlt', { company: item.title })"
               width="36"
               height="36"
             />
@@ -49,7 +55,7 @@ onBeforeUnmount(() => titleContext?.kill())
               <p class="experience-period">{{ item.period }}</p>
               <p class="experience-description">{{ item.description }}</p>
             </div>
-            <span class="experience-role" :data-role="item.role">{{ item.role }}</span>
+            <span class="experience-role" :data-role="item.englishRole">{{ item.role }}</span>
           </template>
         </AnimatedList>
       </div>
