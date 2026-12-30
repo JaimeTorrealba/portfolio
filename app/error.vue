@@ -4,11 +4,12 @@ import { useHead, useI18n } from '#imports'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
 import { useReadingLanguageHtmlLang } from '@/composables/useReadingLanguage'
 import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
+import SettingsMenu from '@/components/common/SettingsMenu.vue'
 
 // Shown for every error, most often an unknown URL. Deliberately plain: no scene and no
 // loading screen, just the site's fonts and colours. Its text follows the Reading
-// language, with the same toggle and the same gate as the Garden pages. It renders instead
-// of app.vue, so it sets <html lang> itself.
+// language, with the same settings menu (Reading language only) and the same gate as the
+// Garden pages. It renders instead of app.vue, so it sets <html lang> itself.
 const props = defineProps({
   error: { type: Object, required: true }
 })
@@ -29,9 +30,9 @@ useHead({
 
 <template>
   <div :class="['error-page', READING_LANGUAGE_GATE_CLASS]">
-    <header class="error-page__header">
-      <ReadingLanguageToggle />
-    </header>
+    <SettingsMenu :options="['readingLanguage']">
+      <template #readingLanguage><ReadingLanguageToggle /></template>
+    </SettingsMenu>
     <main class="error-page__main">
       <p class="error-page__status">{{ error.status }}</p>
       <h1 class="error-page__heading">{{ errorHeading }}</h1>
@@ -55,11 +56,6 @@ useHead({
   display: grid;
   grid-template-rows: auto 1fr;
   padding: 1.5rem;
-}
-
-.error-page__header {
-  display: flex;
-  justify-content: flex-end;
 }
 
 .error-page__main {

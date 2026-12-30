@@ -235,3 +235,11 @@
 
 ### Image alt text
 **Answer:** Required alt: `image` (shared by both copies) and `imageAlt` (translated) are both required on a Pointer
+
+## Settings radial menu (gear button with Lang, Sound, Theme) — 2026-12-30 20:11
+
+### Gear corner
+**Answer:** Top right (same corner as today's sound and EN/ES buttons), on both the home page and the Garden
+
+### Error page
+**Answer:** Gear with Lang only

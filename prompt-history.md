@@ -186,3 +186,14 @@
 ## Pointer pages: one page per Garden Pointer (image, title, description, link, RRSS) — 2026-12-30 11:34
 
 1. If you visit the garden of maggie for example you can see that each entry is a page (not a direct link). Let's start creating separate pages for each section, both in Spanish and English. The content will be added later, but we need to define a format: image, title, description, link, RRSS. The minimal structure for each of these small pages. I'm talking about the links we got on the garden (the podcasts, the OSS, the courses, etc).
+
+## Settings radial menu (language, sound, theme) — 2026-12-30 20:11
+
+1. Now for ordering, instead of a sound button at the top left, we will have a settings button with the typical gears icon that opens as a radial menu (https://una.im/radial-menu, pure CSS). Options on index: Lang, Sound. On the Garden: Lang, Theme (default dark mode; not built yet, create a ticket if none exists). The Lang button is a switch between EN and ES (EN default).
+2. Error: Cannot find module 'C:\i18n\messages\en.js' imported from .nuxt/dev/index.mjs (dev server crash).
+3. Small detail: the radial menu, when first loading the Garden page, appears for a split second at the centre of the screen and then moves; this doesn't look good.
+
+## Rendering mode: is the Nuxt site an MPA or an SPA? — 2026-12-30 20:13
+
+1. Question this is a nuxt project, is this a MPA? or is still a SPA?
+2. Why there aren't any garden posts?

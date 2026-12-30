@@ -6,6 +6,9 @@ import { useMainStore } from '@/stores'
 const store = useMainStore()
 const { t } = useI18n()
 
+// The sound option of the settings menu on the home page (SettingsMenu.vue styles the
+// button). It stays mounted while the menu is closed, so the audio keeps playing.
+//
 // Created on the first click rather than at load: the MP3 is large, and `new Audio()`
 // starts downloading straight away, even for visitors who never hear it.
 let walkingAudio = null
@@ -106,7 +109,7 @@ function toggle() {
     v-if="!store.reducedMotion"
     @pointerdown.stop
     @click="toggle"
-    class="sound-btn"
+    class="sound-toggle"
     :aria-label="t(playing ? 'sound.mute' : 'sound.unmute')"
   >
     <svg
@@ -114,8 +117,8 @@ function toggle() {
       focusable="false"
       v-if="playing"
       xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -132,8 +135,8 @@ function toggle() {
       focusable="false"
       v-else
       xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -147,28 +150,3 @@ function toggle() {
     </svg>
   </button>
 </template>
-
-<style scoped>
-.sound-btn {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 100;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
-  color: white;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s;
-}
-
-.sound-btn:hover {
-  background: rgba(255, 255, 255, 0.18);
-}
-</style>

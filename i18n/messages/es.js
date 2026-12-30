@@ -16,6 +16,10 @@ export default {
     changed: 'Ahora lees en español'
   },
 
+  settings: {
+    open: 'Ajustes'
+  },
+
   sound: {
     promptLabel: '¿Cómo quieres entrar?',
     fullExperience: 'Experiencia completa',

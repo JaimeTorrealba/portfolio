@@ -3,11 +3,10 @@ import { computed, ref } from 'vue'
 import { useI18n } from '#imports'
 import { useReadingLanguage } from '@/composables/useReadingLanguage'
 
-// Plain EN / ES switch at the top of the home page, the Garden pages and the error page
-// (position and styling get refined later). One button: its accessible name starts with
-// the visible "EN / ES" (so voice control can target it), then says the current Reading
-// language and what pressing it does. The status line confirms the switch to screen
-// readers, in the new language.
+// The EN / ES switch, one round option in the settings menu (SettingsMenu.vue styles the
+// button). Its accessible name starts with the visible "EN ES" (so voice control can
+// target it), then says the current Reading language and what pressing it does. The
+// status line confirms the switch to screen readers, in the new language.
 const { t } = useI18n()
 const { readingLanguage, setReadingLanguage } = useReadingLanguage()
 
@@ -26,7 +25,6 @@ const switchReadingLanguage = async () => {
       <span class="reading-language-toggle__language" :class="{ 'is-current': !isReadingInSpanish }"
         >EN</span
       >
-      <span class="reading-language-toggle__separator">/</span>
       <span class="reading-language-toggle__language" :class="{ 'is-current': isReadingInSpanish }"
         >ES</span
       >
@@ -37,33 +35,21 @@ const switchReadingLanguage = async () => {
 </template>
 
 <style scoped>
-.reading-language-toggle__button {
-  padding: 0.25rem 0.5rem;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
+/* Two classes, to win over the menu's shared button rule (its `font: inherit`). */
+.reading-language-toggle .reading-language-toggle__button {
+  flex-direction: column;
+  gap: 0.05rem;
+  font-size: 0.65rem;
+  line-height: 1;
   letter-spacing: 0.08em;
-  cursor: pointer;
-}
-
-.reading-language-toggle__button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
 }
 
 .reading-language-toggle__language {
-  opacity: 0.55;
-}
-
-.reading-language-toggle__separator {
-  opacity: 0.35;
+  opacity: 0.45;
 }
 
 .reading-language-toggle__language.is-current {
   opacity: 1;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 </style>

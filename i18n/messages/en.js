@@ -18,12 +18,17 @@ export default {
   },
 
   readingLanguage: {
-    // The toggle's accessible name continues after the visible "EN / ES".
+    // The toggle's accessible name continues after the visible "EN" and "ES" (settings menu).
     toggleLabel: 'Reading language: English. Switch to Spanish',
     changed: 'Now reading in English'
   },
 
-  // The sound choice over the loading screen, and the mute button at the top right.
+  // The gear button at the top right that opens the settings menu.
+  settings: {
+    open: 'Settings'
+  },
+
+  // The sound choice over the loading screen, and the sound option of the settings menu.
   sound: {
     promptLabel: 'How do you want to enter?',
     fullExperience: 'Full experience',
