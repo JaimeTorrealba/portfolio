@@ -31,7 +31,15 @@ export const createArtSlot = ({ hostElement, className, followers = [] }) => {
   // Live: the SVG straight away. Baked: the live SVG first (unless the bitmap is cached,
   // or keepCurrent and something is already showing), then the <img> once decoded. If
   // baking fails, for example on a tainted canvas, the live SVG stays.
-  const render = async ({ markup, bake, bakeKey, width, height, isCurrent, keepCurrent = false }) => {
+  const render = async ({
+    markup,
+    bake,
+    bakeKey,
+    width,
+    height,
+    isCurrent,
+    keepCurrent = false
+  }) => {
     if (!bake) {
       show(parseSvg(markup))
       return

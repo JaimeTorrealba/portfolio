@@ -13,7 +13,8 @@ export const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY
 export const buildShineClipPath = (commandLists, overflow) =>
   `path(evenodd, "${commandLists.map((commands) => serializeCommands(commands, overflow, overflow)).join('')}")`
 
-export const supportsShine = () => CSS.supports('clip-path', 'path("M0 0Z")') && !prefersReducedMotion()
+export const supportsShine = () =>
+  CSS.supports('clip-path', 'path("M0 0Z")') && !prefersReducedMotion()
 
 export const createShine = (hostElement, className) => {
   const shineElement = document.createElement('span')
@@ -47,6 +48,6 @@ export const createShine = (hostElement, className) => {
       shineElement.remove()
       hostElement.style.removeProperty('--lx')
       hostElement.style.removeProperty('--ly')
-    },
+    }
   }
 }

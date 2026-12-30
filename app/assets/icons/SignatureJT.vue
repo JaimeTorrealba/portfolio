@@ -1,38 +1,40 @@
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watchEffect } from "vue";
-import { gsap } from "gsap";
-import { useMainStore } from "@/stores";
-import { prefersReducedMotion } from "@/utils/motion.js";
+import { nextTick, onBeforeUnmount, ref, watchEffect } from 'vue'
+import { gsap } from 'gsap'
+import { useMainStore } from '@/stores'
+import { prefersReducedMotion } from '@/utils/motion.js'
 
-const store = useMainStore();
-const pathRef = ref(null);
+const store = useMainStore()
+const pathRef = ref(null)
 
 const playAnimation = async () => {
-  await nextTick();
+  await nextTick()
   if (prefersReducedMotion()) {
-    gsap.set(pathRef.value, { attr: { "stroke-dashoffset": 0 } });
-    return;
+    gsap.set(pathRef.value, { attr: { 'stroke-dashoffset': 0 } })
+    return
   }
   gsap.to(pathRef.value, {
     attr: {
-      "stroke-dashoffset": 0,
+      'stroke-dashoffset': 0
     },
     duration: 1,
     delay: 0.75,
-    ease: "power2.in",
-  });
-};
+    ease: 'power2.in'
+  })
+}
 // The card can close before the 1.75s draw finishes.
-onBeforeUnmount(() => gsap.killTweensOf(pathRef.value));
+onBeforeUnmount(() => gsap.killTweensOf(pathRef.value))
 
 watchEffect(() => {
   if (store.sceneRevealed) {
-    playAnimation();
+    playAnimation()
   }
-});
+})
 </script>
 <template>
-  <svg aria-hidden="true" focusable="false"
+  <svg
+    aria-hidden="true"
+    focusable="false"
     ref="svgRef"
     version="1.1"
     width="100"

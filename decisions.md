@@ -174,3 +174,38 @@
 
 ### Fog darkening start
 **Answer:** Start turning the billboard fog toward #111 at about 0.3s, before the fog fills the view. This replaces the "short and late" darkening from the 23:55 entry.
+
+## /build-ticket 11 (Reading language and Garden SEO follow-ups) — 2026-12-29 11:00
+
+### Gate fallback
+**Answer:** Keep 3s
+
+### Pointer title language
+**Answer:** No
+
+### Template note
+**Answer:** Delete it
+**Notes:** and all the other dummy data
+
+### og:locale
+**Answer:** Align on en_GB
+
+### Browser tab title in Spanish
+**Answer:** Keep it English
+
+### Toggle on every error page
+**Answer:** Keep on every error page
+
+### Dummy data to delete
+**Answer:** Template note + its image, /garden dev fixtures, Worst-case Note draft
+
+### Where the authoring guide lives
+**Answer:** docs/garden-authoring.md
+
+### Closing ticket 11
+**Answer:** New ticket 13: mark 11 done and move the open checks and the Garden lastmod item into ticket 13 ("Garden post-deploy checks"), blocked by nothing
+
+## Fix the UI annoyances; explain the medium risks; fix all the pre-existing issues — 2026-12-29 13:00
+
+### Prettier
+**Answer:** Format all but vendor: run Prettier on app/, server/ and shared/, with a .prettierignore for app/vendor/ so ez-tree keeps its upstream format

@@ -20,14 +20,14 @@ body {
   font-family: sentient;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/Sentient-Regular.woff2") format("woff2");
+  src: url('/fonts/Sentient-Regular.woff2') format('woff2');
 }
 
 @font-face {
   font-family: sentient;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/Sentient-Bold.woff2") format("woff2");
+  src: url('/fonts/Sentient-Bold.woff2') format('woff2');
 }
 
 body {

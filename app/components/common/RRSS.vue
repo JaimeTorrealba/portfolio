@@ -1,51 +1,51 @@
 <script setup>
-import { ref, watchEffect, nextTick, onBeforeUnmount } from "vue";
-import gsap from "gsap";
-import { useMainStore } from "@/stores";
-import { prefersReducedMotion } from "@/utils/motion.js";
-import { playHoverSoundOnMouseEnter } from "@/utils/uiSounds.js";
-import Tooltip from "@/components/common/Tooltip.vue";
-import Twitter from "@/assets/icons/RRSS/Twitter.vue";
-import Github from "@/assets/icons/RRSS/Github.vue";
-import Linkedin from "@/assets/icons/RRSS/Linkedin.vue";
-import Codepen from "@/assets/icons/RRSS/Codepen.vue";
-import BlueSky from "@/assets/icons/RRSS/Bluesky.vue";
-import { person, socials } from "#shared/profile";
+import { ref, watchEffect, nextTick, onBeforeUnmount } from 'vue'
+import gsap from 'gsap'
+import { useMainStore } from '@/stores'
+import { prefersReducedMotion } from '@/utils/motion.js'
+import { playHoverSoundOnMouseEnter } from '@/utils/uiSounds.js'
+import Tooltip from '@/components/common/Tooltip.vue'
+import Twitter from '@/assets/icons/RRSS/Twitter.vue'
+import Github from '@/assets/icons/RRSS/Github.vue'
+import Linkedin from '@/assets/icons/RRSS/Linkedin.vue'
+import Codepen from '@/assets/icons/RRSS/Codepen.vue'
+import BlueSky from '@/assets/icons/RRSS/Bluesky.vue'
+import { person, socials } from '#shared/profile'
 
-const store = useMainStore();
-const rrssRef = ref(null);
+const store = useMainStore()
+const rrssRef = ref(null)
 
 // Scoped to this component (the selector used to match the whole document) and killed
 // when the card closes, so a half-played intro does not outlive it.
-let iconsContext = null;
+let iconsContext = null
 const playAnimation = async () => {
-  await nextTick();
-  if (prefersReducedMotion() || !rrssRef.value) return;
-  iconsContext?.kill();
+  await nextTick()
+  if (prefersReducedMotion() || !rrssRef.value) return
+  iconsContext?.kill()
   iconsContext = gsap.context(() => {
-    gsap.from(".icon-container", {
+    gsap.from('.icon-container', {
       duration: 1,
       delay: 0.75,
       y: 15,
       opacity: 0,
       stagger: 0.15,
-      ease: "elastic.out",
-    });
-  }, rrssRef.value);
-};
-onBeforeUnmount(() => iconsContext?.kill());
+      ease: 'elastic.out'
+    })
+  }, rrssRef.value)
+}
+onBeforeUnmount(() => iconsContext?.kill())
 
 watchEffect(() => {
   if (store.sceneRevealed) {
-    playAnimation();
+    playAnimation()
   }
-});
+})
 
-const showTooltipBlueSky = ref(false);
-const showTooltipTwitter = ref(false);
-const showTooltipGithub = ref(false);
-const showTooltipLinkedin = ref(false);
-const showTooltipCodepen = ref(false);
+const showTooltipBlueSky = ref(false)
+const showTooltipTwitter = ref(false)
+const showTooltipGithub = ref(false)
+const showTooltipLinkedin = ref(false)
+const showTooltipCodepen = ref(false)
 </script>
 <template>
   <section ref="rrssRef" class="icon-containers">

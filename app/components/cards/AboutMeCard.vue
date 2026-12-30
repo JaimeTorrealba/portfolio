@@ -1,50 +1,50 @@
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
-import { gsap } from "gsap";
-import { SplitText } from "gsap/SplitText";
-import { showText } from "@/utils/gsaps.js";
-import { prefersReducedMotion } from "@/utils/motion.js";
-import RRSS from "@/components/common/RRSS.vue";
-import SignatureJT from "@/assets/icons/SignatureJT.vue";
-import CardFrame from "@/components/cards/CardFrame.vue";
-import { person } from "#shared/profile";
-gsap.registerPlugin(SplitText);
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { gsap } from 'gsap'
+import { SplitText } from 'gsap/SplitText'
+import { showText } from '@/utils/gsaps.js'
+import { prefersReducedMotion } from '@/utils/motion.js'
+import RRSS from '@/components/common/RRSS.vue'
+import SignatureJT from '@/assets/icons/SignatureJT.vue'
+import CardFrame from '@/components/cards/CardFrame.vue'
+import { person } from '#shared/profile'
+gsap.registerPlugin(SplitText)
 
-const emit = defineEmits(["close"]);
+const emit = defineEmits(['close'])
 
-const titleRef = ref(null);
-const subTitleRef = ref(null);
-const firstTextRef = ref(null);
-const secondTextRef = ref(null);
-let firstTextSplit = null;
-let secondTextSplit = null;
+const titleRef = ref(null)
+const subTitleRef = ref(null)
+const firstTextRef = ref(null)
+const secondTextRef = ref(null)
+let firstTextSplit = null
+let secondTextSplit = null
 
 // Every tween and SplitText the card starts goes in here, so closing the card mid-intro
 // stops them instead of leaving them running on detached nodes.
-const animationContext = gsap.context(() => {});
+const animationContext = gsap.context(() => {})
 
 const playAnimation = async () => {
-  await nextTick();
-  firstTextSplit?.revert();
-  secondTextSplit?.revert();
+  await nextTick()
+  firstTextSplit?.revert()
+  secondTextSplit?.revert()
   animationContext.add(() => {
-    const master = gsap.timeline();
-    master.add(showText(titleRef.value));
-    master.add(showText(subTitleRef.value), "-=0.5");
+    const master = gsap.timeline()
+    master.add(showText(titleRef.value))
+    master.add(showText(subTitleRef.value), '-=0.5')
     firstTextSplit = SplitText.create(firstTextRef.value, {
-      type: "lines",
-    });
+      type: 'lines'
+    })
     secondTextSplit = SplitText.create(secondTextRef.value, {
-      type: "lines",
-    });
-    const lines = [firstTextSplit.lines, secondTextSplit.lines].flat();
+      type: 'lines'
+    })
+    const lines = [firstTextSplit.lines, secondTextSplit.lines].flat()
     if (prefersReducedMotion()) {
       // Reverting restores the original markup, so the copy reads normally.
-      firstTextSplit.revert();
-      secondTextSplit.revert();
-      firstTextSplit = null;
-      secondTextSplit = null;
-      return;
+      firstTextSplit.revert()
+      secondTextSplit.revert()
+      firstTextSplit = null
+      secondTextSplit = null
+      return
     }
     gsap.from(lines, {
       y: 100,
@@ -52,20 +52,20 @@ const playAnimation = async () => {
       stagger: 0.1,
       duration: 0.75,
       delay: 0.25,
-      ease: "power2.out",
+      ease: 'power2.out',
       onComplete: () => {
-        firstTextSplit?.revert();
-        secondTextSplit?.revert();
-        firstTextSplit = null;
-        secondTextSplit = null;
-      },
-    });
-  });
-};
+        firstTextSplit?.revert()
+        secondTextSplit?.revert()
+        firstTextSplit = null
+        secondTextSplit = null
+      }
+    })
+  })
+}
 
-onMounted(playAnimation);
+onMounted(playAnimation)
 // Kill, not revert: the card is still fading out when this runs.
-onBeforeUnmount(() => animationContext.kill());
+onBeforeUnmount(() => animationContext.kill())
 </script>
 <template>
   <section class="container" role="dialog" aria-modal="true" aria-labelledby="about-card-title">
@@ -91,8 +91,8 @@ onBeforeUnmount(() => animationContext.kill());
 .glass-content {
   display: grid;
   grid-template-areas:
-    "content"
-    "rrss";
+    'content'
+    'rrss';
   grid-template-columns: 1fr;
   gap: 0.5rem;
   width: 100%;

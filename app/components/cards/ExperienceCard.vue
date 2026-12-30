@@ -1,31 +1,40 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from "vue";
-import { gsap } from "gsap";
-import { fadeInText } from "@/utils/gsaps.js";
-import CardFrame from "@/components/cards/CardFrame.vue";
-import AnimatedList from "@/components/common/AnimatedList.vue";
-import { experiences } from "#shared/profile";
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { gsap } from 'gsap'
+import { fadeInText } from '@/utils/gsaps.js'
+import CardFrame from '@/components/cards/CardFrame.vue'
+import AnimatedList from '@/components/common/AnimatedList.vue'
+import { experiences } from '#shared/profile'
 
-const emit = defineEmits(["close"]);
+const emit = defineEmits(['close'])
 
-const titleRef = ref(null);
+const titleRef = ref(null)
 
-let titleContext = null;
+let titleContext = null
 onMounted(() => {
-  titleContext = gsap.context(() => fadeInText(titleRef.value));
-});
+  titleContext = gsap.context(() => fadeInText(titleRef.value))
+})
 // Kill, not revert: the card is still fading out when this runs.
-onBeforeUnmount(() => titleContext?.kill());
+onBeforeUnmount(() => titleContext?.kill())
 </script>
 
 <template>
-  <section class="container" role="dialog" aria-modal="true" aria-labelledby="experience-card-title">
+  <section
+    class="container"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="experience-card-title"
+  >
     <CardFrame class="card-panel" :seed="41" @close="emit('close')">
       <div class="glass-content">
         <div class="overflow-hidden">
           <h2 id="experience-card-title" ref="titleRef" class="is-size-1">Experience</h2>
         </div>
-        <AnimatedList :items="experiences" list-class="experience-list" item-class="experience-item">
+        <AnimatedList
+          :items="experiences"
+          list-class="experience-list"
+          item-class="experience-item"
+        >
           <template #default="{ item }">
             <img
               :src="item.logo"
@@ -117,7 +126,7 @@ onBeforeUnmount(() => titleContext?.kill());
 }
 
 .experience-title {
-  font-family: "sentient";
+  font-family: 'sentient';
   font-size: 1rem;
 }
 
@@ -148,25 +157,25 @@ onBeforeUnmount(() => titleContext?.kill());
   border: 1px solid hsl(189 80% 40% / 0.3);
 }
 
-.experience-role[data-role="Full Stack Developer"] {
+.experience-role[data-role='Full Stack Developer'] {
   color: hsl(38 90% 80%);
   background: hsl(38 90% 10% / 0.4);
   border-color: hsl(38 90% 40% / 0.3);
 }
 
-.experience-role[data-role="Educator"] {
+.experience-role[data-role='Educator'] {
   color: hsl(280 70% 80%);
   background: hsl(280 70% 10% / 0.4);
   border-color: hsl(280 70% 40% / 0.3);
 }
 
-.experience-role[data-role="Senior Software Developer"] {
+.experience-role[data-role='Senior Software Developer'] {
   color: hsl(160 70% 75%);
   background: hsl(160 70% 8% / 0.4);
   border-color: hsl(160 70% 35% / 0.3);
 }
 
-.experience-role[data-role="OSS maintainer"] {
+.experience-role[data-role='OSS maintainer'] {
   color: hsl(345 75% 80%);
   background: hsl(345 75% 10% / 0.4);
   border-color: hsl(345 75% 40% / 0.3);

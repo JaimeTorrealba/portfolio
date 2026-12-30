@@ -35,26 +35,50 @@ export const TRANSITION_LEGS = {
       // Starts while the fog is still rolling in (0.3s) but eases in hard (GSAP power2 is
       // cubic): the fog colours are already dark, so a fast or even change reads as black
       // early. About 20% toward #111 at 0.77s, 40% at 0.9s, all of it at 1.1s.
-      { veil: 'fogDarkening', from: 0, to: 1, at: 0.3, duration: 0.8, ease: 'power2.in', isMotion: true },
+      {
+        veil: 'fogDarkening',
+        from: 0,
+        to: 1,
+        at: 0.3,
+        duration: 0.8,
+        ease: 'power2.in',
+        isMotion: true
+      },
       // The hand-off to the page's exact #111.
-      { veil: 'screenVeil', from: 0, to: 1, at: 1.05, duration: 0.15, ease: 'none' },
-    ],
+      { veil: 'screenVeil', from: 0, to: 1, at: 1.05, duration: 0.15, ease: 'none' }
+    ]
   },
   gardenEnter: {
     id: 'Home → Garden · Garden enters',
-    steps: [{ veil: 'gardenVeil', from: 1, to: 0, at: 0, duration: 0.4, ease: 'power2.out' }],
+    steps: [{ veil: 'gardenVeil', from: 1, to: 0, at: 0, duration: 0.4, ease: 'power2.out' }]
   },
   gardenLeaveForHome: {
     id: 'Garden → home · Garden leaves',
-    steps: [{ veil: 'gardenVeil', from: 0, to: 1, at: 0, duration: 0.35, ease: 'power2.in' }],
+    steps: [{ veil: 'gardenVeil', from: 0, to: 1, at: 0, duration: 0.35, ease: 'power2.in' }]
   },
   fogClear: {
     id: 'Garden → home · fog clears',
     steps: [
-      { veil: 'fogDarkening', from: 1, to: 0, at: 0, duration: 0.8, ease: 'power2.out', isMotion: true },
-      { veil: 'fogCover', from: 1, to: 0, at: 0.3, duration: 1.3, ease: 'power2.out', isMotion: true },
-    ],
-  },
+      {
+        veil: 'fogDarkening',
+        from: 1,
+        to: 0,
+        at: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+        isMotion: true
+      },
+      {
+        veil: 'fogCover',
+        from: 1,
+        to: 0,
+        at: 0.3,
+        duration: 1.3,
+        ease: 'power2.out',
+        isMotion: true
+      }
+    ]
+  }
 }
 
 // Reduced motion (or no scene yet): no fog and no movement, every step a short
@@ -190,8 +214,8 @@ const UNDO_HOME_LEAVE = {
   steps: [
     { veil: 'screenVeil', to: 0, ...PLAIN_STEP_TIMING },
     { veil: 'fogCover', to: 0, ...PLAIN_STEP_TIMING },
-    { veil: 'fogDarkening', to: 0, ...PLAIN_STEP_TIMING },
-  ],
+    { veil: 'fogDarkening', to: 0, ...PLAIN_STEP_TIMING }
+  ]
 }
 
 // Another navigation took over while a leave was playing (say a Note link clicked as the
@@ -199,7 +223,10 @@ const UNDO_HOME_LEAVE = {
 export const undoInterruptedLeave = (fromPath) => {
   const store = useMainStore()
   // Checked by the running leg too: the menu only leaves 0.3s into it.
-  if (isHomePath(fromPath) && (isLegRunning(TRANSITION_LEGS.homeLeaveForGarden) || store.isLeavingHome)) {
+  if (
+    isHomePath(fromPath) &&
+    (isLegRunning(TRANSITION_LEGS.homeLeaveForGarden) || store.isLeavingHome)
+  ) {
     playLeg(UNDO_HOME_LEAVE, false)
     store.isLeavingHome = false
   } else if (isGardenPath(fromPath) && store.gardenVeil > 0) {

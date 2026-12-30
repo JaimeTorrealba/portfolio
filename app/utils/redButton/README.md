@@ -22,21 +22,21 @@ button.setSeed(43)
 button.destroy()
 ```
 
-| Option | Default | |
-| --- | --- | --- |
-| `seed` | `1337 + 101` | `CardFrame.vue` passes the card seed + 101, so every card's button is different |
-| `variant` | `'danger'` | `'danger'` (blood red) or `'primary'` (dark gold) |
-| `wobble` | `0.6` | px amplitude of the outline displacement |
-| `chipCount` | `2` | notches in the rim |
-| `scratchCount` | `2` | hairline scratches on the rim |
-| `grain` | `0.5` | 0–1 strength of the lacquer grain |
-| `palette` | variant's | `{ faceTop, faceBottom, outline, highlight, rim, metalLight, metalDark, text, glow }`; any subset overrides the variant |
-| `lightAngle` | `225` | deg |
-| `bake` | `'auto'` | see Bake mode |
-| `interactive` | `true` | pointer highlight on the face |
-| `lazy` | `false` | wait until the button nears the viewport |
-| `label` | – | replaces the label text |
-| `labelMaxWidth` | `14em` | longer labels end in an ellipsis |
+| Option          | Default      |                                                                                                                         |
+| --------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| `seed`          | `1337 + 101` | `CardFrame.vue` passes the card seed + 101, so every card's button is different                                         |
+| `variant`       | `'danger'`   | `'danger'` (blood red) or `'primary'` (dark gold)                                                                       |
+| `wobble`        | `0.6`        | px amplitude of the outline displacement                                                                                |
+| `chipCount`     | `2`          | notches in the rim                                                                                                      |
+| `scratchCount`  | `2`          | hairline scratches on the rim                                                                                           |
+| `grain`         | `0.5`        | 0–1 strength of the lacquer grain                                                                                       |
+| `palette`       | variant's    | `{ faceTop, faceBottom, outline, highlight, rim, metalLight, metalDark, text, glow }`; any subset overrides the variant |
+| `lightAngle`    | `225`        | deg                                                                                                                     |
+| `bake`          | `'auto'`     | see Bake mode                                                                                                           |
+| `interactive`   | `true`       | pointer highlight on the face                                                                                           |
+| `lazy`          | `false`      | wait until the button nears the viewport                                                                                |
+| `label`         | –            | replaces the label text                                                                                                 |
+| `labelMaxWidth` | `14em`       | longer labels end in an ellipsis                                                                                        |
 
 ### Layers
 
@@ -51,13 +51,13 @@ button.destroy()
 Every state is CSS on top of the art that was rendered once. No state re-runs an SVG
 filter, and all of them work the same on a baked button.
 
-| State | What changes |
-| --- | --- |
+| State                   | What changes                                                                                |
+| ----------------------- | ------------------------------------------------------------------------------------------- |
 | Hover (pointer devices) | art `filter: brightness(1.12) saturate(1.1)`, red glow (`::before`, `--cf-btn-glow`), shine |
-| Pressed | `translateY(1px)`, `brightness(.9)`, bevel swapped (`--hl: .15`, `--sh: .8`), less glow |
-| Focus-visible | 2px outline in `--cf-btn-text`, 3px outside the button, never clipped |
-| Disabled | art and overlay `grayscale(.8) brightness(.6)`, no glow, no pulse, `not-allowed` cursor |
-| Reduced motion | no ember pulse, no shine, no press transition |
+| Pressed                 | `translateY(1px)`, `brightness(.9)`, bevel swapped (`--hl: .15`, `--sh: .8`), less glow     |
+| Focus-visible           | 2px outline in `--cf-btn-text`, 3px outside the button, never clipped                       |
+| Disabled                | art and overlay `grayscale(.8) brightness(.6)`, no glow, no pulse, `not-allowed` cursor     |
+| Reduced motion          | no ember pulse, no shine, no press transition                                               |
 
 CSS variables: `--cf-btn-text`, `--cf-btn-glow` (set from the palette), `--hl`, `--sh` and
 `--cf-btn-label-max`.

@@ -14,5 +14,10 @@ export const buildNotch = ({ edge, random, displace, u, width, depth }) => {
     points.push(getRoughEdgePoint(edge, u + width * along, displace, -sink))
   }
   points.push(getRoughEdgePoint(edge, u + width, displace))
-  return { start: u, end: u + width, points, commands: points.map((point) => ({ type: 'L', point })) }
+  return {
+    start: u,
+    end: u + width,
+    points,
+    commands: points.map((point) => ({ type: 'L', point }))
+  }
 }

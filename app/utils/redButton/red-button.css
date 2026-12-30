@@ -28,7 +28,7 @@
   color: var(--cf-btn-text);
   /* 4. System fonts only. To use Cinzel, load it yourself (@font-face or a <link>); this
      stack picks it up first once it is available. */
-  font-family: "Cinzel", "Trajan Pro", "Palatino Linotype", Georgia, serif;
+  font-family: 'Cinzel', 'Trajan Pro', 'Palatino Linotype', Georgia, serif;
   font-size: 0.95rem;
   font-weight: 600;
   font-variant: small-caps;
@@ -42,7 +42,7 @@
 
 /* Hover glow, behind the art (z-index -1 inside the button's own stacking context). */
 .cf-btn::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -55,7 +55,7 @@
 
 /* Touch target: at least 44px tall, even though the art is 36px. */
 .cf-btn::after {
-  content: "";
+  content: '';
   position: absolute;
   left: 0;
   right: 0;
@@ -142,7 +142,7 @@
 
 .cf-btn__label::before {
   content: attr(data-label);
-  content: attr(data-label) / "";
+  content: attr(data-label) / '';
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -230,7 +230,7 @@
     inset -1px -1px 0 rgb(0 0 0 / 0.5);
 }
 
-.cf-btn--fallback[data-variant="primary"] {
+.cf-btn--fallback[data-variant='primary'] {
   background: linear-gradient(#7d6128, #33250c);
 }
 

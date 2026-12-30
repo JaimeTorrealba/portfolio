@@ -16,7 +16,7 @@ export const GARDEN_UI_STRINGS = {
       talk: 'Talk',
       podcast: 'Podcast',
       course: 'Course',
-      oss: 'Open source',
+      oss: 'Open source'
     },
     // Shown on a Pointer whose Resource language differs from the Reading language.
     resourceLanguageNotes: { en: 'In English', es: 'In Spanish' },
@@ -24,7 +24,7 @@ export const GARDEN_UI_STRINGS = {
     readingLanguageChanged: 'Now reading in English',
     pageNotFound: 'Page not found',
     somethingWentWrong: 'Something went wrong',
-    errorNavLabel: 'Where to go next',
+    errorNavLabel: 'Where to go next'
   },
   es: {
     gardenHeading: 'Jardín',
@@ -38,13 +38,13 @@ export const GARDEN_UI_STRINGS = {
       talk: 'Charla',
       podcast: 'Podcast',
       course: 'Curso',
-      oss: 'Código abierto',
+      oss: 'Código abierto'
     },
     resourceLanguageNotes: { en: 'En inglés', es: 'En español' },
     readingLanguageToggleLabel: 'Idioma de lectura: español. Cambiar a inglés',
     readingLanguageChanged: 'Ahora lees en español',
     pageNotFound: 'Página no encontrada',
     somethingWentWrong: 'Algo salió mal',
-    errorNavLabel: 'Adónde ir ahora',
-  },
+    errorNavLabel: 'Adónde ir ahora'
+  }
 }

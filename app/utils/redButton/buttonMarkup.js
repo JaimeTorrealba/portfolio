@@ -4,7 +4,14 @@
 //  - the overlays (bevel lines, worn inner glow line): plain strokes driven by CSS
 //    variables and animations, so pressed and ember states work on a baked button too.
 import { serializeCommands, serializePolyline } from './rectWalker.js'
-import { addCentred, bevelFilter, createDefsIds, distantLight, greyNoise, region } from './filters.js'
+import {
+  addCentred,
+  bevelFilter,
+  createDefsIds,
+  distantLight,
+  greyNoise,
+  region
+} from './filters.js'
 import { buildChipsMarkup, buildScratchStrokes, splitLitEdges } from './details.js'
 import { createStream } from './random.js'
 import { BUTTON_PLATE_BORDER } from './buttonGeometry.js'
@@ -12,13 +19,21 @@ import { BUTTON_PLATE_BORDER } from './buttonGeometry.js'
 // Room around the button for the outline's wobble.
 export const BUTTON_OVERFLOW = 2
 
-const ART_DEF_NAMES = ['plateBevel', 'face', 'metal', 'faceGradient', 'vignette', 'plateClip', 'faceClip']
+const ART_DEF_NAMES = [
+  'plateBevel',
+  'face',
+  'metal',
+  'faceGradient',
+  'vignette',
+  'plateClip',
+  'faceClip'
+]
 
 const getBounds = ({ width, height }) => ({
   x: -BUTTON_OVERFLOW,
   y: -BUTTON_OVERFLOW,
   width: width + BUTTON_OVERFLOW * 2,
-  height: height + BUTTON_OVERFLOW * 2,
+  height: height + BUTTON_OVERFLOW * 2
 })
 
 const openSvg = (className, bounds) =>
@@ -66,16 +81,24 @@ const buildPlateDetails = ({ seed, geometry, options }) => {
   const half = BUTTON_PLATE_BORDER / 2
   const scratches = buildScratchStrokes({
     random: createStream(seed, 'btn-scratches'),
-    band: { x: half, y: half, width: geometry.width - BUTTON_PLATE_BORDER, height: geometry.height - BUTTON_PLATE_BORDER },
+    band: {
+      x: half,
+      y: half,
+      width: geometry.width - BUTTON_PLATE_BORDER,
+      height: geometry.height - BUTTON_PLATE_BORDER
+    },
     thickness: BUTTON_PLATE_BORDER,
     count: options.scratchCount,
     lengthRange: [4, 14],
     widthRange: [0.4, 0.7],
     lipDistance: 0.6,
     lightAngle: options.lightAngle,
-    alternate: false,
+    alternate: false
   })
-  return scratches + buildChipsMarkup(geometry.chips, options.lightAngle, { shadeWidth: 1.6, highlightWidth: 1 })
+  return (
+    scratches +
+    buildChipsMarkup(geometry.chips, options.lightAngle, { shadeWidth: 1.6, highlightWidth: 1 })
+  )
 }
 
 export const buildButtonArtSvg = ({ idPrefix, seed, geometry, options }) => {
@@ -113,7 +136,13 @@ const buildBevelSvg = ({ ids, geometry, options, bounds }) => {
 
 // Worn inner outline: low-frequency noise, thresholded, masks the line so it fades out
 // in places. Its own <svg> so the ember pulse animates only this element's opacity.
-const buildEmberSvg = ({ ids, seed, geometry, options, bounds }) => `${openSvg('cf-btn__ember', bounds)}
+const buildEmberSvg = ({
+  ids,
+  seed,
+  geometry,
+  options,
+  bounds
+}) => `${openSvg('cf-btn__ember', bounds)}
   <defs>
     <filter id="${ids.glowBreak}" ${region(bounds)} color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.05 0.1" numOctaves="2" seed="${(seed % 10000) + 13}" result="breaks"/>

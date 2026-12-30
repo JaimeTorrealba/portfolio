@@ -1,40 +1,40 @@
 <script setup>
-import { computed } from "vue";
-import { NuxtLink } from "#components";
-import { getPointerBadgeKey, isPointer, isResourceInOtherLanguage } from "#shared/garden";
-import { useReadingLanguage } from "@/composables/useReadingLanguage";
-import ExternalLinkIcon from "@/assets/icons/ExternalLink.vue";
+import { computed } from 'vue'
+import { NuxtLink } from '#components'
+import { getPointerBadgeKey, isPointer, isResourceInOtherLanguage } from '#shared/garden'
+import { useReadingLanguage } from '@/composables/useReadingLanguage'
+import ExternalLinkIcon from '@/assets/icons/ExternalLink.vue'
 
 // One Entry in the Garden list, in the Reading language. A Note links to its own page; a
 // Pointer opens its Resource in a new tab and carries a badge with its type (or its Kind,
 // for an Other), plus a note when its Resource is in the other language.
 const props = defineProps({
-  gardenEntry: { type: Object, required: true },
-});
+  gardenEntry: { type: Object, required: true }
+})
 
-const { readingLanguage, uiStrings } = useReadingLanguage();
+const { readingLanguage, uiStrings } = useReadingLanguage()
 
-const isPointerEntry = computed(() => isPointer(props.gardenEntry));
+const isPointerEntry = computed(() => isPointer(props.gardenEntry))
 const pointerBadgeLabel = computed(
   () => uiStrings.value.pointerBadges[getPointerBadgeKey(props.gardenEntry)]
-);
+)
 const resourceLanguageNote = computed(() =>
   isResourceInOtherLanguage(props.gardenEntry, readingLanguage.value)
     ? uiStrings.value.resourceLanguageNotes[props.gardenEntry.resourceLang]
     : null
-);
+)
 
-const entryLinkTag = computed(() => (isPointerEntry.value ? "a" : NuxtLink));
+const entryLinkTag = computed(() => (isPointerEntry.value ? 'a' : NuxtLink))
 const entryLinkAttributes = computed(() =>
   isPointerEntry.value
     ? {
         href: props.gardenEntry.url,
         hreflang: props.gardenEntry.resourceLang,
-        target: "_blank",
-        rel: "noopener noreferrer",
+        target: '_blank',
+        rel: 'noopener noreferrer'
       }
     : { to: props.gardenEntry.path }
-);
+)
 </script>
 
 <template>

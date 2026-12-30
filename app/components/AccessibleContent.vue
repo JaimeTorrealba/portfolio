@@ -1,21 +1,36 @@
 <script setup>
+import { queryCollection, useAsyncData } from '#imports'
+import { person, socials, sites, experiences } from '#shared/profile'
+import { GARDEN_COLLECTIONS, isPointer } from '#shared/garden'
 import {
-  person,
-  socials,
-  sites,
-  experiences,
-  content,
-  contentTypeLabels,
-  languageNames,
-} from "#shared/profile";
+  GARDEN_ENTRY_TEXT_FIELDS,
+  getGardenEntryTitleLang,
+  getGardenEntryTypeLabel,
+  getResourceLanguageSuffix
+} from '#shared/gardenEntryEnglishText'
+
+// The English copy of every Garden Entry, as llms.txt and the Markdown twin list them.
+// Not awaited, so the page doesn't wait for it on the client; the server still waits for
+// it, so it is in the prerendered HTML and the payload.
+const { data: gardenEntries } = useAsyncData('home-garden-entries', () =>
+  queryCollection(GARDEN_COLLECTIONS.en)
+    .select(...GARDEN_ENTRY_TEXT_FIELDS)
+    .all()
+)
+
+// A Note opens in the Garden through the router (path, not the absolute URL, so it also
+// works off the production domain); a Pointer opens its Resource.
+const getGardenEntryHref = (gardenEntry) =>
+  isPointer(gardenEntry) ? gardenEntry.url : gardenEntry.path
 </script>
 
 <template>
   <!--
     Text version of the page. The scene is a canvas and the cards only exist while open,
     so without this the prerendered HTML has no content for crawlers, answer engines or
-    screen readers. Same data as the cards, visually hidden. Links are tabindex="-1" so
-    Tab keeps going to the visible menu; screen-reader browse mode still reaches them.
+    screen readers. Same data as the cards and the Garden, visually hidden. Links are
+    tabindex="-1" so Tab keeps going to the visible menu; screen-reader browse mode still
+    reaches them.
   -->
   <main class="visually-hidden">
     <h1>{{ person.name }} — {{ person.jobTitle }}</h1>
@@ -48,19 +63,19 @@ import {
       </ol>
     </section>
 
-    <section aria-labelledby="content-heading">
-      <h2 id="content-heading">Content</h2>
-      <p>Talks, podcasts, courses, open source and games.</p>
+    <section v-if="gardenEntries?.length" aria-labelledby="garden-heading">
+      <h2 id="garden-heading">Garden</h2>
+      <p>Notes, and links to talks, podcasts, courses and open source published elsewhere.</p>
       <ul>
-        <li v-for="item in content" :key="item.id">
-          <h3 :lang="item.lang">
-            <a v-if="item.url" :href="item.url" tabindex="-1">{{ item.title }}</a>
-            <template v-else>{{ item.title }}</template>
+        <li v-for="gardenEntry in gardenEntries" :key="gardenEntry.path">
+          <h3 :lang="getGardenEntryTitleLang(gardenEntry)">
+            <NuxtLink :to="getGardenEntryHref(gardenEntry)" tabindex="-1">{{
+              gardenEntry.title
+            }}</NuxtLink>
           </h3>
           <p>
-            {{ contentTypeLabels[item.type] ?? item.type
-            }}<template v-if="item.lang"> (in {{ languageNames[item.lang] }})</template>:
-            {{ item.description }}
+            {{ getGardenEntryTypeLabel(gardenEntry) }}{{ getResourceLanguageSuffix(gardenEntry) }}:
+            {{ gardenEntry.description }}
           </p>
         </li>
       </ul>

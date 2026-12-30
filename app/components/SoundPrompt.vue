@@ -1,18 +1,18 @@
 <script setup>
-import { computed } from "vue";
-import { useMainStore } from "@/stores";
-import { animateMenuButtonIn, animateMenuButtonOut } from "@/utils/menuTransitions.js";
-import MenuButton from "@/components/common/MenuButton.vue";
+import { computed } from 'vue'
+import { useMainStore } from '@/stores'
+import { animateMenuButtonIn, animateMenuButtonOut } from '@/utils/menuTransitions.js'
+import MenuButton from '@/components/common/MenuButton.vue'
 
 // The first thing a visitor sees, on top of the loading screen: whether to come in with
 // sound. Skipped when the session already has an answer (see the store).
 const SOUND_CHOICES = [
-  { preference: "on", label: "Full experience" },
-  { preference: "off", label: "Better mute, please" },
-];
+  { preference: 'on', label: 'Full experience' },
+  { preference: 'off', label: 'Better mute, please' }
+]
 
-const store = useMainStore();
-const visibleChoices = computed(() => (store.soundChosen ? [] : SOUND_CHOICES));
+const store = useMainStore()
+const visibleChoices = computed(() => (store.soundChosen ? [] : SOUND_CHOICES))
 </script>
 
 <template>

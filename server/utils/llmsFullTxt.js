@@ -1,0 +1,155 @@
+// Everything on the site in one plain-text file. Served (and prerendered) by
+// server/routes/llms-full.txt.js.
+
+import { site, person, socials, sites, experiences } from '#shared/profile'
+import { isNote, isOtherOfKind } from '#shared/garden'
+import {
+  RESOURCE_LANGUAGE_NAMES,
+  getGardenEntryLink,
+  getGardenEntryTypeLabel,
+  getResourceLanguageSuffix
+} from '#shared/gardenEntryEnglishText'
+import {
+  GARDEN_PAGE_URL,
+  HOME_PAGE_URL,
+  currentExperiences,
+  currentRolesText,
+  joinPlainTextBlocks,
+  toPlainTextSentence
+} from './llmTextParts.js'
+
+const isPointerOfType = (type) => (gardenEntry) => gardenEntry.type === type
+
+const toLinkedTitles = (gardenEntries) =>
+  gardenEntries
+    .map((gardenEntry) => `[${gardenEntry.title}](${getGardenEntryLink(gardenEntry)})`)
+    .join('; ')
+
+// A Note is read in English by default (the Spanish copy is on the same page); a
+// Pointer's Resource exists in one language only.
+const getGardenEntryLanguageName = (gardenEntry) =>
+  isNote(gardenEntry)
+    ? RESOURCE_LANGUAGE_NAMES.en
+    : RESOURCE_LANGUAGE_NAMES[gardenEntry.resourceLang]
+
+const toGardenEntryDetails = (gardenEntry) => `### ${gardenEntry.title}
+
+- Type: ${getGardenEntryTypeLabel(gardenEntry)}
+- Language: ${getGardenEntryLanguageName(gardenEntry)}
+- Link: ${getGardenEntryLink(gardenEntry)}
+- Description: ${toPlainTextSentence(gardenEntry.description)}`
+
+const toExperienceDetails = (experience) => `### ${experience.title}: ${experience.role}
+
+- Period: ${experience.period}
+- About: ${toPlainTextSentence(experience.description)}`
+
+const buildTeachingAnswer = (courses) =>
+  [
+    ...courses.map(
+      (course) =>
+        `Course: ${course.title}${getResourceLanguageSuffix(course)}. ` +
+        toPlainTextSentence(course.description)
+    ),
+    ...experiences
+      .filter((experience) => experience.role === 'Educator')
+      .map((experience) => `${experience.role} at ${experience.title} (${experience.period}).`)
+  ].join(' ')
+
+const buildOpenSourceAnswer = (openSourceEntries) =>
+  [
+    ...experiences
+      .filter((experience) => experience.role === 'OSS maintainer')
+      .map(
+        (experience) =>
+          `${experience.role} of ${experience.title} (${experience.period}): ` +
+          toPlainTextSentence(experience.description)
+      ),
+    ...openSourceEntries.map(
+      (openSourceEntry) =>
+        `${openSourceEntry.title}: ${toPlainTextSentence(openSourceEntry.description)}`
+    )
+  ].join(' ')
+
+// [question, answer] pairs; a question with nothing to answer it is left out.
+const buildFaq = (gardenEntries) => {
+  const talks = gardenEntries.filter(isPointerOfType('talk'))
+  const podcasts = gardenEntries.filter(isPointerOfType('podcast'))
+  const teachingAnswer = buildTeachingAnswer(gardenEntries.filter(isOtherOfKind('course')))
+  const openSourceAnswer = buildOpenSourceAnswer(gardenEntries.filter(isOtherOfKind('oss')))
+  return [
+    [
+      `Who is ${person.name}?`,
+      `A creative developer focused on immersive web experiences, real-time 3D, micro-interactions and expressive animations. Currently ${currentRolesText}.`
+    ],
+    [
+      `Where does ${person.name} work?`,
+      currentExperiences
+        .map(
+          (experience) =>
+            `${experience.role} at ${experience.title} (${experience.period}). ${experience.description}`
+        )
+        .join(' ')
+    ],
+    [
+      `What technologies does ${person.name} work with?`,
+      `${person.knowsAbout.join(', ')}. In ${person.givenName}'s words: "${person.bio[1]}"`
+    ],
+    talks.length && [`What talks has ${person.name} given?`, toLinkedTitles(talks)],
+    podcasts.length && [`Which podcasts has ${person.name} been on?`, toLinkedTitles(podcasts)],
+    teachingAnswer && [`Does ${person.name} teach?`, teachingAnswer],
+    openSourceAnswer && [`What open source does ${person.name} work on?`, openSourceAnswer],
+    [
+      `How can I contact ${person.name}?`,
+      `Through any of these profiles: ${Object.values(socials)
+        .map((social) => `${social.label} (${social.url})`)
+        .join(', ')}.`
+    ]
+  ].filter(Boolean)
+}
+
+export const buildLlmsFullTxt = (gardenEntries) =>
+  joinPlainTextBlocks([
+    `# ${person.name}: full profile`,
+    `> Everything on ${HOME_PAGE_URL} as plain text, generated from the same data as the site. Short index: ${site.url}/llms.txt. Home screen as Markdown: ${site.url}/index.md.`,
+    `## Summary
+
+${person.name} (also known as "${person.alternateName}") is a creative developer. In ${person.givenName}'s own words:
+
+> ${person.bio.join('\n>\n> ')}
+
+- Current roles: ${currentExperiences.map((experience) => `${experience.role} at ${experience.title} (${experience.period})`).join('; ')}
+- Focus areas: ${person.knowsAbout.join(', ')}
+- Website: ${HOME_PAGE_URL}`,
+    `## Experience
+
+Most recent first.
+
+${experiences.map(toExperienceDetails).join('\n\n')}`,
+    gardenEntries.length
+      ? `## Garden
+
+Jaime's digital garden at ${GARDEN_PAGE_URL}. Every Entry is either a Note, read on its own page in the Garden, or a link to a talk, podcast, course or open-source project published elsewhere. Each Entry has an English and a Spanish copy; the language a linked Resource exists in is given below.
+
+${gardenEntries.map(toGardenEntryDetails).join('\n\n')}`
+      : null,
+    `## Profiles and contact
+
+${[...Object.values(socials), ...Object.values(sites)]
+  .map(
+    (profileLink) =>
+      `- ${profileLink.label}: ${profileLink.url}${profileLink.description ? ` (${profileLink.description})` : ''}`
+  )
+  .join('\n')}`,
+    `## About this website
+
+- Built with Nuxt (Vue.js), prerendered as static HTML and hosted on Netlify.
+- The home screen is a real-time 3D scene made with TresJS and Three.js (WebGPU renderer with TSL node materials): a first-person walk at night down a lane between two stands of wind-blown grass, with trees passing by, drifting mist, fireflies, a moon, a cloudy sky and fog. A spotlight follows the pointer, the camera sways with a walking gait, and depth of field and film grain are applied in post-processing.
+- The scene adapts its detail to the visitor's GPU, and respects the reduced-motion preference: the scene stops animating, text animations are skipped and the footsteps sound is disabled.
+- The home screen's text lives in two cards opened from the menu (About me, Experience), which also links to the Garden (${GARDEN_PAGE_URL}), ${sites.lab.label} and ${sites.demos.label}; see ${site.url}/index.md for all of it in reading order.`,
+    `## Frequently asked questions
+
+${buildFaq(gardenEntries)
+  .map(([question, answer]) => `### ${question}\n\n${answer}`)
+  .join('\n\n')}`
+  ])

@@ -70,7 +70,7 @@ export const RED_BUTTON_PALETTES = {
     metalLight: '#26282d',
     metalDark: '#090a0c',
     text: '#e8dfd0',
-    glow: 'rgb(209 42 48 / 0.45)',
+    glow: 'rgb(209 42 48 / 0.45)'
   },
   primary: {
     faceTop: '#7d6128',
@@ -81,8 +81,8 @@ export const RED_BUTTON_PALETTES = {
     metalLight: '#26282d',
     metalDark: '#090a0c',
     text: '#f1e6cf',
-    glow: 'rgb(217 164 65 / 0.4)',
-  },
+    glow: 'rgb(217 164 65 / 0.4)'
+  }
 }
 
 export const DEFAULT_RED_BUTTON_OPTIONS = {
@@ -96,7 +96,7 @@ export const DEFAULT_RED_BUTTON_OPTIONS = {
   lightAngle: 225,
   bake: 'auto',
   interactive: true,
-  lazy: false,
+  lazy: false
 }
 
 const resolveButtonOptions = (options) => {
@@ -105,7 +105,7 @@ const resolveButtonOptions = (options) => {
     ...DEFAULT_RED_BUTTON_OPTIONS,
     ...options,
     variant,
-    palette: { ...RED_BUTTON_PALETTES[variant], ...options.palette },
+    palette: { ...RED_BUTTON_PALETTES[variant], ...options.palette }
   }
 }
 
@@ -148,8 +148,13 @@ export const createRedButton = (buttonElement, initialOptions = {}) => {
   const overlay = document.createElement('span')
   overlay.className = 'cf-btn__overlay'
   overlay.setAttribute('aria-hidden', 'true')
-  const shine = options.interactive && supportsShine() ? createShine(buttonElement, 'cf-btn__shine') : null
-  const slot = createArtSlot({ hostElement: buttonElement, className: 'cf-btn__art', followers: [overlay, shine?.element].filter(Boolean) })
+  const shine =
+    options.interactive && supportsShine() ? createShine(buttonElement, 'cf-btn__shine') : null
+  const slot = createArtSlot({
+    hostElement: buttonElement,
+    className: 'cf-btn__art',
+    followers: [overlay, shine?.element].filter(Boolean)
+  })
   let renderToken = 0
   let isDestroyed = false
 
@@ -159,7 +164,8 @@ export const createRedButton = (buttonElement, initialOptions = {}) => {
     buttonElement.dataset.variant = options.variant
     buttonElement.style.setProperty('--cf-btn-text', options.palette.text)
     buttonElement.style.setProperty('--cf-btn-glow', options.palette.glow)
-    if (options.labelMaxWidth) buttonElement.style.setProperty('--cf-btn-label-max', options.labelMaxWidth)
+    if (options.labelMaxWidth)
+      buttonElement.style.setProperty('--cf-btn-label-max', options.labelMaxWidth)
   }
   applyVariables()
 
@@ -185,7 +191,7 @@ export const createRedButton = (buttonElement, initialOptions = {}) => {
       width: width + BUTTON_OVERFLOW * 2,
       height: height + BUTTON_OVERFLOW * 2,
       isCurrent: () => token === renderToken && !isDestroyed,
-      keepCurrent: true,
+      keepCurrent: true
     })
   }
 

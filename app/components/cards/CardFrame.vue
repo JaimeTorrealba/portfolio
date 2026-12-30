@@ -1,35 +1,38 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
-import { createRedButton } from "@/utils/redButton/red-button.js";
-import { playHoverSoundOnMouseEnter } from "@/utils/uiSounds.js";
-import { cardEdgeOptions as edge } from "@/utils/cardEdge.js";
+import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { createRedButton } from '@/utils/redButton/red-button.js'
+import { playHoverSoundOnMouseEnter } from '@/utils/uiSounds.js'
+import { cardEdgeOptions as edge } from '@/utils/cardEdge.js'
 
 // The card's panel: a black slab with a torn, grainy edge (one SVG filter, tuned in the
 // debug pane's "Card Edge" folder), and the red Close button in its footer.
 const props = defineProps({
-  seed: { type: Number, default: 1337 },
-});
+  seed: { type: Number, default: 1337 }
+})
 
-const emit = defineEmits(["close"]);
+const emit = defineEmits(['close'])
 
-const edgeFilterId = `card-edge-${useId()}`;
-const closeButtonRef = ref(null);
+const edgeFilterId = `card-edge-${useId()}`
+const closeButtonRef = ref(null)
 
 // Each card's button differs from its panel's noise.
-const getButtonSeed = (seed) => seed + 101;
+const getButtonSeed = (seed) => seed + 101
 
-let closeButton = null;
+let closeButton = null
 onMounted(() => {
   // Baked: the cards open and close with a GSAP scale, and a bitmap scales for free
   // where live lighting filters might be re-run.
-  closeButton = createRedButton(closeButtonRef.value, { seed: getButtonSeed(props.seed), bake: true });
-});
+  closeButton = createRedButton(closeButtonRef.value, {
+    seed: getButtonSeed(props.seed),
+    bake: true
+  })
+})
 watch(
   () => props.seed,
-  (seed) => closeButton?.setSeed(getButtonSeed(seed)),
-);
+  (seed) => closeButton?.setSeed(getButtonSeed(seed))
+)
 // keepDom: the card is still animating out when this runs; Vue removes it afterwards.
-onBeforeUnmount(() => closeButton?.destroy({ keepDom: true }));
+onBeforeUnmount(() => closeButton?.destroy({ keepDom: true }))
 </script>
 
 <template>
@@ -45,7 +48,13 @@ onBeforeUnmount(() => closeButton?.destroy({ keepDom: true }));
         height="120%"
         color-interpolation-filters="sRGB"
       >
-        <feTurbulence type="fractalNoise" :baseFrequency="edge.tearSize" numOctaves="3" :seed="seed" result="warp" />
+        <feTurbulence
+          type="fractalNoise"
+          :baseFrequency="edge.tearSize"
+          numOctaves="3"
+          :seed="seed"
+          result="warp"
+        />
         <feDisplacementMap
           in="SourceAlpha"
           in2="warp"
@@ -55,7 +64,13 @@ onBeforeUnmount(() => closeButton?.destroy({ keepDom: true }));
           result="torn"
         />
         <feGaussianBlur in="torn" :stdDeviation="edge.fringe" result="fade" />
-        <feTurbulence type="fractalNoise" :baseFrequency="edge.grainSize" numOctaves="2" :seed="seed + 1" result="grain" />
+        <feTurbulence
+          type="fractalNoise"
+          :baseFrequency="edge.grainSize"
+          numOctaves="2"
+          :seed="seed + 1"
+          result="grain"
+        />
         <feColorMatrix
           in="grain"
           type="matrix"

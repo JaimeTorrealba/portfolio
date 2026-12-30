@@ -11,10 +11,14 @@ export const useMainStore = defineStore('main', () => {
   // force either state without touching system settings.
   const motionOverride = ref(null)
   const reducedMotion = computed({
-    get: () => motionOverride.value ?? (preferredMotion.value === 'reduce'),
-    set: (value) => { motionOverride.value = value },
+    get: () => motionOverride.value ?? preferredMotion.value === 'reduce',
+    set: (value) => {
+      motionOverride.value = value
+    }
   })
-  const followSystemMotion = () => { motionOverride.value = null }
+  const followSystemMotion = () => {
+    motionOverride.value = null
+  }
 
   // 'on' | 'off' | null, from the sound choice screen (SoundPrompt.vue) and the sound
   // toggle. Session-scoped like the tier override, and skipHydrate for the same reason.
@@ -73,15 +77,17 @@ export const useMainStore = defineStore('main', () => {
   // rather than shipped with the loading screen.
   const resolveGPUTier = () => {
     if (!_gpuTierPromise) {
-      _gpuTierPromise = import('detect-gpu').then(({ getGPUTier }) =>
-        // Self-hosted (nuxt.config.js nitro.publicAssets) rather than detect-gpu's unpkg default.
-        getGPUTier({ benchmarksURL: '/detect-gpu-benchmarks' })
-      ).then(result => {
-        gpuTier.value = result
-        return result
-      })
+      _gpuTierPromise = import('detect-gpu')
+        .then(({ getGPUTier }) =>
+          // Self-hosted (nuxt.config.js nitro.publicAssets) rather than detect-gpu's unpkg default.
+          getGPUTier({ benchmarksURL: '/detect-gpu-benchmarks' })
+        )
+        .then((result) => {
+          gpuTier.value = result
+          return result
+        })
     }
-    return _gpuTierPromise.then(result =>
+    return _gpuTierPromise.then((result) =>
       tierOverride.value === null ? result : { ...result, tier: tierOverride.value }
     )
   }
@@ -108,9 +114,25 @@ export const useMainStore = defineStore('main', () => {
   const staticScene = computed(() => reducedMotion.value || activeTier.value === 0)
 
   return {
-    finishLoading, gpuTier, reducedMotion, followSystemMotion, resolveGPUTier,
-    soundPreference, setSoundPreference, soundChosen, sceneRevealed, loaderAlmostGone,
-    resetSceneReveal, fogCover, fogDarkening, screenVeil, gardenVeil, isLeavingHome,
-    tierOverride, setTierOverride, activeTier, staticScene,
+    finishLoading,
+    gpuTier,
+    reducedMotion,
+    followSystemMotion,
+    resolveGPUTier,
+    soundPreference,
+    setSoundPreference,
+    soundChosen,
+    sceneRevealed,
+    loaderAlmostGone,
+    resetSceneReveal,
+    fogCover,
+    fogDarkening,
+    screenVeil,
+    gardenVeil,
+    isLeavingHome,
+    tierOverride,
+    setTierOverride,
+    activeTier,
+    staticScene
   }
 })

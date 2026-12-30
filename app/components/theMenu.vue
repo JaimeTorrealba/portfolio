@@ -1,98 +1,98 @@
 <script setup>
-import { ref, computed, watch, nextTick, onMounted } from "vue";
-import { useEventListener } from "@vueuse/core";
-import { useMainStore } from "@/stores";
+import { ref, computed, watch, nextTick, onMounted } from 'vue'
+import { useEventListener } from '@vueuse/core'
+import { useMainStore } from '@/stores'
 import {
   animateCardIn,
   animateCardOut,
   animateMenuButtonIn,
   animateMenuButtonOut,
-  getMenuExitTime,
-} from "@/utils/menuTransitions.js";
-import { keepFocusInside } from "@/utils/focusTrap.js";
-import { registerCardEdgePane } from "@/utils/cardEdge.js";
+  getMenuExitTime
+} from '@/utils/menuTransitions.js'
+import { keepFocusInside } from '@/utils/focusTrap.js'
+import { registerCardEdgePane } from '@/utils/cardEdge.js'
 import {
   isUISoundOn,
   playHoverSoundOnMouseEnter,
   playCardOpenSound,
-  playCardCloseSound,
-} from "@/utils/uiSounds.js";
-import AboutMeCard from "@/components/cards/AboutMeCard.vue";
-import ExperienceCard from "@/components/cards/ExperienceCard.vue";
-import MenuButton from "@/components/common/MenuButton.vue";
-import { sites } from "#shared/profile";
+  playCardCloseSound
+} from '@/utils/uiSounds.js'
+import AboutMeCard from '@/components/cards/AboutMeCard.vue'
+import ExperienceCard from '@/components/cards/ExperienceCard.vue'
+import MenuButton from '@/components/common/MenuButton.vue'
+import { sites } from '#shared/profile'
 
-const store = useMainStore();
-const showAboutMeCard = ref(false);
-const showExperienceCard = ref(false);
+const store = useMainStore()
+const showAboutMeCard = ref(false)
+const showExperienceCard = ref(false)
 
 const cardVisibility = {
   about: showAboutMeCard,
-  experience: showExperienceCard,
-};
+  experience: showExperienceCard
+}
 
 // The menu shows once the loader has cleared, and hides while any card is open or the
 // page is leaving for the Garden.
 const isAnyCardOpen = computed(() =>
   Object.values(cardVisibility).some((isCardVisible) => isCardVisible.value)
-);
+)
 const showMenuButtons = computed(
   () => store.loaderAlmostGone && !isAnyCardOpen.value && !store.isLeavingHome
-);
-const aboutBtnRef = ref(null);
-const experienceBtnRef = ref(null);
-const menuGroupRef = ref(null);
+)
+const aboutBtnRef = ref(null)
+const experienceBtnRef = ref(null)
+const menuGroupRef = ref(null)
 const menuButtonRefs = {
   about: aboutBtnRef,
-  experience: experienceBtnRef,
-};
+  experience: experienceBtnRef
+}
 
 // The open card's root element, and which menu entry opened it: focus moves into the
 // card on open, stays inside it, and goes back to that button once the menu returns.
-let openCardEl = null;
-let lastOpenedCard = null;
+let openCardEl = null
+let lastOpenedCard = null
 
 const openCard = (cardKey) => {
-  lastOpenedCard = cardKey;
-  cardVisibility[cardKey].value = true;
-};
+  lastOpenedCard = cardKey
+  cardVisibility[cardKey].value = true
+}
 
 const closeAllCards = () => {
   Object.values(cardVisibility).forEach((isVisible) => {
-    isVisible.value = false;
-  });
-};
+    isVisible.value = false
+  })
+}
 
 watch(showMenuButtons, async (visible) => {
-  if (!visible || !lastOpenedCard) return;
-  await nextTick();
-  menuButtonRefs[lastOpenedCard].value?.focus();
-  lastOpenedCard = null;
-});
+  if (!visible || !lastOpenedCard) return
+  await nextTick()
+  menuButtonRefs[lastOpenedCard].value?.focus()
+  lastOpenedCard = null
+})
 
-useEventListener(document, "keydown", (event) => {
-  if (event.key === "Escape") closeAllCards();
-  else if (event.key === "Tab" && openCardEl) keepFocusInside(openCardEl, event);
-});
+useEventListener(document, 'keydown', (event) => {
+  if (event.key === 'Escape') closeAllCards()
+  else if (event.key === 'Tab' && openCardEl) keepFocusInside(openCardEl, event)
+})
 
 // The menu is always mounted, unlike the cards, so the folder is there before one opens.
-onMounted(registerCardEdgePane);
+onMounted(registerCardEdgePane)
 
 const onEnter = (el, done) => {
-  openCardEl = el;
-  if (isUISoundOn()) playCardOpenSound();
+  openCardEl = el
+  if (isUISoundOn()) playCardOpenSound()
   // The close button is the red button in CardFrame.vue's footer.
-  el.querySelector(".card-frame__footer .cf-btn")?.focus({ preventScroll: true });
+  el.querySelector('.card-frame__footer .cf-btn')?.focus({ preventScroll: true })
   // The buttons are still in the DOM here, playing their leave animation.
-  const menuButtonCount = menuGroupRef.value?.$el.querySelectorAll(".menu-btn").length ?? 0;
-  animateCardIn(el, done, getMenuExitTime(menuButtonCount));
-};
+  const menuButtonCount = menuGroupRef.value?.$el.querySelectorAll('.menu-btn').length ?? 0
+  animateCardIn(el, done, getMenuExitTime(menuButtonCount))
+}
 
 const onLeave = (el, done) => {
-  if (openCardEl === el) openCardEl = null;
-  if (isUISoundOn()) playCardCloseSound();
-  animateCardOut(el, done);
-};
+  if (openCardEl === el) openCardEl = null
+  if (isUISoundOn()) playCardCloseSound()
+  animateCardOut(el, done)
+}
 </script>
 
 <template>

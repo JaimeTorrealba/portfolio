@@ -5,7 +5,8 @@
 // All filters use userSpaceOnUse regions sized to what they draw: the browser never
 // processes the default 10%-bigger box, and turbulence frequencies are in CSS px.
 
-export const region = ({ x, y, width, height }) => `filterUnits="userSpaceOnUse" x="${x}" y="${y}" width="${width}" height="${height}"`
+export const region = ({ x, y, width, height }) =>
+  `filterUnits="userSpaceOnUse" x="${x}" y="${y}" width="${width}" height="${height}"`
 
 // Grey copy of a noise result (R into RGB), opaque, so it can be added or used as a height map.
 export const greyNoise = (input, result) =>
@@ -15,11 +16,20 @@ export const greyNoise = (input, result) =>
 export const addCentred = (base, noise, amount, result) =>
   `<feComposite in="${base}" in2="${noise}" operator="arithmetic" k1="0" k2="1" k3="${amount}" k4="${-amount / 2}" result="${result}"/>`
 
-export const distantLight = (angle, elevation) => `<feDistantLight azimuth="${angle}" elevation="${elevation}"/>`
+export const distantLight = (angle, elevation) =>
+  `<feDistantLight azimuth="${angle}" elevation="${elevation}"/>`
 
 // Bevel: the blurred alpha is a height map, so the bevel follows every wobble and thorn.
 // Diffuse light darkens the faces turned away, specular adds the rim facing the light.
-export const bevelFilter = ({ id, seed, grain, lightAngle, bounds, blur = 2, surfaceScale = 4 }) => `
+export const bevelFilter = ({
+  id,
+  seed,
+  grain,
+  lightAngle,
+  bounds,
+  blur = 2,
+  surfaceScale = 4
+}) => `
   <filter id="${id}" ${region(bounds)} color-interpolation-filters="sRGB">
     <feGaussianBlur in="SourceAlpha" stdDeviation="${blur}" result="height"/>
     <feDiffuseLighting in="height" surfaceScale="${surfaceScale}" diffuseConstant="1" lighting-color="#fff" result="diffuse">${distantLight(lightAngle, 35)}</feDiffuseLighting>
@@ -32,4 +42,5 @@ export const bevelFilter = ({ id, seed, grain, lightAngle, bounds, blur = 2, sur
     <feComposite in="lit" in2="SourceAlpha" operator="in"/>
   </filter>`
 
-export const createDefsIds = (prefix, names) => Object.fromEntries(names.map((name) => [name, `${prefix}-${name}`]))
+export const createDefsIds = (prefix, names) =>
+  Object.fromEntries(names.map((name) => [name, `${prefix}-${name}`]))

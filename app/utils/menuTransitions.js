@@ -9,7 +9,7 @@ const MENU_BUTTON_EXIT_STAGGER = 0.06
 
 // Seconds until the last of `buttonCount` menu buttons has finished animateMenuButtonOut.
 // The card waits this long, so adding or removing menu entries keeps the two in sequence.
-export const getMenuExitTime = buttonCount =>
+export const getMenuExitTime = (buttonCount) =>
   Math.max(buttonCount - 1, 0) * MENU_BUTTON_EXIT_STAGGER + MENU_BUTTON_EXIT_DURATION
 
 // `delay` is the menu's exit time (see getMenuExitTime). The card starts invisible, and
@@ -39,7 +39,7 @@ export const animateCardIn = (el, done, delay = 0) => {
       onComplete: () => {
         el.style.willChange = ''
         done()
-      },
+      }
     }
   )
 }
@@ -57,7 +57,7 @@ export const animateCardOut = (el, done) => {
     y: 32,
     duration: 0.15,
     ease: 'power2.in',
-    onComplete: done,
+    onComplete: done
   })
 }
 
@@ -78,7 +78,7 @@ export const animateMenuButtonIn = (el, done) => {
       duration: 0.45,
       delay: index * 0.12,
       ease: 'power3.out',
-      onComplete: done,
+      onComplete: done
     }
   )
 }
@@ -96,6 +96,6 @@ export const animateMenuButtonOut = (el, done) => {
     duration: MENU_BUTTON_EXIT_DURATION,
     delay: index * MENU_BUTTON_EXIT_STAGGER,
     ease: 'power2.in',
-    onComplete: done,
+    onComplete: done
   })
 }

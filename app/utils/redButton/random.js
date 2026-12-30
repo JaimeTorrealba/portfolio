@@ -23,7 +23,8 @@ export const createStream = (seed, streamName) => {
 
 export const randomBetween = (random, min, max) => min + random() * (max - min)
 
-export const randomIntBetween = (random, min, max) => Math.floor(randomBetween(random, min, max + 1))
+export const randomIntBetween = (random, min, max) =>
+  Math.floor(randomBetween(random, min, max + 1))
 
 export const randomSign = (random) => (random() < 0.5 ? -1 : 1)
 

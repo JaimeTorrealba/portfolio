@@ -168,3 +168,11 @@
 12. ok, we need to strech init of the animation and reduce drastically the fog colour change, currently at 0.77 is basically black and the rest of the animation is not visible is black wasted time, The whol view is fog should be my guess is at 0.9
 13. add to the ticket 10 a note "3D model of me doing breakdance could it be in particles or real we need to test it"
 14. What if we start changin the colour of the fog before the full view, can we start changing the fog colour billborad to #111 like at minute 0.3
+
+## Build tickets 09 and 11: Garden in llms.txt and Markdown twins, Reading language and SEO follow-ups — 2026-12-29 10:00
+
+1. /build-ticket 09
+2. continue (after an interruption)
+3. /build-ticket 11
+4. /verify
+5. Fix the UI annoyances. I don't understand both medium risks. Low risk: why you mention it, ignore it, it's my decision; I don't understand; ignore it. Fix all the pre-existing issues.

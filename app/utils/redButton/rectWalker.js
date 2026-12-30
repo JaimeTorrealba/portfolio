@@ -10,7 +10,7 @@ export const buildEdges = ({ x, y, width, height }) => {
     [x, y],
     [x + width, y],
     [x + width, y + height],
-    [x, y + height],
+    [x, y + height]
   ]
   let perimeterOffset = 0
   return corners.map((start, index) => {
@@ -28,7 +28,7 @@ export const getPerimeter = (edges) => edges.reduce((sum, edge) => sum + edge.le
 // Point at distance u along the edge, pushed `offset` px outwards.
 export const getEdgePoint = (edge, u, offset = 0) => [
   edge.start[0] + edge.dir[0] * u + edge.normal[0] * offset,
-  edge.start[1] + edge.dir[1] * u + edge.normal[1] * offset,
+  edge.start[1] + edge.dir[1] * u + edge.normal[1] * offset
 ]
 
 // Same point, displaced by the outline's own displacement function.
@@ -58,7 +58,13 @@ const traceEdge = (edge, { from, to, features, displace, nextStep }) => {
 // corners(edge) -> { span, commands } | null. A corner replaces the last `span` px of
 // the edge before it and the first `span` px of this edge.
 // features(edge) -> sorted [{ start, end, commands }] in edge distance.
-export const traceOutline = ({ edges, displace, nextStep, corners = () => null, features = () => [] }) => {
+export const traceOutline = ({
+  edges,
+  displace,
+  nextStep,
+  corners = () => null,
+  features = () => []
+}) => {
   const cornerList = edges.map((edge) => corners(edge))
   const commands = edges.flatMap((edge, index) => {
     const startCorner = cornerList[index]
@@ -72,8 +78,8 @@ export const traceOutline = ({ edges, displace, nextStep, corners = () => null, 
         to: edge.length - (endCorner ? endCorner.span : 0),
         features: features(edge),
         displace,
-        nextStep,
-      }),
+        nextStep
+      })
     ].map((command) => ({ ...command, edgeIndex: index }))
   })
   return commands
@@ -81,7 +87,9 @@ export const traceOutline = ({ edges, displace, nextStep, corners = () => null, 
 
 // Points of the outline that lie on the given edges (0 top, 1 right, 2 bottom, 3 left).
 export const getEdgePoints = (commands, edgeIndexes) =>
-  commands.filter((command) => edgeIndexes.includes(command.edgeIndex)).map((command) => command.point)
+  commands
+    .filter((command) => edgeIndexes.includes(command.edgeIndex))
+    .map((command) => command.point)
 
 const formatNumber = (value) => Math.round(value * 100) / 100
 

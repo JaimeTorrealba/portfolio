@@ -13,7 +13,7 @@ export const showText = (elem) => {
     ease: 'Power3.out',
     stagger: 0.01,
     duration: 0.75,
-    delay: 0,
+    delay: 0
   })
 }
 
@@ -29,7 +29,7 @@ export const fadeInText = (elem) => {
     ease: 'power2.out',
     duration: 0.6,
     // Starts partway through the card's 0.65s scale-in, so the fade reads.
-    delay: 0.2,
+    delay: 0.2
   })
 }
 
@@ -42,6 +42,6 @@ export const appear = (elem) => {
 
   return tl.to(elem, {
     opacity: 1,
-    duration: 1,
+    duration: 1
   })
 }

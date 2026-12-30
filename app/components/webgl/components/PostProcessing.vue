@@ -27,9 +27,8 @@ const dofOptions = reactive({
   enabled: true,
   focusDistance: 33.0,
   focalLength: 27.0,
-  bokehScale: 2.0,
+  bokehScale: 2.0
 })
-
 
 onMounted(async () => {
   if (window.location.href.includes('#debug')) {
@@ -210,8 +209,7 @@ render((notifySuccess) => {
     notifySuccess()
   }
 })
-
 </script>
 <template>
-   <TresGroup />
+  <TresGroup />
 </template>

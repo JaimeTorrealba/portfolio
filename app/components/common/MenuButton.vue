@@ -1,6 +1,6 @@
 <script setup>
-import { ref } from "vue";
-import ExternalLinkIcon from "@/assets/icons/ExternalLink.vue";
+import { ref } from 'vue'
+import ExternalLinkIcon from '@/assets/icons/ExternalLink.vue'
 
 // The text button used by the menu and the sound choice screen, so one style and one
 // hover state cover both. Their containers carry the menu-btn-group class (see below).
@@ -16,16 +16,16 @@ defineProps({
   workInProgress: { type: Boolean, default: false },
   // Turns the entry into a link to another site: opens in a new tab, with an
   // external-link icon after the label.
-  externalHref: { type: String, default: "" },
+  externalHref: { type: String, default: '' },
   // Turns the entry into a link to another page of this site (e.g. /garden): same tab,
   // no icon, client-side navigation.
-  internalHref: { type: String, default: "" },
-});
+  internalHref: { type: String, default: '' }
+})
 
-const buttonRef = ref(null);
+const buttonRef = ref(null)
 
 // theMenu.vue sends focus back to the button that opened a card.
-defineExpose({ focus: () => buttonRef.value?.focus() });
+defineExpose({ focus: () => buttonRef.value?.focus() })
 </script>
 
 <template>
@@ -54,9 +54,7 @@ defineExpose({ focus: () => buttonRef.value?.focus() });
     :aria-disabled="workInProgress || undefined"
   >
     <span class="menu-btn__label"><slot /></span>
-    <span v-if="workInProgress" class="menu-btn__tooltip" role="tooltip">
-      Work in progress
-    </span>
+    <span v-if="workInProgress" class="menu-btn__tooltip" role="tooltip"> Work in progress </span>
   </button>
 </template>
 
@@ -64,7 +62,7 @@ defineExpose({ focus: () => buttonRef.value?.focus() });
 .menu-btn {
   position: relative;
   color: var(--white);
-  font-family: "sentient";
+  font-family: 'sentient';
   font-size: calc(1.125rem * 1.5);
   border-radius: 0.75rem;
   background-color: transparent;
@@ -74,7 +72,9 @@ defineExpose({ focus: () => buttonRef.value?.focus() });
   padding-block: 0.625rem;
   /* The labels sit straight on the scene, which brightens under the moon and the
      spotlight; a soft dark halo keeps them readable wherever they land. */
-  text-shadow: 0 0 0.75rem rgb(0 0 0 / 0.85), 0 1px 2px rgb(0 0 0 / 0.9);
+  text-shadow:
+    0 0 0.75rem rgb(0 0 0 / 0.85),
+    0 1px 2px rgb(0 0 0 / 0.9);
   /* The link variant is an <a>: centre it like the buttons beside it. */
   text-align: center;
 }
@@ -135,7 +135,9 @@ defineExpose({ focus: () => buttonRef.value?.focus() });
   text-shadow: none;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.15s ease-out, translate 0.15s ease-out;
+  transition:
+    opacity 0.15s ease-out,
+    translate 0.15s ease-out;
 }
 
 .menu-btn--wip:hover .menu-btn__tooltip,

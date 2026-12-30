@@ -1,63 +1,63 @@
 <script setup>
-import { onMounted, onUnmounted, nextTick, ref } from "vue";
-import { useMainStore } from "@/stores";
-import { prefersReducedMotion } from "@/utils/motion.js";
-import { createLoaderClock } from "@/utils/spiralLoader/clock.js";
+import { onMounted, onUnmounted, nextTick, ref } from 'vue'
+import { useMainStore } from '@/stores'
+import { prefersReducedMotion } from '@/utils/motion.js'
+import { createLoaderClock } from '@/utils/spiralLoader/clock.js'
 // Centre icon commented out while the sound choice sits in the middle of the loader.
 // import Azathoth from "@/assets/icons/Lovecraft/Azathoth.vue";
 
-const store = useMainStore();
-const foregroundRef = ref(null);
+const store = useMainStore()
+const foregroundRef = ref(null)
 
 // Each ring and the direction it spins in.
 const RING_SPINS = [
   // Inner "Loading" ring commented out: it overlapped the sound choice.
   // { id: "innerText", dir: 1 },
-  { id: "secondText", dir: -1 },
-  { id: "outerText", dir: 1 },
-];
+  { id: 'secondText', dir: -1 },
+  { id: 'outerText', dir: 1 }
+]
 
 // One clock drives every loader value (see utils/spiralLoader). It is stopped once the
 // exit has played, or on unmount, so nothing keeps animating detached nodes.
-let loaderClock = null;
+let loaderClock = null
 const stopLoaderClock = () => {
-  loaderClock?.stop();
-  loaderClock = null;
-};
-onUnmounted(stopLoaderClock);
+  loaderClock?.stop()
+  loaderClock = null
+}
+onUnmounted(stopLoaderClock)
 
 const revealMenu = () => {
-  store.loaderAlmostGone = true;
-};
+  store.loaderAlmostGone = true
+}
 
 // Vue keeps the loader in the DOM until `done`, so the whole exit plays out. The menu is
 // cued near the end of it; without a clock there is no exit, so it is cued on removal.
 const playLoaderExit = (el, done) =>
-  loaderClock ? loaderClock.playExit(el, done, revealMenu) : done();
+  loaderClock ? loaderClock.playExit(el, done, revealMenu) : done()
 
 const onLoaderRemoved = () => {
-  stopLoaderClock();
-  revealMenu();
-};
+  stopLoaderClock()
+  revealMenu()
+}
 
 const collectRings = () =>
   RING_SPINS.map(({ id, dir }) => {
-    const svg = document.getElementById(id);
-    return { svg, text: svg.querySelector("text"), dir };
-  });
+    const svg = document.getElementById(id)
+    return { svg, text: svg.querySelector('text'), dir }
+  })
 
 onMounted(async () => {
-  await nextTick();
+  await nextTick()
   // Loading may already be done, in which case the rings were never rendered and there
   // is no exit to wait for.
-  if (!document.getElementById(RING_SPINS[0].id)) return revealMenu();
+  if (!document.getElementById(RING_SPINS[0].id)) return revealMenu()
   loaderClock = createLoaderClock({
     rings: collectRings(),
     foreground: foregroundRef.value,
-    reducedMotion: prefersReducedMotion(),
-  });
-  loaderClock.start();
-});
+    reducedMotion: prefersReducedMotion()
+  })
+  loaderClock.start()
+})
 </script>
 <template>
   <Transition mode="out-in" :css="false" @leave="playLoaderExit" @after-leave="onLoaderRemoved">

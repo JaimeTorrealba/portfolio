@@ -18,7 +18,10 @@ const loadImage = (url) =>
 
 const canvasToBlob = (canvas) =>
   new Promise((resolve, reject) => {
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('red-button: toBlob returned nothing'))), 'image/png')
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error('red-button: toBlob returned nothing'))),
+      'image/png'
+    )
   })
 
 const rasterizeSvg = async ({ markup, width, height, dpr }) => {

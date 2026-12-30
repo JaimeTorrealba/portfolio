@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import { defineNuxtConfig } from 'nuxt/config'
-import { rejectIncompleteGardenEntry } from './content.schema.js'
+import { rejectInvalidGardenEntry } from './content.schema.js'
 import { READING_LANGUAGE_GATE_STYLE, READING_LANGUAGE_HEAD_SCRIPT } from './shared/readingLanguage.js'
 
 const GA_ID = 'G-LFGTZQVZEG'
@@ -20,7 +20,7 @@ export default defineNuxtConfig({
   },
 
   hooks: {
-    'content:file:afterParse': rejectIncompleteGardenEntry,
+    'content:file:afterParse': rejectInvalidGardenEntry,
   },
 
   css: ['~/assets/style/main.css'],

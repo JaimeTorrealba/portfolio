@@ -1,72 +1,82 @@
 <script setup>
-import { onMounted, ref } from "vue";
-import { gsap } from "gsap";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-import { prefersReducedMotion } from "@/utils/motion.js";
+import { onMounted, ref } from 'vue'
+import { gsap } from 'gsap'
+import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
+import { prefersReducedMotion } from '@/utils/motion.js'
 
 defineProps({
-  width: { type: String, default: "48" },
-  height: { type: String, default: "48" },
-});
+  width: { type: String, default: '48' },
+  height: { type: String, default: '48' }
+})
 
-const svgRef = ref(null);
+const svgRef = ref(null)
 
-gsap.registerPlugin(DrawSVGPlugin);
+gsap.registerPlugin(DrawSVGPlugin)
 
 onMounted(() => {
-  const svgEl = svgRef.value;
+  const svgEl = svgRef.value
   if (!svgEl) {
-    return;
+    return
   }
 
-  const cls1 = svgEl.querySelectorAll(".cls-1");
-  const cls2 = svgEl.querySelectorAll(".cls-2");
+  const cls1 = svgEl.querySelectorAll('.cls-1')
+  const cls2 = svgEl.querySelectorAll('.cls-2')
   if (prefersReducedMotion()) {
     // Skip the draw-on entirely and land on the filled end state.
-    gsap.set(cls1, { fill: "#ccc", fillOpacity: 1, stroke: "none" });
-    gsap.set(cls2, { fill: "#b2b2b2", fillOpacity: 1, stroke: "none" });
-    return;
+    gsap.set(cls1, { fill: '#ccc', fillOpacity: 1, stroke: 'none' })
+    gsap.set(cls2, { fill: '#b2b2b2', fillOpacity: 1, stroke: 'none' })
+    return
   }
 
-  const tl = gsap.timeline();
+  const tl = gsap.timeline()
 
   // The fill keeps its colour and only its opacity animates: tweening from `fill: none`
   // can't interpolate, so the colour used to snap on in one frame.
   gsap.set([cls1, cls2], {
     fillOpacity: 0,
     strokeWidth: 1,
-    strokeLinecap: "round",
-  });
+    strokeLinecap: 'round'
+  })
   gsap.set(cls1, {
-    stroke: "#ccc",
-    drawSVG: "0% 0%",
-  });
+    stroke: '#ccc',
+    drawSVG: '0% 0%'
+  })
   gsap.set(cls2, {
-    stroke: "#b2b2b2",
-    drawSVG: "0% 0%",
-  });
+    stroke: '#b2b2b2',
+    drawSVG: '0% 0%'
+  })
   // Draws alongside the loader rings and is filled (~1.6s) as they settle (1.6s).
   tl.to(cls1, {
     duration: 0.9,
-    drawSVG: "0% 100%",
-    ease: "power2.inOut",
-  });
-  tl.to(cls2, {
-    duration: 1.0,
-    drawSVG: "0% 100%",
-    ease: "power2.inOut",
-  }, "-=0.6");
+    drawSVG: '0% 100%',
+    ease: 'power2.inOut'
+  })
+  tl.to(
+    cls2,
+    {
+      duration: 1.0,
+      drawSVG: '0% 100%',
+      ease: 'power2.inOut'
+    },
+    '-=0.6'
+  )
   // The fill rises while the last lines finish, and the outline melts into it.
-  tl.to([cls1, cls2], {
-    duration: 0.6,
-    fillOpacity: 1,
-    strokeOpacity: 0,
-    ease: "power2.out",
-  }, "-=0.3");
-});
+  tl.to(
+    [cls1, cls2],
+    {
+      duration: 0.6,
+      fillOpacity: 1,
+      strokeOpacity: 0,
+      ease: 'power2.out'
+    },
+    '-=0.3'
+  )
+})
 </script>
 <template>
-  <svg aria-hidden="true" focusable="false"
+  <svg
+    aria-hidden="true"
+    focusable="false"
     ref="svgRef"
     id="cthulhu"
     xmlns="http://www.w3.org/2000/svg"

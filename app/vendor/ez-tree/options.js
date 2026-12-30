@@ -186,7 +186,7 @@ export default class TreeOptions {
    */
   copy(source, target = this) {
     for (let key in source) {
-      if (source.hasOwnProperty(key) && target.hasOwnProperty(key)) {
+      if (Object.hasOwn(source, key) && Object.hasOwn(target, key)) {
         if (typeof source[key] === 'object' && source[key] !== null) {
           this.copy(source[key], target[key]);
         } else {

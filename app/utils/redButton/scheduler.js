@@ -36,7 +36,7 @@ export const createRenderScheduler = ({ element, lazy, render }) => {
           intersectionObserver.disconnect()
           schedule()
         },
-        { rootMargin: LAZY_ROOT_MARGIN },
+        { rootMargin: LAZY_ROOT_MARGIN }
       )
   intersectionObserver?.observe(element)
   schedule()
@@ -52,6 +52,6 @@ export const createRenderScheduler = ({ element, lazy, render }) => {
       cancelAnimationFrame(frameRequest)
       resizeObserver.disconnect()
       intersectionObserver?.disconnect()
-    },
+    }
   }
 }

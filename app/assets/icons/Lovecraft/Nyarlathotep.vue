@@ -1,11 +1,17 @@
 <script setup>
 defineProps({
-  width: { type: String, default: "48" },
-  height: { type: String, default: "48" },
-});
+  width: { type: String, default: '48' },
+  height: { type: String, default: '48' }
+})
 </script>
 <template>
-  <svg id="cthulhu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" :width="width" :height="height">
+  <svg
+    id="cthulhu"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 150 150"
+    :width="width"
+    :height="height"
+  >
     <title>nyarlathotep-grey</title>
     <path
       class="cls-1"
@@ -15,10 +21,7 @@ defineProps({
       class="cls-2"
       d="M75,33.38l-.3-.25A6.39,6.39,0,0,0,68.87,32l-.3-.95A7.42,7.42,0,0,1,75,32.12a7.42,7.42,0,0,1,6.58-.86l-.34.94a6.4,6.4,0,0,0-5.94.94Z"
     />
-    <path
-      class="cls-2"
-      d="M76,34.84a3.48,3.48,0,0,0,3.44-.67A3.46,3.46,0,0,0,76,34.84Z"
-    />
+    <path class="cls-2" d="M76,34.84a3.48,3.48,0,0,0,3.44-.67A3.46,3.46,0,0,0,76,34.84Z" />
     <path class="cls-2" d="M70.54,34a3.49,3.49,0,0,0,3.41.82A3.45,3.45,0,0,0,70.54,34Z" />
     <rect class="cls-2" x="74.5" y="32.75" width="1" height="7.41" />
     <path
