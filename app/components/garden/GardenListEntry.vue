@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
-import { isPointer } from '#shared/garden'
+import { getGardenEntryTitleLang, isPointer } from '#shared/garden'
+import { useReadingLanguage } from '@/composables/useReadingLanguage'
 import GardenPointerLabels from '@/components/garden/GardenPointerLabels.vue'
 
 // One Entry in the Garden list, in the Reading language. Every Entry opens its own page
@@ -10,14 +11,17 @@ const props = defineProps({
   gardenEntry: { type: Object, required: true }
 })
 
+const { readingLanguage } = useReadingLanguage()
+
 const isPointerEntry = computed(() => isPointer(props.gardenEntry))
+const titleLang = computed(() => getGardenEntryTitleLang(props.gardenEntry, readingLanguage.value))
 </script>
 
 <template>
   <li>
     <NuxtLink :to="gardenEntry.path" class="garden-list-entry">
       <div class="garden-list-entry__heading">
-        <h2 class="garden-list-entry__title">{{ gardenEntry.title }}</h2>
+        <h2 class="garden-list-entry__title" :lang="titleLang">{{ gardenEntry.title }}</h2>
         <GardenPointerLabels v-if="isPointerEntry" :pointer="gardenEntry" />
       </div>
       <p class="garden-list-entry__description">{{ gardenEntry.description }}</p>

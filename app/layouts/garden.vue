@@ -2,14 +2,13 @@
 import { computed, onMounted } from 'vue'
 import { useI18n, useRoute } from '#imports'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
-import { playPageEnter } from '@/utils/homeGardenTransition.js'
+import { playPageEnter } from '@/utils/framedPageTransition'
 import { usePageVeilStyles } from '@/composables/usePageVeilStyles'
-import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
-import SettingsMenu from '@/components/common/SettingsMenu.vue'
+import FramedPageSettingsMenu from '@/components/common/FramedPageSettingsMenu.vue'
 
 // Shared frame for the Garden list and the Entry pages: no loading screen and no scene,
-// just the site's fonts and colours, and the settings menu at the top right (only the
-// Reading language for now; the Theme option is ticket 14 in .scratch/digital-garden).
+// just the site's fonts and colours, and the settings menu at the top right (the
+// Reading language and cookies for now; the Theme option is ticket 14 in .scratch/digital-garden).
 // Entry pages link back to the Garden and home; the list only needs home. The whole frame
 // sits behind the reading-language gate, so a returning Spanish reader never sees it in
 // English.
@@ -18,7 +17,7 @@ const isOnEntryPage = computed(() => route.name === 'garden-slug')
 
 const { t } = useI18n()
 
-// The home ↔ Garden transition (utils/homeGardenTransition.js): the frame rises out of
+// The home ↔ Garden transition (utils/framedPageTransition.ts): the frame rises out of
 // the #111 background on arrival from home and sinks back into it on the way there. The
 // settings menu sits outside the frame and only fades: a transform makes the frame the box
 // its fixed gear is placed in, so during the rise the gear would sit at the top right of
@@ -30,9 +29,7 @@ onMounted(playPageEnter)
 <template>
   <div>
     <div :class="READING_LANGUAGE_GATE_CLASS" :style="fadingVeilStyle">
-      <SettingsMenu :options="['readingLanguage']">
-        <template #readingLanguage><ReadingLanguageToggle /></template>
-      </SettingsMenu>
+      <FramedPageSettingsMenu />
     </div>
     <div :class="['garden', READING_LANGUAGE_GATE_CLASS]" :style="risingVeilStyle">
       <header class="garden__header">

@@ -1,5 +1,5 @@
 import { getDemoPath, type DemoListItem } from '#shared/demos'
-import type { CircularCarouselItem } from '@/components/demos/ui/circular-carousel/carousel-types'
+import type { CircularCarouselItem } from '@/components/demos/ui/circular-carousel/CarouselTypes'
 
 export interface DemoCard extends CircularCarouselItem {
   path: string

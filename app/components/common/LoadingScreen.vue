@@ -4,8 +4,8 @@ import { useI18n } from '#imports'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
 import { useProfileInReadingLanguage } from '@/composables/useProfileInReadingLanguage'
 import { useMainStore } from '@/stores'
-import { prefersReducedMotion } from '@/utils/motion.js'
-import { createLoaderClock } from '@/utils/spiralLoader/clock.js'
+import { prefersReducedMotion } from '@/utils/motion'
+import { createLoaderClock } from '@/utils/spiralLoader/clock'
 // Centre icon commented out while the sound choice sits in the middle of the loader.
 // import Azathoth from "@/assets/icons/Lovecraft/Azathoth.vue";
 

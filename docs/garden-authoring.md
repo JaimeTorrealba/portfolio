@@ -1,6 +1,6 @@
 # Writing Garden Entries
 
-How an Entry (a Note or a Pointer, see `GLOSSARY.md`) is put together: the frontmatter it needs, how its filename becomes its URL, and where its images go. Every Entry has two copies, `content/en/<slug>.md` and `content/es/<slug>.md`. The content check (`content.schema.js`) leaves out any Entry copy that breaks the rules below and logs why. It runs on every file Nuxt Content parses: on a build without the `.data` cache that is every file, but locally only the files whose own text changed (delete `.data/` to recheck them all).
+How an Entry (a Note or a Pointer, see `GLOSSARY.md`) is put together: the frontmatter it needs, how its filename becomes its URL, and where its images go. Every Entry has two copies, `content/en/<slug>.md` and `content/es/<slug>.md`. The content check (`content.schema.ts`) leaves out any Entry copy that breaks the rules below and logs why. It runs on every file Nuxt Content parses: on a build without the `.data` cache that is every file, but locally only the files whose own text changed (delete `.data/` to recheck them all).
 
 Notes usually start life in Notion and are tidied by hand before they land in `content/`.
 
@@ -67,7 +67,7 @@ Optional:
 - `creator` is whoever hosted or published the Resource, when it is not you: a `name` and at least one link in `links` (same shape as `platforms`). Shown as "More from <name>".
 - A body under the frontmatter, written like a Note's body. Leave it empty until there is something to say.
 
-The Share links (Bluesky, LinkedIn, X) and Find me on (your profiles from `shared/profile.js`) are added to every Pointer page; nothing to write for them.
+The Share links (Bluesky, LinkedIn, X) and Find me on (your profiles from `shared/profile.ts`) are added to every Pointer page; nothing to write for them.
 
 The title is the Resource's own title, left untranslated in the Spanish copy.
 
@@ -87,7 +87,7 @@ The filename is the slug, and the slug is the URL: `content/en/my-first-shader.m
 
 ## After adding or changing an Entry
 
-When you add or remove an Entry, or change a title or description, set `updated` in `shared/profile.js` to today's date. The home page lists every Entry for search engines and LLMs, and the sitemap's last-modified date for `/` reads that date.
+When you add or remove an Entry, or change a title or description, set `updated` in `shared/profile.ts` to today's date. The home page lists every Entry for search engines and LLMs, and the sitemap's last-modified date for `/` reads that date.
 
 ## Images
 

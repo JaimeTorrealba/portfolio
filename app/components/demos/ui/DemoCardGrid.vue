@@ -8,7 +8,9 @@ defineProps<{ cards: DemoCard[] }>()
   <ul class="demo-card-grid">
     <li v-for="card in cards" :key="card.path">
       <NuxtLink :to="card.path" class="demo-card">
-        <img :src="card.src" :alt="card.alt" class="demo-card__image" decoding="async" loading="lazy" />
+        <!-- Not lazy: on a phone the grid is the first thing under the intro, and three small
+             WebPs cost less than waiting for layout to decide they are in view. -->
+        <img :src="card.src" :alt="card.alt" class="demo-card__image" decoding="async" />
         <span class="demo-card__title">{{ card.title }}</span>
       </NuxtLink>
     </li>

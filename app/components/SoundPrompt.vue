@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from '#imports'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
 import { useMainStore } from '@/stores'
-import { animateMenuButtonIn, animateMenuButtonOut } from '@/utils/menuTransitions.js'
+import { animateMenuButtonIn, animateMenuButtonOut } from '@/utils/menuTransitions'
 import MenuButton from '@/components/common/MenuButton.vue'
 
 // The first thing a visitor sees, on top of the loading screen: whether to come in with

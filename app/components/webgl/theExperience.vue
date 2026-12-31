@@ -4,7 +4,7 @@ import { ref, watch, toValue, onMounted, onBeforeUnmount, onUnmounted } from 'vu
 import { TresCanvas } from '@tresjs/core'
 import { Stats } from '@tresjs/cientos'
 import { useMainStore } from '@/stores'
-import { provideBeforeRendererDispose } from './beforeRendererDispose.js'
+import { provideBeforeRendererDispose } from './beforeRendererDispose'
 import { usePaneStore } from '@/stores/pane'
 import { SRGBColorSpace, ACESFilmicToneMapping } from 'three'
 import Lights from './components/Lights.vue'
@@ -90,7 +90,7 @@ onUnmounted(() => {
 // alive, lets three release everything cleanly; TresJS's own pass then finds nothing left.
 // This hook runs before the canvas and its children unmount. Components inside the canvas
 // with renderer resources outside the scene (PostProcessing.vue) register theirs through
-// beforeRendererDispose.js, and run first.
+// beforeRendererDispose.ts, and run first.
 const runRendererCleanups = provideBeforeRendererDispose()
 let tresContext = null
 const keepTresContext = (context) => {

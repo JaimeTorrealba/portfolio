@@ -7,7 +7,7 @@ definePageMeta({ layout: 'demos' })
 useDemoPageHead('hair-mesh')
 
 // A standalone WebGL2 app that needs the browser, so it only loads on the client.
-const HairMesh = defineAsyncComponent(() => import('@/components/demos/hair-mesh/index.vue'))
+const HairMesh = defineAsyncComponent(() => import('@/components/demos/hair-mesh/HairMeshDemo.vue'))
 </script>
 
 <template>

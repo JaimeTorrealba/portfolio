@@ -45,3 +45,5 @@ Criteria from the agreed design ("Into the fog"):
 - 2026-12-28 — Billboard timing: fogCover now rises linearly over 0.5s (was 0.3s power1.out, which hid ~90% of the view by 0.1s). Model: ~90% of the view hidden at 0.3s, all of it at 0.5s; menu still leaves at 0.3s; leave still 1.2s. File: app/utils/homeGardenTransition.js.
 - 2026-12-28 — Retimed after "at 0.77 it's basically black": fogCover linear over 1.1s (whole view fog at about 0.9s), menu flag moved to 0.6s (about 80% covered), darkening shortened to 0.9–1.1s with power2.in, cover 1.05–1.2s. Leave still 1.2s.
 - 2026-12-28 — Darkening now starts at 0.3s while the fog rolls in: fogDarkening 0.3–1.1s, power2.in (about 20% toward #111 at 0.77s, 40% at 0.9s). Fog cover, menu (0.6s) and cover (1.05–1.2s) unchanged.
+
+**2026-12-31** — Fixed a gap in "the 404 shows no transition": a 404 at `/garden/<unknown>` matches the Note page's route, so its Home link played the Garden → home leave (0.35s wait, then home behind the dark fog). The transition plugin now plays nothing while the error page is showing (`useError()` in `app/plugins/framed-page-transition.client.ts`). Not checked in a browser.

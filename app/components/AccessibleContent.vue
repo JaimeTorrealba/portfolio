@@ -4,6 +4,7 @@ import { queryCollection, useAsyncData, useI18n } from '#imports'
 import { socials } from '#shared/profile'
 import {
   getEntriesInReadingLanguage,
+  getGardenEntryTitleLang,
   getPointerBadgeKey,
   isPointer,
   isResourceInOtherLanguage,
@@ -54,11 +55,6 @@ const getResourceLanguageSuffix = (gardenEntry) =>
   isInOtherLanguage(gardenEntry)
     ? t(`homeText.resourceLanguageSuffixes.${gardenEntry.resourceLang}`)
     : ''
-
-// A Pointer keeps its Resource's own, untranslated title, so it is in the Resource
-// language. Undefined when that is the Reading language, the language of the page.
-const getGardenEntryTitleLang = (gardenEntry) =>
-  isInOtherLanguage(gardenEntry) ? gardenEntry.resourceLang : undefined
 </script>
 
 <template>
@@ -105,7 +101,7 @@ const getGardenEntryTitleLang = (gardenEntry) =>
       <p>{{ t('homeText.gardenIntro') }}</p>
       <ul>
         <li v-for="gardenEntry in gardenEntries" :key="gardenEntry.path">
-          <h3 :lang="getGardenEntryTitleLang(gardenEntry)">
+          <h3 :lang="getGardenEntryTitleLang(gardenEntry, readingLanguage)">
             <NuxtLink :to="getGardenEntryHref(gardenEntry)" tabindex="-1">{{
               gardenEntry.title
             }}</NuxtLink>

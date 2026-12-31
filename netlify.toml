@@ -11,9 +11,10 @@
 # Security headers for every response. The enforced CSP only covers directives that cannot
 # break the page (framing, <base>, plugins, forms). The full policy is Report-Only for now:
 # the browser console lists anything it would block, so it can be enforced once a deploy
-# shows no violations. 'unsafe-inline' scripts: Nuxt inlines its config script, and the
-# gtag snippet in nuxt.config.js is inline too. 'wasm-unsafe-eval': the Demos decode Draco
-# meshes and Basis textures with WebAssembly (public/demos/assets/draco, basis).
+# shows no violations. 'unsafe-inline' scripts: Nuxt inlines its config script and the
+# Reading language head script. googletagmanager.com: Google Analytics, loaded only after
+# the visitor accepts it in the cookie banner (nuxt-gtag). 'wasm-unsafe-eval': the Demos
+# decode Draco meshes and Basis textures with WebAssembly (public/demos/assets/draco, basis).
 [[headers]]
   for = "/*"
   [headers.values]

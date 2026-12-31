@@ -7,6 +7,15 @@ export default {
   navLabel: 'Demos',
   backLink: 'Todas las demos',
   cardAlt: 'Demo {title}',
+  carousel: {
+    label: 'Carrusel de demos',
+    roleDescription: 'carrusel',
+    slideRoleDescription: 'diapositiva',
+    slideLabel: '{title}, {position} de {count}',
+    untitledSlide: 'Imagen {position}',
+    pause: 'Pausar',
+    play: 'Reanudar'
+  },
   aboutLabel: 'Sobre esta demo',
   closeLabel: 'Cerrar',
   sections: {
@@ -14,10 +23,6 @@ export default {
     howItWorks: 'Cómo funciona',
     references: 'Referencias',
     credits: 'Créditos'
-  },
-  loading: {
-    title: 'Cargando…',
-    scenes: 'escenas'
   },
   list: {
     'hair-mesh': {

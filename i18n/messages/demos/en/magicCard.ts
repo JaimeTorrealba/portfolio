@@ -28,5 +28,14 @@ export default {
     forest: 'The printed Forest card by John Avon',
     wallOfMist: 'The printed Wall of Mist card by Tianhua X',
     dragonAvaro: 'The printed Dragón avaro card by Johan Grenier'
+  },
+  // The cards on the page (ShowcaseCard.vue). {name} is the card's printed name.
+  card: {
+    // The card's accessible name; pressing it shows the card larger.
+    label: '{name} card',
+    // Shown while the card is enlarged; takes its art full screen.
+    fullscreen: 'Full screen',
+    // In the card's place until its scene has loaded.
+    loading: 'Loading {name}…'
   }
 }

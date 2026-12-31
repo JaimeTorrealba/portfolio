@@ -44,8 +44,10 @@ const switchReadingLanguage = async () => {
   letter-spacing: 0.08em;
 }
 
+/* 0.7 keeps the inactive label above 4.5:1 on the glass button, even hovered over a lighter
+   backdrop; the current one stays apart by being bold and fully white. */
 .reading-language-toggle__language {
-  opacity: 0.45;
+  opacity: 0.7;
 }
 
 .reading-language-toggle__language.is-current {

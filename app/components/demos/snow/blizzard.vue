@@ -62,7 +62,7 @@ watch(
   (points) => {
     if (!points) return
     points.visible = false
-    positions = new InstancedBufferAttribute(points.geometry.attributes.position.array, 3)
+    positions = new InstancedBufferAttribute(points.geometry.attributes.position!.array, 3)
     material.positionNode = instancedBufferAttribute(positions)
     material.needsUpdate = true
   },

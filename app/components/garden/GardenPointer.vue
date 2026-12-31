@@ -1,10 +1,10 @@
 <script setup>
 import { computed } from 'vue'
 import { useI18n } from '#imports'
-import { getPointerBadgeKey, isResourceInOtherLanguage } from '#shared/garden'
+import { getGardenEntryTitleLang, getPointerBadgeKey } from '#shared/garden'
 import { site, socials } from '#shared/profile'
 import { useReadingLanguage } from '@/composables/useReadingLanguage'
-import { buildShareLinksForPage } from '@/utils/shareLinks.js'
+import { buildShareLinksForPage } from '@/utils/shareLinks'
 import ExternalLinkIcon from '@/assets/icons/ExternalLink.vue'
 import GardenEntryBody from '@/components/garden/GardenEntryBody.vue'
 import GardenLinkList from '@/components/garden/GardenLinkList.vue'
@@ -21,11 +21,8 @@ const props = defineProps({
 const { t } = useI18n()
 const { readingLanguage } = useReadingLanguage()
 
-// The title is the Resource's own, untranslated, so it is in the Resource language.
 const pointerTitleLang = computed(() =>
-  isResourceInOtherLanguage(props.pointer, readingLanguage.value)
-    ? props.pointer.resourceLang
-    : undefined
+  getGardenEntryTitleLang(props.pointer, readingLanguage.value)
 )
 const openResourceLabel = computed(() =>
   t(`garden.pointerPage.openResource.${getPointerBadgeKey(props.pointer)}`)

@@ -94,7 +94,7 @@ defineExpose({ focus: () => buttonRef.value?.focus() })
 }
 
 /* The hover scale goes on the label, not the button: GSAP animates the button's
-   enter/leave (menuTransitions.js) and writes an inline `scale: none` on it, which would
+   enter/leave (menuTransitions.ts) and writes an inline `scale: none` on it, which would
    override any stylesheet scale. Scaling the label also leaves the hit area unchanged. */
 .menu-btn__label {
   display: inline-block;

@@ -12,6 +12,7 @@
   - Decided 2026-12-29: keep the 3s fallback. No change.
 - [x] **Pointer title language:** Pointer titles keep the Resource's own, untranslated title. On Spanish pages, English titles are hyphenated with Spanish rules and read by screen readers in a Spanish voice. Add `lang="<resourceLang>"` on Pointer titles? Recommended: yes, as long as titles stay untranslated.
   - Decided 2026-12-29: no. Dropped; titles stay under the page language.
+  - Replaced 2026-12-31: yes. Pointer titles in the other language carry `lang="<resourceLang>"` in the `/garden` list, on Pointer pages and in the hidden layer of `/` (`getGardenEntryTitleLang` in `shared/garden.ts`).
 - [x] **Template note:** `template-note` is a Note, so it is listed on `/garden`, in `sitemap.xml`, and indexed. Keep it public, or add a draft/hidden flag that keeps it out of the list and the sitemap?
   - Decided 2026-12-29: delete it, with the other dummy data (its image, the `/garden` dev fixtures, the worst-case Note draft). The authoring guide moved to `docs/garden-authoring.md`.
 - [x] **`og:locale`:** Garden pages declare `en_GB` (UK English) and the home page uses `site.locale` (`en_US`). Align them, and if so, on which?

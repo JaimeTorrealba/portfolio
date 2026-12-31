@@ -201,3 +201,28 @@
 ## Migrate the demos subdomain repo into the portfolio as /demos — 2026-12-31 10:00
 
 1. [@/C:/Users/Jaime/Code/Projects/demos/] I got this repo, which is right now using a sub-domain, I would like to migrate it to this repo, so instead of having a link pointing to this subdomain the link on the menu point to another page called demos. it use very similar tech stack, let me know if you have questions (the idea is to delete the provided repo once is finished)
+
+## Verify the demos migration commit — 2026-12-31 08:22
+
+1. /verify
+2. fix the 2 UI annoyances. Check if the work around for the grass is still needed
+
+## Fix the pnpm audit vulnerabilities (another session) — 2026-12-31
+
+2. Fix them all (the 28 `pnpm audit` vulnerabilities from the /verify dependency check).
+3. Error: Cannot find module 'C:\i18n\messages\en.js' imported from .nuxt/dev/index.mjs (dev server crash).
+
+## Full site audit (/audit-all) — 2026-12-31 08:35
+
+1. /audit-all (accessibility, best-practices, seo, gsap-performance, web-quality-audit, review-animations, find-animation-opportunities, improve-animations, code-review; one combined report).
+2. continue (after both /code-review sub-agents hit the usage limit).
+3. keep in memory the issues, but rerun the code-review and the review-animations
+
+## Fix the code-review Standards findings (split, PascalCase, arrows, TS, duplicates, renames) — 2026-12-31 20:03
+
+1. Fix, the files over 250 and at the same time change the files name so they use PascalCase. Change the functions declaration for arrow fn. Migrate the .js for .ts. Fix the risky import. Remove the duplicated code. Propose new names for the unclear names issue. Rename homeGardenTransition. In summary let's fix the standard first, focus only on those.
+2. delete JulyRootsamples then. Let's fix the spec issues: what do you mean for against my decisions, can you explain more what is the problem? is this an old decision? and the ticket should be updated and not the code? llm.txt problem: propose options to fix it
+
+## Fix the /audit-all top issues (cookie consent, Magic Card keyboard, demo cards, h1, carousel, CSS) — 2026-12-31 23:59
+
+1. Top issues list from the audit, with: 1) cookie banner, analytics only after consent (Nuxt plugin ok) 2) fix Magic Card keyboard 3) convert demo cards to webp 4) dummy h1 on demo pages 5) propose options for the carousel 6) load the Magic Card cards separately, show each as soon as it loads 7) fix About button transition 8) fix reduced-motion rule 9) fix EN/ES contrast. The last 2 (loader blur, files over 250) should already be fixed.

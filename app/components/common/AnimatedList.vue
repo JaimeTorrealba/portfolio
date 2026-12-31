@@ -3,7 +3,7 @@
 // (https://vue-bits.dev/components/animated-list), which is built on motion-v.
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { gsap } from 'gsap'
-import { prefersReducedMotion } from '@/utils/motion.js'
+import { prefersReducedMotion } from '@/utils/motion'
 
 const props = defineProps({
   items: { type: Array, required: true },

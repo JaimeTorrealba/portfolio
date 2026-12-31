@@ -44,7 +44,8 @@ watch(isWideScreen, () => trackFrontIndex(0))
 // clicking the front card, or pressing Enter, opens the demo.
 const openDemoAtIndex = (_item: unknown, index: number) => {
   if (index !== frontIndex) return
-  navigateTo(demoCards.value[index].path)
+  const demoCard = demoCards.value[index]
+  if (demoCard) navigateTo(demoCard.path)
 }
 </script>
 

@@ -270,3 +270,40 @@
 
 ### Extras to bring over from the demos repo
 **Answer:** /new-demo command
+
+## Fix the code-review Standards findings (split, PascalCase, arrows, TS, duplicates, renames) — 2026-12-31 20:10
+
+### TS scope
+**Answer:** All .js files → .ts (every .js in app/ except vendor, server/, shared/, i18n/, the root configs and Hair Mesh; .vue script lang stays for later)
+
+### PascalCase
+**Answer:** Every file in components/demos (the .vue components and the kebab-case .ts modules)
+
+### Type check
+**Answer:** Yes, add vue-tsc and run the type check until it's clean
+
+### New name for homeGardenTransition.js
+**Answer:** framedPageTransition.ts
+
+## Fix the spec issues (title lang, llms.txt links, superseded tickets) — 2026-12-31 23:40
+
+### How llms.txt and /index.md link a Pointer
+**Answer:** Resource URL only (back to ticket 09: Pointers link straight to the talk/course; the Garden page stays in the sitemap and llms-full.txt)
+
+### Screen-reader language label on original-language titles
+**Answer:** Add it everywhere (Pointer pages, the home page's hidden text and the /garden list)
+**Notes:** Replaces "Pointer title language: No" (under "/build-ticket 11", 2026-12-29)
+
+## Fix the /audit-all top issues (cookie banner, Magic Card keyboard, demo cards, h1, carousel) — 2026-12-31 23:59
+
+### Cookies
+**Answer:** nuxt-gtag + own banner (Analytics starts only after Accept; banner in the site's style, EN/ES, Accept and Reject equally prominent, choice in localStorage)
+
+### Change later
+**Answer:** Settings menu option (a cookie option in the gear menu reopens the banner)
+
+### Carousel
+**Answer:** Pause button + quiet (visible Pause/Play under the carousel, drift pauses on keyboard focus and touch, live region only speaks after the visitor moves it; text translated)
+
+### Card loading
+**Answer:** Card-shaped placeholder (burnt-brown slot with the card's name and a slow pulse; the real card fades in when its scene is ready)

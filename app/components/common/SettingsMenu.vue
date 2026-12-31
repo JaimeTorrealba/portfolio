@@ -185,12 +185,13 @@ const isMotionReduced = computed(() => isMounted.value && store.reducedMotion)
   }
 }
 
-/* Reduced motion: the options stay in place and only fade; the gear doesn't turn. */
+/* Reduced motion: the options stay in place and only fade; the gear doesn't turn. The
+   !important outranks base.css's global reduced-motion rule, which would cut the fade. */
 .settings-menu--reduced-motion .settings-menu__option,
 .settings-menu--reduced-motion .settings-menu__options:popover-open > .settings-menu__option {
   scale: 1;
   translate: var(--settings-open-translate);
-  transition: opacity 0.2s ease-out;
+  transition: opacity 0.2s ease-out !important;
 }
 
 @starting-style {

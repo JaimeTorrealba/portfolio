@@ -13,7 +13,7 @@ Everything is generated from a numeric seed, so the same seed always draws the s
 ```
 
 ```js
-import { createRedButton } from './red-button.js'
+import { createRedButton } from './red-button.ts'
 
 const button = createRedButton(buttonElement, { seed: 42, variant: 'danger' })
 button.setLabel('Retreat')

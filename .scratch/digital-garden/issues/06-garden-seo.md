@@ -27,3 +27,5 @@
   - The `<title>` stays English for Spanish readers (the 404's follows the Reading language).
   - Entries have no dates, so Garden URLs have no `<lastmod>`.
 - Every follow-up above now lives in [11: Reading language and Garden SEO follow-ups](11-reading-language-and-seo-follow-ups.md).
+
+**Superseded 2026-12-30:** Pointers now get their own page at `/garden/<slug>` (decisions.md, "Pointer pages", 2026-12-30 11:34), and that page holds the outbound link to the Resource. Where this ticket says a Pointer has no page, opens its Resource straight from the list, or is left out of the sitemap, the later decision wins; the code follows it.

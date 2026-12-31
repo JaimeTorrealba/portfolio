@@ -4,7 +4,7 @@ import { TresCanvas, type TresRendererSetupContext } from '@tresjs/core'
 import { NeutralToneMapping } from 'three'
 import { WebGPURenderer } from 'three/webgpu'
 import { toValue } from 'vue'
-import TheExperience from './index.vue'
+import TheExperience from './MossScene.vue'
 
 // The Moss scene, full window. Client-only (pages/demos/moss.vue): it needs WebGPU.
 const createRenderer = (ctx: TresRendererSetupContext) =>

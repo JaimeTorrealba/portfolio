@@ -1,29 +1,9 @@
 <script setup>
 import { reactive, shallowRef, onMounted, onUnmounted } from 'vue'
 import { useLoop, useTresContext } from '@tresjs/core'
-import {
-  InstancedMesh,
-  PlaneGeometry,
-  CanvasTexture,
-  Matrix4,
-  Vector3,
-  Quaternion,
-  Color,
-  LinearFilter,
-  ClampToEdgeWrapping
-} from 'three'
-import { MeshBasicNodeMaterial } from 'three/webgpu'
-import {
-  Fn,
-  vec4,
-  uniform,
-  texture,
-  uv,
-  positionView,
-  positionWorld,
-  smoothstep,
-  mix
-} from 'three/tsl'
+import { InstancedMesh, PlaneGeometry, Matrix4, Vector3, Quaternion } from 'three'
+import { createSmokeMaterial } from '../smokeMaterial'
+import { createSmokePuffTexture } from '../smokePuffTexture'
 import { useMainStore } from '@/stores'
 import { usePaneStore } from '@/stores/pane'
 
@@ -59,9 +39,6 @@ const Y_SPREAD = 8
 // The camera lives at z = 25 (theExperience.vue). CameraMouse.vue drifts it a little
 // in X as you walk, but never in Z, which is all these depth fades depend on.
 const CAMERA_Z = 25
-// The floor is a horizontal plane at y = -2 (Floor.vue).
-const FLOOR_Y = -2
-const GROUND_FADE = 5
 
 // Both depth fades are derived from the travel range rather than exposed as sliders: they
 // exist purely to hide the spawn and the recycle, so there is only ever one correct
@@ -80,52 +57,8 @@ const options = reactive({
   count: getCount()
 })
 
-// --- Texture -------------------------------------------------------------------------
-// Drawn as opaque greyscale on black and read from .r, which sidesteps any premultiplied
-// alpha ambiguity in CanvasTexture. Same canvas approach as Moon.vue's glow sprite.
-const createPuffTexture = () => {
-  const size = 128
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = size
-  const ctx = canvas.getContext('2d')
-
-  ctx.fillStyle = '#000'
-  ctx.fillRect(0, 0, size, size)
-
-  // A single radial gradient reads as a soft ball; several offset ones added together
-  // give the irregular edge that makes a flat quad read as vapour.
-  ctx.globalCompositeOperation = 'lighter'
-  const blob = (cx, cy, r, a) => {
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r)
-    g.addColorStop(0, 'rgba(255,255,255,' + a + ')')
-    g.addColorStop(0.45, 'rgba(255,255,255,' + a * 0.35 + ')')
-    g.addColorStop(1, 'rgba(255,255,255,0)')
-    ctx.fillStyle = g
-    ctx.fillRect(0, 0, size, size)
-  }
-
-  const c = size / 2
-  blob(c, c, c * 0.92, 0.2)
-  for (let i = 0; i < 6; i++) {
-    const angle = (i / 6) * Math.PI * 2 + Math.random() * 0.6
-    const dist = c * (0.18 + Math.random() * 0.22)
-    blob(
-      c + Math.cos(angle) * dist,
-      c + Math.sin(angle) * dist,
-      c * (0.3 + Math.random() * 0.25),
-      0.09
-    )
-  }
-
-  const tex = new CanvasTexture(canvas)
-  tex.minFilter = LinearFilter
-  tex.magFilter = LinearFilter
-  tex.wrapS = tex.wrapT = ClampToEdgeWrapping
-  tex.needsUpdate = true
-  return tex
-}
-
-const puffTexture = createPuffTexture()
+// Drawn once per mount; see smokePuffTexture.ts.
+const puffTexture = createSmokePuffTexture()
 
 // --- Per-quad state ------------------------------------------------------------------
 // Allocated at the tier maximum so `count` can be raised live from the pane without
@@ -148,34 +81,13 @@ for (let i = 0; i < MAX_COUNT; i++) {
 }
 
 // --- Material ------------------------------------------------------------------------
-const uOpacity = uniform(options.opacity)
-const uTint = uniform(new Color(options.tint))
-// Matches the canvas clear colour, so distant quads dissolve into the background.
-const uFogColor = uniform(new Color(0x111111))
-
-const material = new MeshBasicNodeMaterial()
-material.transparent = true
-material.depthWrite = false
-// Deliberately unlike the reference, which disables depth testing because its scene is
-// nothing but clouds. Here the trees, grass and floor have to occlude the mist -- turning
-// this off is exactly what made the old smoke paint over the entire scene.
-material.depthTest = true
-material.fog = false
-
-material.colorNode = Fn(() => {
-  // Linear eye depth: the TSL equivalent of gl_FragCoord.z / gl_FragCoord.w.
-  const eyeDepth = positionView.z.negate()
-
-  const puff = texture(puffTexture, uv()).r
-  const nearFade = smoothstep(NEAR_FADE_START, NEAR_FADE_END, eyeDepth)
-  const fogFactor = smoothstep(FAR_FADE_START, FAR_FADE_END, eyeDepth)
-  // A quad is a flat plane, so where it crosses the floor the opaque floor slices it in a
-  // dead straight line. Fading it out by world height means it is already transparent by
-  // the time it reaches the floor plane, and there is no intersection edge to see.
-  const groundFade = smoothstep(FLOOR_Y, FLOOR_Y + GROUND_FADE, positionWorld.y)
-
-  return vec4(mix(uTint, uFogColor, fogFactor), puff.mul(uOpacity).mul(nearFade).mul(groundFade))
-})()
+const { material, uOpacity, uTint } = createSmokeMaterial({
+  puffTexture,
+  opacity: options.opacity,
+  tint: options.tint,
+  nearFade: [NEAR_FADE_START, NEAR_FADE_END],
+  farFade: [FAR_FADE_START, FAR_FADE_END]
+})
 
 // --- Mesh ----------------------------------------------------------------------------
 const { camera } = useTresContext()

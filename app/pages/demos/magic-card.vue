@@ -1,39 +1,30 @@
 <script setup lang="ts">
-import { defineAsyncComponent, ref } from 'vue'
-import { definePageMeta, useI18n } from '#imports'
+import { defineAsyncComponent } from 'vue'
+import { definePageMeta } from '#imports'
 import { useDemoPageHead } from '@/composables/demos/useDemoPageHead'
-import { MAGIC_CARD_SCENE_COUNT } from '@/components/demos/magic-card/magic-card-entries'
-import LoadingScreen from '@/components/demos/ui/LoadingScreen.vue'
-import SlideOut from '@/components/demos/ui/SlideOut.vue'
+import DemoAboutPanel from '@/components/demos/ui/DemoAboutPanel.vue'
 import MagicCardAbout from '@/components/demos/magic-card/MagicCardAbout.vue'
+import MagicCardStageFallback from '@/components/demos/magic-card/MagicCardStageFallback.vue'
 
 definePageMeta({ layout: 'demos' })
 useDemoPageHead('magic-card')
 
-const { t } = useI18n()
-
 // The cards and their scenes need the browser and WebGPU, so they only load on the
-// client. The loading screen is part of the page, so it covers it from the first paint
-// until every scene has resolved.
-const MagicCardStage = defineAsyncComponent(
-  () => import('@/components/demos/magic-card/MagicCardStage.vue')
-)
-const scenesReady = ref(0)
+// client. Until then the parchment shows a placeholder for every card: prerendered as
+// ClientOnly's fallback, and again while the stage's code downloads (without the
+// loadingComponent the page would go blank in between). Each card then shows as soon as
+// its own scene is ready.
+const MagicCardStage = defineAsyncComponent({
+  loader: () => import('@/components/demos/magic-card/MagicCardStage.vue'),
+  loadingComponent: MagicCardStageFallback,
+  delay: 0
+})
 </script>
 
 <template>
-  <ClientOnly><MagicCardStage @scene-ready="scenesReady++" /></ClientOnly>
-  <SlideOut
-    :title="t('demos.list.magic-card.title')"
-    :label="t('demos.aboutLabel')"
-    :close-label="t('demos.closeLabel')"
-  >
-    <MagicCardAbout />
-  </SlideOut>
-  <LoadingScreen
-    :ready="scenesReady"
-    :total="MAGIC_CARD_SCENE_COUNT"
-    :title="t('demos.loading.title')"
-    :unit="t('demos.loading.scenes')"
-  />
+  <ClientOnly>
+    <MagicCardStage />
+    <template #fallback><MagicCardStageFallback /></template>
+  </ClientOnly>
+  <DemoAboutPanel demo-id="magic-card"><MagicCardAbout /></DemoAboutPanel>
 </template>

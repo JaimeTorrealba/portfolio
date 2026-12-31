@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
+import SlideOutTrigger from './SlideOutTrigger.vue'
 
-// A floating info button that slides a panel in from the right — for a demo's description,
-// credits and references. Built on a native <dialog> opened with showModal(), which brings
+// A floating info button (icon and visible label) that slides a panel in from the right — for
+// a demo's description, credits and references. Built on a native <dialog> opened with showModal(), which brings
 // Esc-to-close, a focus trap, a backdrop and top-layer stacking (above any canvas) for free.
 
 withDefaults(
   defineProps<{
     title: string
-    // Accessible name for the icon-only trigger.
+    // The trigger's visible text, which is also its accessible name.
     label?: string
     // Accessible name for the × button.
     closeLabel?: string
@@ -32,19 +33,7 @@ const onDialogClick = (event: MouseEvent) => {
 </script>
 
 <template>
-  <button
-    type="button"
-    class="slide-out-trigger"
-    :aria-label="label"
-    aria-haspopup="dialog"
-    @click="open"
-  >
-    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8" />
-      <line x1="12" y1="11" x2="12" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      <circle cx="12" cy="7.5" r="1.25" fill="currentColor" />
-    </svg>
-  </button>
+  <SlideOutTrigger :label="label" @click="open" />
 
   <dialog ref="dialog" class="slide-out" :aria-label="title" @click="onDialogClick">
     <div class="slide-out-panel">
@@ -60,33 +49,6 @@ const onDialogClick = (event: MouseEvent) => {
 </template>
 
 <style scoped>
-.slide-out-trigger {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--text-h);
-  box-shadow: 0 4px 16px rgb(0 0 0 / 0.3);
-  cursor: pointer;
-  transition:
-    transform 75 ease-out,
-    color 75 ease-out;
-}
-
-.slide-out-trigger:hover {
-  transform: scale(1.08);
-  color: var(--accent);
-}
-
-.slide-out-trigger:focus-visible,
 .slide-out-close:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -164,9 +126,10 @@ const onDialogClick = (event: MouseEvent) => {
   font-size: 1.35rem;
 }
 
+/* 44px: the minimum comfortable touch target. */
 .slide-out-close {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -221,7 +184,8 @@ const onDialogClick = (event: MouseEvent) => {
   text-underline-offset: 0.2em;
 }
 
-/* Fade instead of slide. */
+/* Fade instead of slide. The !important outranks base.css's global reduced-motion rule,
+   which would cut the fade. */
 @media (prefers-reduced-motion: reduce) {
   .slide-out {
     transform: none;
@@ -229,7 +193,7 @@ const onDialogClick = (event: MouseEvent) => {
     transition:
       opacity 200ms ease-out,
       display 200ms allow-discrete,
-      overlay 200ms allow-discrete;
+      overlay 200ms allow-discrete !important;
   }
 
   .slide-out[open] {

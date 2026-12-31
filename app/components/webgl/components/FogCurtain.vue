@@ -20,7 +20,7 @@ import {
 } from 'three/tsl'
 import { useMainStore } from '@/stores'
 
-// The home ↔ Garden transition (utils/homeGardenTransition.js): a fog billboard locked in
+// The home ↔ Garden transition (utils/framedPageTransition.ts): a fog billboard locked in
 // front of the camera, drawn over everything, so the fog hides the whole view. As fogCover
 // rises, fog billows in from the first frame, thickest patches first, until the view is
 // solid fog; fogDarkening then turns it to #111. Hidden (and not drawn at all) while both

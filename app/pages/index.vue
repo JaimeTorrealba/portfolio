@@ -2,14 +2,15 @@
 import { computed, defineAsyncComponent, onUnmounted, watch } from 'vue'
 import { useMainStore } from '@/stores'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
-import { useHomePageHead } from '@/composables/useHomePageHead.js'
-import { playFogClear } from '@/utils/homeGardenTransition.js'
+import { useHomePageHead } from '@/composables/useHomePageHead'
+import { playFogClear } from '@/utils/framedPageTransition'
 import AccessibleContent from '@/components/AccessibleContent.vue'
 import LoadingScreen from '@/components/common/LoadingScreen.vue'
 import SoundToggle from '@/components/SoundToggle.vue'
 import SoundPrompt from '@/components/SoundPrompt.vue'
 import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
 import SettingsMenu from '@/components/common/SettingsMenu.vue'
+import CookieSettingsOption from '@/components/common/CookieSettingsOption.vue'
 
 // The page is prerendered, but the menu/cards and the WebGPU scene only make sense in a
 // browser (GSAP SplitText, three/webgpu). Loading them async inside <ClientOnly> keeps
@@ -27,11 +28,11 @@ onUnmounted(store.resetSceneReveal)
 
 // Reduced motion never plays the walking sound, so the menu has no sound option then.
 const homeSettingsOptions = computed(() =>
-  store.reducedMotion ? ['readingLanguage'] : ['readingLanguage', 'sound']
+  store.reducedMotion ? ['readingLanguage', 'cookies'] : ['readingLanguage', 'sound', 'cookies']
 )
 
 // Back from the Garden, the rebuilt scene starts behind the dark fog; it clears as the
-// loader lifts (utils/homeGardenTransition.js). A first visit has none, so nothing runs.
+// loader lifts (utils/framedPageTransition.ts). A first visit has none, so nothing runs.
 watch(
   () => store.sceneRevealed,
   (isSceneRevealed) => {
@@ -53,6 +54,7 @@ watch(
       <SettingsMenu :options="homeSettingsOptions">
         <template #readingLanguage><ReadingLanguageToggle /></template>
         <template #sound><SoundToggle /></template>
+        <template #cookies><CookieSettingsOption /></template>
       </SettingsMenu>
     </div>
   </ClientOnly>
@@ -65,7 +67,7 @@ watch(
 </template>
 
 <style scoped>
-/* The #111 cover the home page leaves for the Garden under (utils/homeGardenTransition.js).
+/* The #111 cover the home page leaves for the Garden under (utils/framedPageTransition.ts).
    It also takes clicks, so nothing on the way out can be pressed. */
 .home-garden-veil {
   position: fixed;

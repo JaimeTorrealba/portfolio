@@ -24,5 +24,10 @@ export default {
     forest: 'La carta impresa Forest, de John Avon',
     wallOfMist: 'La carta impresa Wall of Mist, de Tianhua X',
     dragonAvaro: 'La carta impresa Dragón avaro, de Johan Grenier'
+  },
+  card: {
+    label: 'Carta {name}',
+    fullscreen: 'Pantalla completa',
+    loading: 'Cargando {name}…'
   }
 }

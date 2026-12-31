@@ -26,3 +26,5 @@
   - The list is in filename order (Content's default), so `3d-with-vue-and-threejs` comes first and the template Note sits among the Pointers.
   - The ↗ icon can wrap onto its own line under a long title.
   - The schema doesn't reject a stray `kind` on a non-Other or a `url` on a Note (both ignored).
+
+**Superseded 2026-12-30:** Pointers now get their own page at `/garden/<slug>` (decisions.md, "Pointer pages", 2026-12-30 11:34), and that page holds the outbound link to the Resource. Where this ticket says a Pointer has no page, opens its Resource straight from the list, or is left out of the sitemap, the later decision wins; the code follows it.

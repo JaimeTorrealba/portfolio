@@ -2,7 +2,7 @@
 import { nextTick, onBeforeUnmount, ref, watchEffect } from 'vue'
 import { gsap } from 'gsap'
 import { useMainStore } from '@/stores'
-import { prefersReducedMotion } from '@/utils/motion.js'
+import { prefersReducedMotion } from '@/utils/motion'
 
 const store = useMainStore()
 const pathRef = ref(null)

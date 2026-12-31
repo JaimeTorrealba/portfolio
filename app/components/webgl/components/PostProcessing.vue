@@ -6,7 +6,7 @@ import { pass, uniform, uv, mix, vec4, vec2, vec3, dot, fract, sin, time } from 
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js'
 import { usePaneStore } from '@/stores/pane'
 import { useMainStore } from '@/stores'
-import { onBeforeRendererDispose } from '../beforeRendererDispose.js'
+import { onBeforeRendererDispose } from '../beforeRendererDispose'
 
 const { render } = useLoop()
 const { renderer, scene, camera } = useTresContext()
@@ -190,7 +190,7 @@ watch(
 )
 
 // Its full-screen quad material lives outside the scene, so it has to be released while
-// the renderer is still alive (see beforeRendererDispose.js).
+// the renderer is still alive (see beforeRendererDispose.ts).
 onBeforeRendererDispose(() => {
   if (postProcessing.value?.dispose) {
     postProcessing.value.dispose()

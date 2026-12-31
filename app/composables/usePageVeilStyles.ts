@@ -4,7 +4,7 @@ import { useMainStore } from '@/stores'
 const PAGE_VEIL_DROP_PX = 12
 
 // The styles the Garden and Demos frames render the home ↔ page transition with
-// (utils/homeGardenTransition.js): no style at rest, so a direct visit renders untouched.
+// (utils/framedPageTransition.ts): no style at rest, so a direct visit renders untouched.
 // - risingVeilStyle: the frame rises out of the #111 background on arrival from home and
 //   sinks back into it on the way there; with reduced motion it only fades.
 // - fadingVeilStyle: opacity only, for anything holding fixed elements (the settings gear,

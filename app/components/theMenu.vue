@@ -9,15 +9,15 @@ import {
   animateMenuButtonIn,
   animateMenuButtonOut,
   getMenuExitTime
-} from '@/utils/menuTransitions.js'
-import { keepFocusInside } from '@/utils/focusTrap.js'
-import { registerCardEdgePane } from '@/utils/cardEdge.js'
+} from '@/utils/menuTransitions'
+import { keepFocusInside } from '@/utils/focusTrap'
+import { registerCardEdgePane } from '@/utils/cardEdge'
 import {
   isUISoundOn,
   playHoverSoundOnMouseEnter,
   playCardOpenSound,
   playCardCloseSound
-} from '@/utils/uiSounds.js'
+} from '@/utils/uiSounds'
 import AboutMeCard from '@/components/cards/AboutMeCard.vue'
 import ExperienceCard from '@/components/cards/ExperienceCard.vue'
 import MenuButton from '@/components/common/MenuButton.vue'

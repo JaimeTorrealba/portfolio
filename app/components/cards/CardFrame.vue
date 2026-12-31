@@ -1,9 +1,9 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { useI18n } from '#imports'
-import { createRedButton } from '@/utils/redButton/red-button.js'
-import { playHoverSoundOnMouseEnter } from '@/utils/uiSounds.js'
-import { cardEdgeOptions as edge } from '@/utils/cardEdge.js'
+import { createRedButton } from '@/utils/redButton/red-button'
+import { playHoverSoundOnMouseEnter } from '@/utils/uiSounds'
+import { cardEdgeOptions as edge } from '@/utils/cardEdge'
 
 // The card's panel: a black slab with a torn, grainy edge (one SVG filter, tuned in the
 // debug pane's "Card Edge" folder), and the red Close button in its footer.

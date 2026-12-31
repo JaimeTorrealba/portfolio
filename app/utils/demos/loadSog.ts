@@ -38,7 +38,7 @@ const BAND_START = [0, 0, 3, 8]
 // WebP pixels have to come out exactly as stored: sh0's alpha is opacity, and a 2D canvas would
 // premultiply by it and wreck the colour indices of faint splats. A WebGL texture read back
 // unpremultiplied keeps every byte intact.
-async function decodeImages(files: Uint8Array[]) {
+const decodeImages = async (files: Uint8Array[]) => {
   const gl = new OffscreenCanvas(1, 1).getContext('webgl2')!
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
   gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE)
@@ -68,7 +68,7 @@ async function decodeImages(files: Uint8Array[]) {
   return images
 }
 
-export async function loadSog(url: string): Promise<BufferGeometry> {
+export const loadSog = async (url: string): Promise<BufferGeometry> => {
   const archive = unzipSync(new Uint8Array(await (await fetch(url)).arrayBuffer()))
   const meta: SogMeta = JSON.parse(new TextDecoder().decode(archive['meta.json']))
   if (meta.version !== 2) throw new Error(`loadSog: unsupported SOG version ${meta.version}`)

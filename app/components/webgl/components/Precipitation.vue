@@ -50,7 +50,7 @@ for (let i = 0; i < COUNT; i++) {
   baseColors[i * 3 + 2] = Math.random() * 0.12
 }
 
-function createGlowTexture() {
+const createGlowTexture = () => {
   const size = 128
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size

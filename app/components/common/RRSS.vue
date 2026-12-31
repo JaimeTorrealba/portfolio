@@ -1,9 +1,9 @@
 <script setup>
-import { ref, watchEffect, nextTick, onBeforeUnmount } from 'vue'
+import { reactive, ref, watchEffect, nextTick, onBeforeUnmount } from 'vue'
 import gsap from 'gsap'
 import { useMainStore } from '@/stores'
-import { prefersReducedMotion } from '@/utils/motion.js'
-import { playHoverSoundOnMouseEnter } from '@/utils/uiSounds.js'
+import { prefersReducedMotion } from '@/utils/motion'
+import { playHoverSoundOnMouseEnter } from '@/utils/uiSounds'
 import Tooltip from '@/components/common/Tooltip.vue'
 import Twitter from '@/assets/icons/RRSS/Twitter.vue'
 import Github from '@/assets/icons/RRSS/Github.vue'
@@ -47,98 +47,44 @@ watchEffect(() => {
   }
 })
 
-const showTooltipBlueSky = ref(false)
-const showTooltipTwitter = ref(false)
-const showTooltipGithub = ref(false)
-const showTooltipLinkedin = ref(false)
-const showTooltipCodepen = ref(false)
+// One entry per network, in display order; the tooltip text is the network's own spelling.
+const SOCIAL_LINKS = [
+  { key: 'bluesky', tooltip: 'Bluesky', icon: BlueSky },
+  { key: 'twitter', tooltip: 'Twitter', icon: Twitter },
+  { key: 'github', tooltip: 'Github', icon: Github },
+  { key: 'linkedin', tooltip: 'LinkedIn', icon: Linkedin },
+  { key: 'codepen', tooltip: 'CodePen', icon: Codepen }
+]
+
+// Each tooltip on its own, so a focused link keeps its tooltip while another is hovered.
+const isTooltipShown = reactive({})
+const setTooltipShown = (key, isShown) => {
+  isTooltipShown[key] = isShown
+}
 </script>
 <template>
   <section ref="rrssRef" class="icon-containers">
     <div class="rrss-container">
-      <Tooltip text="Bluesky" :show="showTooltipBlueSky" anchor="bottom center">
+      <Tooltip
+        v-for="link in SOCIAL_LINKS"
+        :key="link.key"
+        :text="link.tooltip"
+        :show="Boolean(isTooltipShown[link.key])"
+        anchor="bottom center"
+      >
         <a
-          :href="socials.bluesky.url"
+          :href="socials[link.key].url"
           target="_blank"
           rel="me noopener noreferrer"
-          :aria-label="getSocialProfileLabel(socials.bluesky)"
+          :aria-label="getSocialProfileLabel(socials[link.key])"
           @pointerenter="playHoverSoundOnMouseEnter"
-          @mouseenter="showTooltipBlueSky = true"
-          @mouseleave="showTooltipBlueSky = false"
-          @focus="showTooltipBlueSky = true"
-          @blur="showTooltipBlueSky = false"
+          @mouseenter="setTooltipShown(link.key, true)"
+          @mouseleave="setTooltipShown(link.key, false)"
+          @focus="setTooltipShown(link.key, true)"
+          @blur="setTooltipShown(link.key, false)"
         >
           <div class="icon-container">
-            <BlueSky />
-          </div>
-        </a>
-      </Tooltip>
-      <Tooltip text="Twitter" :show="showTooltipTwitter" anchor="bottom center">
-        <a
-          :href="socials.twitter.url"
-          target="_blank"
-          rel="me noopener noreferrer"
-          :aria-label="getSocialProfileLabel(socials.twitter)"
-          @pointerenter="playHoverSoundOnMouseEnter"
-          @mouseenter="showTooltipTwitter = true"
-          @mouseleave="showTooltipTwitter = false"
-          @focus="showTooltipTwitter = true"
-          @blur="showTooltipTwitter = false"
-        >
-          <div class="icon-container">
-            <Twitter />
-          </div>
-        </a>
-      </Tooltip>
-
-      <Tooltip text="Github" :show="showTooltipGithub" anchor="bottom center">
-        <a
-          :href="socials.github.url"
-          target="_blank"
-          rel="me noopener noreferrer"
-          :aria-label="getSocialProfileLabel(socials.github)"
-          @pointerenter="playHoverSoundOnMouseEnter"
-          @mouseenter="showTooltipGithub = true"
-          @mouseleave="showTooltipGithub = false"
-          @focus="showTooltipGithub = true"
-          @blur="showTooltipGithub = false"
-        >
-          <div class="icon-container">
-            <Github />
-          </div>
-        </a>
-      </Tooltip>
-      <Tooltip text="LinkedIn" :show="showTooltipLinkedin" anchor="bottom center">
-        <a
-          :href="socials.linkedin.url"
-          target="_blank"
-          rel="me noopener noreferrer"
-          :aria-label="getSocialProfileLabel(socials.linkedin)"
-          @pointerenter="playHoverSoundOnMouseEnter"
-          @mouseenter="showTooltipLinkedin = true"
-          @mouseleave="showTooltipLinkedin = false"
-          @focus="showTooltipLinkedin = true"
-          @blur="showTooltipLinkedin = false"
-        >
-          <div class="icon-container">
-            <Linkedin />
-          </div>
-        </a>
-      </Tooltip>
-      <Tooltip text="CodePen" :show="showTooltipCodepen" anchor="bottom center">
-        <a
-          :href="socials.codepen.url"
-          target="_blank"
-          rel="me noopener noreferrer"
-          :aria-label="getSocialProfileLabel(socials.codepen)"
-          @pointerenter="playHoverSoundOnMouseEnter"
-          @mouseenter="showTooltipCodepen = true"
-          @mouseleave="showTooltipCodepen = false"
-          @focus="showTooltipCodepen = true"
-          @blur="showTooltipCodepen = false"
-        >
-          <div class="icon-container">
-            <Codepen />
+            <component :is="link.icon" />
           </div>
         </a>
       </Tooltip>

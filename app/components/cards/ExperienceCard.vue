@@ -1,7 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { gsap } from 'gsap'
-import { fadeInText } from '@/utils/gsaps.js'
+import { fadeInText } from '@/utils/gsaps'
 import CardFrame from '@/components/cards/CardFrame.vue'
 import AnimatedList from '@/components/common/AnimatedList.vue'
 import { useI18n } from '#imports'

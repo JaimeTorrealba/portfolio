@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { gsap } from 'gsap'
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
-import { prefersReducedMotion } from '@/utils/motion.js'
+import { prefersReducedMotion } from '@/utils/motion'
 
 defineProps({
   width: { type: String, default: '48' },

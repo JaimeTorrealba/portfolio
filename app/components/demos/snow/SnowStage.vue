@@ -4,7 +4,7 @@ import { TresCanvas, type TresRendererSetupContext } from '@tresjs/core'
 import { AgXToneMapping } from 'three'
 import { WebGPURenderer } from 'three/webgpu'
 import { toValue } from 'vue'
-import TheExperience from './index.vue'
+import TheExperience from './SnowScene.vue'
 
 // The Snow scene, full window. Client-only (pages/demos/snow.vue): it needs WebGPU.
 const createRenderer = (ctx: TresRendererSetupContext) =>

@@ -24,3 +24,5 @@
   - `site.updated` is still a date bumped by hand. Making it automatic needs Entry dates (see ticket 11, "Garden `lastmod`").
   - `template-note` is now also listed in llms.txt, llms-full.txt, `/index.md` and the hidden layer of `/`. It follows the template-note decision in ticket 11.
   - The hidden layer links Notes through the router (relative path); the text files use absolute URLs.
+
+**2026-12-31** — The Pointer pages work (2026-12-30) had switched llms.txt and `/index.md` to link Pointers to their Garden page. Jaime confirmed the original requirement, so both link a Pointer to its Resource again (`getGardenEntryResourceOrPageLink` in `shared/gardenEntryEnglishText.ts`); Notes still link to their Garden page, and llms-full.txt keeps both lines (`Link:` and `Resource:`).

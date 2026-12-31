@@ -20,7 +20,7 @@ Accept "Drifting Shards", "drifting-shards" or "DriftingShards" and normalize to
 | Form | Example | Used for |
 |---|---|---|
 | kebab-case (slug) | `drifting-shards` | component folder, page file, URL `/demos/drifting-shards`, list entry, message key |
-| PascalCase | `DriftingShards` | stage component `DriftingShardsStage.vue` |
+| PascalCase | `DriftingShards` | every file in the component folder: `DriftingShardsScene.vue`, `DriftingShardsStage.vue`, plain modules like `ShardField.ts` |
 | Title | `Drifting Shards` | the English title in the messages |
 
 Strip any trailing "View" or "Demo" the user may have typed. State the derived names before
@@ -38,7 +38,7 @@ pick a variant name.
 
 ## Step 3 — Scene
 
-Create `app/components/demos/<slug>/index.vue`. This is `TheExperience`: it owns scene
+Create `app/components/demos/<slug>/<PascalName>Scene.vue`. This is `TheExperience`: it owns scene
 content only, and carries a top-level `await` so the `<Suspense>` wrapper in the stage is
 meaningful.
 
@@ -77,7 +77,7 @@ import { OrbitControls } from '@tresjs/cientos'
 import { TresCanvas, type TresRendererSetupContext } from '@tresjs/core'
 import { WebGPURenderer } from 'three/webgpu'
 import { toValue } from 'vue'
-import TheExperience from './index.vue'
+import TheExperience from './<PascalName>Scene.vue'
 
 // The <Title> scene, full window. Client-only (pages/demos/<slug>.vue): it needs WebGPU.
 const createRenderer = (ctx: TresRendererSetupContext) =>
@@ -134,20 +134,20 @@ const <PascalName>Stage = defineAsyncComponent(
 ```
 
 If the user gave an About text, add the About panel the way `pages/demos/snow.vue` does: a
-`SlideOut` from `@/components/demos/ui/SlideOut.vue` wrapping a `<PascalName>About.vue`
-that reads its text from `i18n/messages/demos/<lang>/<camelSlug>.ts`, wired into
-`i18n/messages/en.js` and `es.js` like `snow`.
+`<DemoAboutPanel demo-id="<slug>">` from `@/components/demos/ui/DemoAboutPanel.vue` wrapping a
+`<PascalName>About.vue` that reads its text from `i18n/messages/demos/<lang>/<camelSlug>.ts`, wired into
+`i18n/messages/en.ts` and `es.ts` like `snow`.
 
 ## Step 6 — List entry and texts
 
 1. Add `{ slug: '<slug>' }` to `demos` in `shared/demos.ts`, in alphabetical order. No
-   `image` yet: the list shows a generated placeholder card until one is set (a path under
-   `public/demos/assets/cards/`).
+   `image` yet: the list shows a generated placeholder card until one is set (a WebP about
+   800px tall under `public/demos/assets/cards/`).
 2. Add `'<slug>': { title, description }` to `list` in both
    `i18n/messages/demos/en/common.ts` and `i18n/messages/demos/es/common.ts`. Ask for the
    description if the user gave none; do not invent one. The Spanish copy is a draft for
    the user to review — say so.
-3. Bump `site.updated` in `shared/profile.js` to today's date: the home page's hidden layer
+3. Bump `site.updated` in `shared/profile.ts` to today's date: the home page's hidden layer
    lists every demo.
 
 The prerender list, the sitemap, llms.txt and the home page's text layer all read
@@ -156,9 +156,9 @@ The prerender list, the sitemap, llms.txt and the home page's text layer all rea
 ## Conventions these templates encode
 
 - **The stage owns the frame, the scene owns the content.** Canvas, renderer, camera,
-  `OrbitControls` and lights live in the stage. Scene objects live in `index.vue`.
+  `OrbitControls` and lights live in the stage. Scene objects live in `<PascalName>Scene.vue`. Every file in `app/components/demos/` is PascalCase, plain `.ts` modules too.
 - **New code is TypeScript** (`CLAUDE.md`).
-- **Imports are explicit, through `@/`.** `nuxt.config.js` keeps `components/demos/` out of
+- **Imports are explicit, through `@/`.** `nuxt.config.ts` keeps `components/demos/` out of
   Nuxt's component auto-registration, because the demo folders hold plain `.ts` modules too.
 - **Assets** go in `public/demos/assets/<slug>/`, never `public/demos/<slug>/`: that prefix
   is the page's URL.
@@ -176,6 +176,6 @@ List the files created and edited, and the URL `/demos/<slug>`. Then **stop**.
 Per `CLAUDE.md`: do not run a type check, lint, build or dev server to confirm the scaffold,
 and do not open a browser. Verification is the user's manual step via `/verify`.
 
-If the user asked for specific demo content along with the name, build that into `index.vue`
+If the user asked for specific demo content along with the name, build that into `<PascalName>Scene.vue`
 instead of the placeholder gradient plane — the scaffold is a starting point, not a
 constraint.

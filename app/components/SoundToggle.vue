@@ -93,7 +93,7 @@ watch(
   }
 )
 
-function toggle() {
+const toggle = () => {
   if (playing.value) {
     pauseAllAudio()
     store.setSoundPreference('off')

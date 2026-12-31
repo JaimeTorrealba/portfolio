@@ -14,7 +14,7 @@ import { useMainStore } from '@/stores'
 
 const mainStore = useMainStore()
 
-function createGlowTexture() {
+const createGlowTexture = () => {
   const size = 256
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size

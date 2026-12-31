@@ -92,6 +92,9 @@ p {
     scroll-behavior: auto !important;
   }
 
+  /* Cuts every animation and transition. A component that keeps a gentle fade under reduced
+     motion (SettingsMenu, SlideOut) marks its own transition !important: its selector is
+     more specific than `*`, so it wins. */
   *,
   *::before,
   *::after {

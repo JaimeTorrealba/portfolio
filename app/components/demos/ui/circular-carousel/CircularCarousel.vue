@@ -2,14 +2,16 @@
 // Adapted from Vue Bits' CircularCarousel (https://vue-bits.dev/components/circular-carousel),
 // MIT + Commons Clause, © David Haz. Logic lives in the sibling modules.
 import { computed, onBeforeUnmount, onMounted, onUpdated, ref, watch, type ComponentPublicInstance } from 'vue'
-import { clamp } from './carousel-math'
-import { startCarouselLoop } from './carousel-loop'
-import { createCarouselRuntime } from './carousel-runtime'
-import { createFaceStyles } from './carousel-face-styles'
-import type { CircularCarouselProps } from './carousel-types'
-import { useCarouselInput } from './use-carousel-input'
-import { useShownItems, watchItemSources } from './use-carousel-items'
-import { useCarouselLayout, usePrefersReducedMotion } from './use-carousel-layout'
+import { clamp } from './CarouselMath'
+import { startCarouselLoop } from './CarouselLoop'
+import { createCarouselRuntime } from './CarouselRuntime'
+import { createFaceStyles } from './CarouselFaceStyles'
+import type { CircularCarouselProps } from './CarouselTypes'
+import { useCarouselInput } from './UseCarouselInput'
+import { useShownItems, watchItemSources } from './UseCarouselItems'
+import { useCarouselLabels } from './UseCarouselLabels'
+import { useCarouselLayout, usePrefersReducedMotion } from './UseCarouselLayout'
+import { useCarouselPause } from './UseCarouselPause'
 
 const props = withDefaults(defineProps<CircularCarouselProps>(), {
   preset: 'cylinder',
@@ -49,6 +51,8 @@ const { count, shape, layout, axis, tiltValue, cardW, cardH, along, radius, face
 const dragSign = computed(() => (layout.value.inward ? -1 : 1))
 const directionSign = computed(() => (props.direction === 'right' ? 1 : -1) * dragSign.value)
 const runtime = createCarouselRuntime(settings, directionSign.value)
+const { t, getSlideLabel, announcement, announceFrontItem } = useCarouselLabels(runtime, count)
+const { isPaused, togglePaused, holdOnKeyboardFocus, releaseOnFocusLeave } = useCarouselPause(runtime)
 
 const ready = ref(false)
 const active = ref(0)
@@ -57,6 +61,7 @@ const syncActiveIndex = (index: number) => {
   if (index === activeIndex) return
   activeIndex = index
   active.value = index
+  announceFrontItem(shownItems.value[index], index)
   props.onChange?.(index)
 }
 
@@ -101,9 +106,6 @@ onUpdated(() => runtime.wake())
 const { tileStyle, frameStyle, photoStyle } = createFaceStyles({ axis, cardW, cardH, along })
 
 const currentItem = computed(() => shownItems.value[active.value] || shownItems.value[0])
-const liveLabel = computed(() =>
-  currentItem.value ? currentItem.value.title || currentItem.value.alt || `Image ${active.value + 1}` : ''
-)
 const activeDigits = computed(() =>
   String(active.value + 1)
     .padStart(2, '0')
@@ -124,8 +126,8 @@ const rootStyle = computed(() => ({
     :class="['circular-carousel', className]"
     :style="[style, rootStyle]"
     role="region"
-    aria-roledescription="carousel"
-    aria-label="Image carousel"
+    :aria-roledescription="t('demos.carousel.roleDescription')"
+    :aria-label="t('demos.carousel.label')"
     tabindex="0"
     :data-axis="axis"
     :data-shape="shape"
@@ -140,6 +142,8 @@ const rootStyle = computed(() => ({
     @pointerleave="input.handlePointerLeave"
     @click="input.handleClick"
     @keydown="input.handleKeyDown"
+    @focusin="holdOnKeyboardFocus"
+    @focusout="releaseOnFocusLeave"
   >
     <div class="circular-carousel__view">
       <div ref="stageRef" class="circular-carousel__stage">
@@ -152,8 +156,8 @@ const rootStyle = computed(() => ({
               class="circular-carousel__card"
               :data-cc-index="index"
               role="group"
-              aria-roledescription="slide"
-              :aria-label="`${item.title || item.alt || `Image ${index + 1}`}, ${index + 1} of ${count}`"
+              :aria-roledescription="t('demos.carousel.slideRoleDescription')"
+              :aria-label="getSlideLabel(item, index)"
             >
               <div
                 v-for="face in faces"
@@ -181,7 +185,7 @@ const rootStyle = computed(() => ({
                     decoding="async"
                     :style="{
                       ...photoStyle(face.tile, face.back),
-                      animationDelay: `${Math.round(leavingItems.delays[index])}ms`
+                      animationDelay: `${Math.round(leavingItems.delays[index] ?? 0)}ms`
                     }"
                   />
                   <div v-if="face.back" class="circular-carousel__inner" />
@@ -218,11 +222,25 @@ const rootStyle = computed(() => ({
         <span>{{ String(count).padStart(2, '0') }}</span>
       </span>
     </div>
-    <div class="circular-carousel__live" aria-live="polite" aria-atomic="true">
-      {{ `${liveLabel}, ${active + 1} of ${count}` }}
-    </div>
+    <!-- Holds the autoplay until pressed again (UseCarouselPause.ts). Gone when there is no
+         autoplay, as under reduced motion. Its pointerdown stops here, so it never starts a drag. -->
+    <button
+      v-if="settings.autoplay !== 'off'"
+      type="button"
+      class="circular-carousel__pause"
+      @pointerdown.stop
+      @click.stop="togglePaused"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <path v-if="isPaused" d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+        <path v-else d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
+      </svg>
+      <span>{{ isPaused ? t('demos.carousel.play') : t('demos.carousel.pause') }}</span>
+    </button>
+    <div class="circular-carousel__live" aria-live="polite" aria-atomic="true">{{ announcement }}</div>
   </div>
 </template>
 
-<style src="./circular-carousel.css"></style>
-<style src="./circular-carousel-card-title.css"></style>
+<style src="./CircularCarousel.css"></style>
+<style src="./CircularCarouselCardTitle.css"></style>
+<style src="./CircularCarouselPause.css"></style>

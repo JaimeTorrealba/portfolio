@@ -2,12 +2,13 @@
 // (app/pages/demos/<slug>.vue), listed on /demos in this order. A demo's title and
 // description live in the i18n messages under `demos.list.<slug>`; the head, the sitemap
 // and llms.txt read the English ones (shared/demoEnglishText.ts), whatever the Reading
-// language. `image` is the card art, a path under public/; a demo without one gets a
-// generated placeholder card.
+// language. `image` is the card art, a WebP under public/demos/assets/cards/ (about 800px
+// tall is plenty: the card is at most 260px wide); a demo without one gets a generated
+// placeholder card.
 //
 // Adding a demo: its page (/new-demo scaffolds it), an entry here, its messages in
-// i18n/messages/demos/, and a bump of `site.updated` in shared/profile.js (the home page's
-// hidden layer lists every demo). Plain data on purpose: nuxt.config.js imports it for the
+// i18n/messages/demos/, and a bump of `site.updated` in shared/profile.ts (the home page's
+// hidden layer lists every demo). Plain data on purpose: nuxt.config.ts imports it for the
 // prerender list.
 
 export interface DemoListItem {
@@ -18,10 +19,10 @@ export interface DemoListItem {
 export const DEMOS_PAGE_PATH = '/demos'
 
 export const demos: DemoListItem[] = [
-  { slug: 'hair-mesh', image: '/demos/assets/cards/hair-mesh.png' },
-  { slug: 'magic-card', image: '/demos/assets/cards/magic-card.png' },
+  { slug: 'hair-mesh', image: '/demos/assets/cards/hair-mesh.webp' },
+  { slug: 'magic-card', image: '/demos/assets/cards/magic-card.webp' },
   { slug: 'moss' },
-  { slug: 'snow', image: '/demos/assets/cards/snow.png' }
+  { slug: 'snow', image: '/demos/assets/cards/snow.webp' }
 ]
 
 export const getDemoPath = (slug: string) => `${DEMOS_PAGE_PATH}/${slug}`

@@ -52,7 +52,7 @@ interface TweakpaneOptions {
  * The pane is built and then hidden rather than built on demand, so toggling the hash takes
  * effect immediately — changing a hash does not reload the page.
  */
-export function useTweakpane(title: string, options: TweakpaneOptions = {}): FolderApi {
+export const useTweakpane = (title: string, options: TweakpaneOptions = {}): FolderApi => {
   const folder = acquireRoot().addFolder({ title })
   if (options.alwaysVisible) alwaysVisibleCount++
   syncVisibility()
