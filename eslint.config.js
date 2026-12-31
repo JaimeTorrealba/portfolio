@@ -1,5 +1,6 @@
 import js from '@eslint/js'
 import pluginVue from 'eslint-plugin-vue'
+import tseslint from 'typescript-eslint'
 import skipFormatting from 'eslint-config-prettier/flat'
 import globals from 'globals'
 
@@ -9,6 +10,11 @@ export default [
     ignores: ['dist/**', 'dist-ssr/**', '.nuxt/**', '.output/**', '.netlify/**', '.data/**', '.nitro/**', '.cache/**', 'coverage/**']
   },
   js.configs.recommended,
+  // TypeScript (.ts files and <script lang="ts">); the project is moving to it. Kept off
+  // the plain .js files until they are converted.
+  ...tseslint.configs.recommended.map((config) =>
+    config.files ? config : { ...config, files: ['**/*.ts', '**/*.vue'] }
+  ),
   ...pluginVue.configs['flat/essential'],
   {
     languageOptions: {
@@ -17,6 +23,13 @@ export default [
     },
     rules: {
       'vue/multi-word-component-names': 'off'
+    }
+  },
+  {
+    // vue-eslint-parser reads the template; the TypeScript parser reads the script block.
+    files: ['**/*.vue'],
+    languageOptions: {
+      parserOptions: { parser: tseslint.parser }
     }
   },
   {

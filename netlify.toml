@@ -12,7 +12,8 @@
 # break the page (framing, <base>, plugins, forms). The full policy is Report-Only for now:
 # the browser console lists anything it would block, so it can be enforced once a deploy
 # shows no violations. 'unsafe-inline' scripts: Nuxt inlines its config script, and the
-# gtag snippet in nuxt.config.js is inline too.
+# gtag snippet in nuxt.config.js is inline too. 'wasm-unsafe-eval': the Demos decode Draco
+# meshes and Basis textures with WebAssembly (public/demos/assets/draco, basis).
 [[headers]]
   for = "/*"
   [headers.values]
@@ -21,7 +22,7 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     X-Frame-Options = "DENY"
     Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
-    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; font-src 'self'; media-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
 [[headers]]
   for = "/_nuxt/*"
@@ -42,6 +43,13 @@
 
 [[headers]]
   for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# Models, textures, decoders and card art of the Demos (pages at /demos/<slug>, so the
+# assets live apart under /demos/assets/ and this rule never matches a page).
+[[headers]]
+  for = "/demos/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
 

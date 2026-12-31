@@ -4,10 +4,16 @@
 // Draft: the home page strings (sound, loader, menu, cards, homeText) are a first
 // translation, to be reviewed by hand. The Garden and error strings were already reviewed.
 
+import demosCommon from './demos/es/common.ts'
+import demosMagicCard from './demos/es/magicCard.ts'
+import demosMoss from './demos/es/moss.ts'
+import demosSnow from './demos/es/snow.ts'
+
 export default {
   common: {
     homeLink: 'Inicio',
     gardenLink: 'Jardín',
+    demosLink: 'Demos',
     opensInNewTab: '(se abre en una pestaña nueva)'
   },
 
@@ -36,6 +42,7 @@ export default {
     aboutMe: 'Sobre mí',
     garden: 'Jardín',
     experience: 'Experiencia',
+    demos: 'Demos',
     workInProgress: 'En construcción'
   },
 
@@ -56,6 +63,8 @@ export default {
     gardenIntro:
       'Notas y enlaces a charlas, podcasts, cursos y proyectos de código abierto publicados en otros sitios.',
     noteLabel: 'Nota',
+    demosHeading: 'Demos',
+    demosIntro: 'Experimentos 3D en tiempo real, cada uno en su propia página.',
     resourceLanguageSuffixes: { en: ' (en inglés)', es: ' (en español)' }
   },
 
@@ -90,5 +99,7 @@ export default {
     pageNotFound: 'Página no encontrada',
     somethingWentWrong: 'Algo salió mal',
     navLabel: 'Adónde ir ahora'
-  }
+  },
+
+  demos: { ...demosCommon, magicCard: demosMagicCard, moss: demosMoss, snow: demosSnow }
 }

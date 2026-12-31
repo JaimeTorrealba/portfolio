@@ -1,13 +1,14 @@
 import { queryCollection } from '@nuxt/content/server'
 import { site } from '#shared/profile'
 import { GARDEN_COLLECTIONS } from '#shared/garden'
+import { DEMOS_PAGE_PATH, DEMO_PATHS } from '#shared/demos'
 
 // The home page, the Garden and every Entry's page, Notes and Pointers (English copies;
-// Spanish is not indexed, see docs/adr/0001). Only the home page
-// has a lastmod: `site.updated`, bumped by hand when the home page's content changes,
-// which includes adding or editing a Garden Entry (its hidden layer lists them all). Not
-// the build date (a lastmod that moves on every deploy teaches Google to ignore it), and
-// Entries carry no dates yet.
+// Spanish is not indexed, see docs/adr/0001), then the Demos list and every demo's page.
+// Only the home page has a lastmod: `site.updated`, bumped by hand when the home page's
+// content changes, which includes adding or editing a Garden Entry or a demo (its hidden
+// layer lists them all). Not the build date (a lastmod that moves on every deploy teaches
+// Google to ignore it), and Entries carry no dates yet.
 
 const escapeXml = (text) => text.replace(/[<>&'"]/g, (character) => `&#${character.charCodeAt(0)};`)
 
@@ -25,7 +26,9 @@ export default defineEventHandler(async (event) => {
   const sitemapUrls = [
     { path: '/', lastmod: site.updated },
     { path: '/garden' },
-    ...(await findEntryPaths(event)).map((path) => ({ path }))
+    ...(await findEntryPaths(event)).map((path) => ({ path })),
+    { path: DEMOS_PAGE_PATH },
+    ...DEMO_PATHS.map((path) => ({ path }))
   ]
   setHeader(event, 'content-type', 'application/xml; charset=utf-8')
   return `<?xml version="1.0" encoding="UTF-8"?>

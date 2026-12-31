@@ -3,7 +3,7 @@ import { gsap } from 'gsap'
 import {
   TRANSITION_LEGS,
   buildLegTimeline,
-  isGardenPath,
+  isPagePath,
   isHomePath
 } from '@/utils/homeGardenTransition.js'
 
@@ -36,9 +36,9 @@ const GARDEN_VISIT = {
 
 const getPreviewLegs = (path) => {
   if (isHomePath(path)) {
-    return [TRANSITION_LEGS.homeLeaveForGarden, GARDEN_VISIT, TRANSITION_LEGS.fogClear]
+    return [TRANSITION_LEGS.homeLeaveForPage, GARDEN_VISIT, TRANSITION_LEGS.fogClear]
   }
-  if (isGardenPath(path)) return [TRANSITION_LEGS.gardenEnter, TRANSITION_LEGS.gardenLeaveForHome]
+  if (isPagePath(path)) return [TRANSITION_LEGS.pageEnter, TRANSITION_LEGS.pageLeaveForHome]
   return []
 }
 

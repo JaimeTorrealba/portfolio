@@ -243,3 +243,30 @@
 
 ### Error page
 **Answer:** Gear with Lang only
+
+## Migrate the demos subdomain repo into the portfolio as /demos — 2026-12-31 10:00
+
+### three.js version
+**Answer:** Upgrade to latest
+
+### TypeScript
+**Answer:** Keep TS
+**Notes:** Let's add a ticket to convert the current JS to TS and a comment on the CLAUDE.md that this project should use TS
+
+### Look of the /demos index
+**Answer:** Match the portfolio
+
+### Old subdomain (demos.jaimetorrealba.com)
+**Answer:** Retire it
+
+### Transition from the home menu to /demos
+**Answer:** Same fog as Garden
+
+### Spanish copy on the demo pages
+**Answer:** Translate everything
+
+### Magic Card fonts
+**Answer:** Self-host
+
+### Extras to bring over from the demos repo
+**Answer:** /new-demo command

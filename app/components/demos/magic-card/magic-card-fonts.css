@@ -1,0 +1,44 @@
+/* The card faces' and loading screen's fonts, self-hosted from Google Fonts (all SIL Open
+   Font License), Latin subset only. Crimson Pro and Montserrat are variable fonts: one file
+   covers every weight the cards use. Imported by the components that use them, so they only
+   load on the Magic Card page. */
+
+@font-face {
+  font-family: 'Almendra';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/demos/Almendra-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/demos/CrimsonPro-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/demos/CrimsonPro-Italic-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/demos/Montserrat-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Vollkorn';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/demos/Vollkorn-Bold.woff2') format('woff2');
+}

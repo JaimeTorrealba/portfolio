@@ -1,6 +1,6 @@
 # Portfolio
 
-Jaime Torrealba's personal site: a 3D home scene with a menu of cards, and a digital garden of notes and links to work published elsewhere.
+Jaime Torrealba's personal site: a 3D home scene with a menu of cards, a digital garden of notes and links to work published elsewhere, and a collection of real-time 3D demos.
 
 ## Garden
 
@@ -49,10 +49,20 @@ A Pointer to any other kind of work, labelled by its Kind (Course or Open source
 The label that tells Others apart: Course or Open source.
 _Avoid_: Subtype, category
 
+## Demos
+
+**Demos**:
+The collection of every Demo, at `/demos`, shown as a carousel of cards (a grid on narrow screens). Used to be a separate site at demos.jaimetorrealba.com.
+_Avoid_: Lab, creative lab (that is Jaime's other site, lab.jaimetorrealba.com), projects
+
+**Demo**:
+One real-time 3D experiment with its own page at `/demos/<slug>`: the scene full window, usually with an About panel (how it works, credits, references).
+_Avoid_: Project, experiment (in code), example
+
 ## Language
 
 **Reading language**:
-The language the visitor chose for the whole site (the home page, the Garden and the error pages): UK English (default) or Spanish. One choice, shared by every page and kept for later visits.
+The language the visitor chose for the whole site (the home page, the Garden, the Demos and the error pages): UK English (default) or Spanish. One choice, shared by every page and kept for later visits.
 _Avoid_: Locale (in conversation), site language, Garden language
 
 **Resource language**:

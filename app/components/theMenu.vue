@@ -22,6 +22,7 @@ import AboutMeCard from '@/components/cards/AboutMeCard.vue'
 import ExperienceCard from '@/components/cards/ExperienceCard.vue'
 import MenuButton from '@/components/common/MenuButton.vue'
 import { useProfileInReadingLanguage } from '@/composables/useProfileInReadingLanguage'
+import { DEMOS_PAGE_PATH } from '#shared/demos'
 
 const store = useMainStore()
 const { t } = useI18n()
@@ -35,7 +36,7 @@ const cardVisibility = {
 }
 
 // The menu shows once the loader has cleared, and hides while any card is open or the
-// page is leaving for the Garden.
+// page is leaving for the Garden or the Demos.
 const isAnyCardOpen = computed(() =>
   Object.values(cardVisibility).some((isCardVisible) => isCardVisible.value)
 )
@@ -169,9 +170,9 @@ const onLeave = (el, done) => {
       key="demos"
       @pointerenter="playHoverSoundOnMouseEnter"
       data-index="4"
-      :external-href="sitesInReadingLanguage.demos.url"
+      :internal-href="DEMOS_PAGE_PATH"
     >
-      {{ sitesInReadingLanguage.demos.label }}
+      {{ t('menu.demos') }}
     </MenuButton>
   </TransitionGroup>
 </template>

@@ -10,10 +10,16 @@
 // The server (llms.txt, the Markdown twins) also reads the Garden badges from here: those
 // surfaces are always in English (docs/adr/0001).
 
+import demosCommon from './demos/en/common.ts'
+import demosMagicCard from './demos/en/magicCard.ts'
+import demosMoss from './demos/en/moss.ts'
+import demosSnow from './demos/en/snow.ts'
+
 export default {
   common: {
     homeLink: 'Home',
     gardenLink: 'Garden',
+    demosLink: 'Demos',
     opensInNewTab: '(opens in a new tab)'
   },
 
@@ -45,6 +51,7 @@ export default {
     aboutMe: 'About me',
     garden: 'Garden',
     experience: 'Experience',
+    demos: 'Demos',
     workInProgress: 'Work in progress'
   },
 
@@ -67,6 +74,8 @@ export default {
     gardenHeading: 'Garden',
     gardenIntro: 'Notes, and links to talks, podcasts, courses and open source published elsewhere.',
     noteLabel: 'Note',
+    demosHeading: 'Demos',
+    demosIntro: 'Real-time 3D experiments, each on its own page.',
     // After a Pointer's badge when its Resource is in the other language.
     resourceLanguageSuffixes: { en: ' (in English)', es: ' (in Spanish)' }
   },
@@ -106,5 +115,8 @@ export default {
     pageNotFound: 'Page not found',
     somethingWentWrong: 'Something went wrong',
     navLabel: 'Where to go next'
-  }
+  },
+
+  // The Demos list and each demo's page, one file per page in messages/demos/en/.
+  demos: { ...demosCommon, magicCard: demosMagicCard, moss: demosMoss, snow: demosSnow }
 }

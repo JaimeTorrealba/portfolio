@@ -3,12 +3,12 @@ import { computed } from 'vue'
 import { definePageMeta, queryCollection, useAsyncData, useI18n } from '#imports'
 import { getEntriesInReadingLanguage, queryEveryLanguageCopy } from '#shared/garden'
 import { useReadingLanguage } from '@/composables/useReadingLanguage'
-import { useGardenPageHead } from '@/composables/useGardenPageHead'
+import { useEnglishPageHead } from '@/composables/useEnglishPageHead'
 import GardenListEntry from '@/components/garden/GardenListEntry.vue'
 
 definePageMeta({ layout: 'garden' })
 // What /garden itself says about the Garden, for search results and link previews.
-useGardenPageHead({
+useEnglishPageHead({
   path: '/garden',
   title: 'Garden',
   description:

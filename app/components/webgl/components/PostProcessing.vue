@@ -1,7 +1,7 @@
 <script setup>
 import { shallowRef, ref, watch, reactive, onMounted } from 'vue'
 import { useLoop, useTresContext } from '@tresjs/core'
-import { PostProcessing } from 'three/webgpu'
+import { RenderPipeline } from 'three/webgpu'
 import { pass, uniform, uv, mix, vec4, vec2, vec3, dot, fract, sin, time } from 'three/tsl'
 import { dof } from 'three/addons/tsl/display/DepthOfFieldNode.js'
 import { usePaneStore } from '@/stores/pane'
@@ -93,7 +93,8 @@ const setupPostProcessing = () => {
     postProcessing.value.dispose()
   }
 
-  const postProcessingInstance = new PostProcessing(renderer.instance)
+  // RenderPipeline is three's post-processing module (named PostProcessing before r183).
+  const postProcessingInstance = new RenderPipeline(renderer.instance)
   const scenePass = pass(scene.value, camera.activeCamera.value)
   const sceneColor = scenePass.getTextureNode('output')
 

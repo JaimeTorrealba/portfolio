@@ -1,9 +1,13 @@
 import { gsap } from 'gsap'
 import { useMainStore } from '@/stores'
 import { prefersReducedMotion } from '@/utils/motion.js'
+import { isDemosPath } from '#shared/demos'
 
 // The home ↔ Garden transition, run by the router guard in
-// plugins/home-garden-transition.client.js. The scene is always destroyed on the Garden,
+// plugins/home-garden-transition.client.js. The Demos pages (/demos and each demo) play
+// the same legs as the Garden: below, "the Garden" stands for any of these framed pages,
+// and pageVeil fades whichever frame is mounted (layouts/garden.vue, layouts/demos.vue).
+// The scene is always destroyed on the Garden,
 // so each direction is a leave, then the route change, then an enter on the other side.
 // Every leg is a GSAP timeline of tweens on the store's 0..1 veils (stores/index.js);
 // the components render them. The dev preview in plugins/gsap-devtools.client.js builds
@@ -22,7 +26,7 @@ import { prefersReducedMotion } from '@/utils/motion.js'
 // flag step sets a store boolean to `value` (true unless given) at `at`, and back when
 // scrubbed back past it.
 export const TRANSITION_LEGS = {
-  homeLeaveForGarden: {
+  homeLeaveForPage: {
     id: 'Home → Garden · home leaves',
     steps: [
       // Linear on purpose: most billows sit mid-range, so screen coverage runs ahead of
@@ -48,13 +52,13 @@ export const TRANSITION_LEGS = {
       { veil: 'screenVeil', from: 0, to: 1, at: 1.05, duration: 0.15, ease: 'none' }
     ]
   },
-  gardenEnter: {
+  pageEnter: {
     id: 'Home → Garden · Garden enters',
-    steps: [{ veil: 'gardenVeil', from: 1, to: 0, at: 0, duration: 0.4, ease: 'power2.out' }]
+    steps: [{ veil: 'pageVeil', from: 1, to: 0, at: 0, duration: 0.4, ease: 'power2.out' }]
   },
-  gardenLeaveForHome: {
+  pageLeaveForHome: {
     id: 'Garden → home · Garden leaves',
-    steps: [{ veil: 'gardenVeil', from: 0, to: 1, at: 0, duration: 0.35, ease: 'power2.in' }]
+    steps: [{ veil: 'pageVeil', from: 0, to: 1, at: 0, duration: 0.35, ease: 'power2.in' }]
   },
   fogClear: {
     id: 'Garden → home · fog clears',
@@ -168,27 +172,29 @@ const playLeg = (leg, isPlain) => {
 
 export const isHomePath = (path) => path === '/'
 export const isGardenPath = (path) => path === '/garden' || path.startsWith('/garden/')
+// The pages the home page leaves for through the fog: the Garden and the Demos.
+export const isPagePath = (path) => isGardenPath(path) || isDemosPath(path)
 
 const isLegRunning = (leg) => [...runningLegs].some((running) => running.leg === leg)
 
-export const playHomeLeaveForGarden = async () => {
+export const playHomeLeaveForPage = async () => {
   const store = useMainStore()
   // Before the loader has lifted there is no scene to fog.
   const isPlain = prefersReducedMotion() || !store.sceneRevealed
-  const hasLanded = await playLeg(TRANSITION_LEGS.homeLeaveForGarden, isPlain)
+  const hasLanded = await playLeg(TRANSITION_LEGS.homeLeaveForPage, isPlain)
   // Stopped half-way means another navigation took over (undoInterruptedLeave).
-  if (hasLanded) setVeil('gardenVeil', 1)
+  if (hasLanded) setVeil('pageVeil', 1)
 }
 
-// Called by the Garden frame on mount. Nothing to do after a direct visit (no veil).
-export const playGardenEnter = () => {
-  if (useMainStore().gardenVeil === 0) return
-  playLeg(TRANSITION_LEGS.gardenEnter, prefersReducedMotion())
+// Called by the Garden and Demos frames on mount. Nothing to do after a direct visit (no veil).
+export const playPageEnter = () => {
+  if (useMainStore().pageVeil === 0) return
+  playLeg(TRANSITION_LEGS.pageEnter, prefersReducedMotion())
 }
 
-export const playGardenLeaveForHome = async () => {
+export const playPageLeaveForHome = async () => {
   const isPlain = prefersReducedMotion()
-  const hasLanded = await playLeg(TRANSITION_LEGS.gardenLeaveForHome, isPlain)
+  const hasLanded = await playLeg(TRANSITION_LEGS.pageLeaveForHome, isPlain)
   // The rebuilt scene starts behind the dark fog, cleared by playFogClear once the loader
   // lifts.
   if (!hasLanded) return
@@ -225,11 +231,11 @@ export const undoInterruptedLeave = (fromPath) => {
   // Checked by the running leg too: the menu only leaves 0.3s into it.
   if (
     isHomePath(fromPath) &&
-    (isLegRunning(TRANSITION_LEGS.homeLeaveForGarden) || store.isLeavingHome)
+    (isLegRunning(TRANSITION_LEGS.homeLeaveForPage) || store.isLeavingHome)
   ) {
     playLeg(UNDO_HOME_LEAVE, false)
     store.isLeavingHome = false
-  } else if (isGardenPath(fromPath) && store.gardenVeil > 0) {
-    playGardenEnter()
+  } else if (isPagePath(fromPath) && store.pageVeil > 0) {
+    playPageEnter()
   }
 }

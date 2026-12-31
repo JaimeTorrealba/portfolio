@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useHead, useI18n } from '#imports'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
+import { DEMOS_PAGE_PATH } from '#shared/demos'
 import { useReadingLanguageHtmlLang } from '@/composables/useReadingLanguage'
 import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
 import SettingsMenu from '@/components/common/SettingsMenu.vue'
@@ -43,6 +44,9 @@ useHead({
           </li>
           <li>
             <NuxtLink to="/garden">{{ t('common.gardenLink') }}</NuxtLink>
+          </li>
+          <li>
+            <NuxtLink :to="DEMOS_PAGE_PATH">{{ t('common.demosLink') }}</NuxtLink>
           </li>
         </ul>
       </nav>

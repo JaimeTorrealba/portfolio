@@ -1,7 +1,7 @@
 // Pieces shared by the plain-text versions of the site for LLMs and answer engines
 // (llmsTxt.js, llmsFullTxt.js, homeMarkdown.js). They are built from the same data as the
-// page, so they cannot drift from it: the profile (shared/profile.js) and the English copy
-// of every Garden Entry (content/en/).
+// page, so they cannot drift from it: the profile (shared/profile.js), the English copy
+// of every Garden Entry (content/en/) and the Demos (shared/demos.ts, English messages).
 //
 // Written about Jaime by name; the only first-person text is the bio, quoted as-is, and
 // the Entries' own descriptions. Nitro auto-imports every export in server/utils/, so the
@@ -13,9 +13,12 @@ import {
   getGardenEntryTypeLabel,
   getResourceLanguageSuffix
 } from '#shared/gardenEntryEnglishText'
+import { DEMOS_PAGE_PATH } from '#shared/demos'
+import { getDemosInEnglish } from '#shared/demoEnglishText'
 
 export const HOME_PAGE_URL = `${site.url}/`
 export const GARDEN_PAGE_URL = `${site.url}/garden`
+export const DEMOS_PAGE_URL = `${site.url}${DEMOS_PAGE_PATH}`
 
 // Some descriptions end without a full stop.
 export const toPlainTextSentence = (text) => (/[.!?]$/.test(text) ? text : `${text}.`)
@@ -38,6 +41,17 @@ export const describeGardenEntry = (gardenEntry) =>
 // "- [Title](link): Talk (in Spanish). Description."
 const toGardenEntryListItem = (gardenEntry) =>
   `- [${gardenEntry.title}](${getGardenEntryLink(gardenEntry)}): ${describeGardenEntry(gardenEntry)}`
+
+// Every demo, in list order, with its absolute URL.
+export const demosForPlainText = getDemosInEnglish().map((demo) => ({
+  ...demo,
+  url: `${site.url}${demo.path}`
+}))
+
+// "- [Snow](https://…/demos/snow): Description."
+export const demoListItems = demosForPlainText
+  .map((demo) => `- [${demo.title}](${demo.url}): ${toPlainTextSentence(demo.description)}`)
+  .join('\n')
 
 // A "## Heading" section listing `gardenEntries`, or null (left out) when there are none.
 export const toGardenEntrySection = (heading, gardenEntries) =>

@@ -7,6 +7,7 @@ import {
   READING_LANGUAGE_HEAD_SCRIPT,
   READING_LANGUAGE_LOCALES,
 } from './shared/readingLanguage.js'
+import { DEMOS_PAGE_PATH, DEMO_PATHS } from './shared/demos.ts'
 
 const GA_ID = 'G-LFGTZQVZEG'
 
@@ -15,6 +16,11 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-09-27',
 
   modules: ['@pinia/nuxt', '@nuxt/content', '@nuxtjs/i18n'],
+
+  // Components are imported explicitly everywhere. components/demos/ holds each demo's
+  // plain .ts/.js modules (shaders, builders, panes) next to its .vue files, and Nuxt would
+  // register every one of them as a component.
+  components: [{ path: '~/components', ignore: ['demos/**'] }],
 
   // The Reading language, site-wide (docs/adr/0002). One URL per page (no_prefix), and no
   // browser or cookie detection: first visits get English, and the visitor's choice lives
@@ -86,10 +92,20 @@ gtag('config', '${GA_ID}')`,
     ],
     prerender: {
       // `/` is prerendered by default. The server routes in server/routes/ have no <a>
-      // pointing at them, so the prerender crawler would never find them. `/garden` is
-      // listed too: the home menu's link to it only renders in the browser, so the
-      // prerendered `/` has no <a> to it. The crawler reaches every Note from its list.
-      routes: ['/sitemap.xml', '/llms.txt', '/llms-full.txt', '/index.md', '/index.html.md', '/garden'],
+      // pointing at them, so the prerender crawler would never find them. `/garden` and
+      // the Demos are listed too: the home menu's links to them only render in the
+      // browser, so the prerendered `/` has no <a> to them. The crawler reaches every Note
+      // from the Garden list.
+      routes: [
+        '/sitemap.xml',
+        '/llms.txt',
+        '/llms-full.txt',
+        '/index.md',
+        '/index.html.md',
+        '/garden',
+        DEMOS_PAGE_PATH,
+        ...DEMO_PATHS
+      ],
     },
   },
 })

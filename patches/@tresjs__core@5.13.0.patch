@@ -1,8 +1,8 @@
-diff --git a/dist/src-DL__Foe9.js b/dist/src-DL__Foe9.js
-index 3d1221a6ab2f28a3fa21eb01edf407c9488ce9ae..ffc9ce0957eb24da639fabacbdf88bf3cbe4ec22 100644
---- a/dist/src-DL__Foe9.js
-+++ b/dist/src-DL__Foe9.js
-@@ -1034,6 +1034,12 @@ const nodeOps = ({ context, options = { primitivePrefix: "" } }) => {
+diff --git a/dist/src-Du5fEJxE.js b/dist/src-Du5fEJxE.js
+index f1a19cccd84926085f551f0a5d737cf2fee018c8..7256784b35889fd1e381d36ac446718cbbfb78a1 100644
+--- a/dist/src-Du5fEJxE.js
++++ b/dist/src-Du5fEJxE.js
+@@ -1176,6 +1176,12 @@ const nodeOps = ({ context, options = { primitivePrefix: "" } }) => {
  		parent = parent || scene;
  		if (isTextNode(child) || isCommentNode(child)) {
  			const parentInstance = parent.__tres ? parent : prepareTresInstance(parent, {}, context);

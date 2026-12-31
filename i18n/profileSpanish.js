@@ -9,8 +9,8 @@ export const personSpanish = {
   jobTitle: 'Desarrollador creativo',
   // The two paragraphs of the About me card.
   bio: [
-    'Experto en experiencias web inmersivas, 3D en tiempo real, microinteracciones, animaciones expresivas, diseño fluido y algoritmos genéricos',
-    'Una web trata de lo que sientes, no de lo que ves; cada interfaz tiene que ser única'
+    'Creatdor de web inmersivas, creativas, 3D en la web, microinteracciones, animaciones expresivas, diseño fluido (fluid design apple) y algoritmos genéricos',
+    'Un sition web debe hacerte sentir... cada interfaz tiene que ser única'
   ]
 }
 
@@ -19,10 +19,6 @@ export const sitesSpanish = {
   lab: {
     label: 'Laboratorio creativo',
     description: 'Laboratorio creativo de demos independientes de 3D, shaders y animación.'
-  },
-  demos: {
-    label: 'Demos',
-    description: 'Colección de demos.'
   }
 }
 

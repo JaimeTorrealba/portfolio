@@ -197,3 +197,7 @@
 
 1. Question this is a nuxt project, is this a MPA? or is still a SPA?
 2. Why there aren't any garden posts?
+
+## Migrate the demos subdomain repo into the portfolio as /demos — 2026-12-31 10:00
+
+1. [@/C:/Users/Jaime/Code/Projects/demos/] I got this repo, which is right now using a sub-domain, I would like to migrate it to this repo, so instead of having a link pointing to this subdomain the link on the menu point to another page called demos. it use very similar tech stack, let me know if you have questions (the idea is to delete the provided repo once is finished)

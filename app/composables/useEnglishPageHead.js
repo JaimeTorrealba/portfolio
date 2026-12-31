@@ -1,8 +1,8 @@
 import { useHead, useSeoMeta } from '#imports'
 import { site } from '#shared/profile'
 
-// The link-preview image: a Pointer's cover (its size is not known, so none is given), or
-// the site's portrait for the Garden list and Notes.
+// The link-preview image: a Pointer's cover or a demo's card (its size is not known, so
+// none is given), or the site's portrait for the lists and Notes.
 const getPreviewImageMeta = (image) =>
   image
     ? {
@@ -18,11 +18,12 @@ const getPreviewImageMeta = (image) =>
         twitterCard: 'summary'
       }
 
-// Garden pages are indexed in English only (docs/adr/0001), so the head always describes
-// the English copy, whatever the Reading language. Title, description, canonical and Open
-// Graph basics, rendered into the prerendered HTML. Page-scoped, so nothing follows the
-// visitor to other routes. `image` ({ path, alt }) is a Pointer's cover.
-export const useGardenPageHead = ({ path, title, description, ogType, image }) => {
+// The Garden and Demos pages are indexed in English only (docs/adr/0001), so the head
+// always describes the English copy, whatever the Reading language. Title, description,
+// canonical and Open Graph basics, rendered into the prerendered HTML. Page-scoped, so
+// nothing follows the visitor to other routes. `image` ({ path, alt }) is a Pointer's
+// cover or a demo's card.
+export const useEnglishPageHead = ({ path, title, description, ogType, image }) => {
   const pageUrl = `${site.url}${path}`
   const pageTitle = `${title} — ${site.name}`
 

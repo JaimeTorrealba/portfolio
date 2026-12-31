@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { createError, definePageMeta, queryCollection, useAsyncData, useRoute } from '#imports'
 import { isPointer, queryEveryLanguageCopy } from '#shared/garden'
 import { useReadingLanguage } from '@/composables/useReadingLanguage'
-import { useGardenPageHead } from '@/composables/useGardenPageHead'
+import { useEnglishPageHead } from '@/composables/useEnglishPageHead'
 import GardenEntryBody from '@/components/garden/GardenEntryBody.vue'
 import GardenPointer from '@/components/garden/GardenPointer.vue'
 
@@ -31,7 +31,7 @@ if (!entryCopies.value?.en) {
 // Search engines only get the English copy (docs/adr/0001). A Pointer's cover is its
 // link-preview image.
 const englishCopy = entryCopies.value.en
-useGardenPageHead({
+useEnglishPageHead({
   path: englishCopy.path,
   title: englishCopy.title,
   description: englishCopy.description,

@@ -2,8 +2,8 @@
 import { computed, onMounted } from 'vue'
 import { useI18n, useRoute } from '#imports'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
-import { useMainStore } from '@/stores'
-import { playGardenEnter } from '@/utils/homeGardenTransition.js'
+import { playPageEnter } from '@/utils/homeGardenTransition.js'
+import { usePageVeilStyles } from '@/composables/usePageVeilStyles'
 import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
 import SettingsMenu from '@/components/common/SettingsMenu.vue'
 
@@ -19,32 +19,22 @@ const isOnEntryPage = computed(() => route.name === 'garden-slug')
 const { t } = useI18n()
 
 // The home ↔ Garden transition (utils/homeGardenTransition.js): the frame rises out of
-// the #111 background on arrival from home and sinks back into it on the way there; with
-// reduced motion it only fades. No style at rest, so a direct visit renders untouched.
-const GARDEN_VEIL_DROP_PX = 12
-const store = useMainStore()
-const gardenVeilStyle = computed(() => {
-  if (store.gardenVeil === 0) return undefined
-  const gardenVeilDropPx = store.reducedMotion ? 0 : store.gardenVeil * GARDEN_VEIL_DROP_PX
-  return { opacity: 1 - store.gardenVeil, transform: `translateY(${gardenVeilDropPx}px)` }
-})
-// The settings menu sits outside the frame: a transform makes the frame the box its fixed
-// gear is placed in, so during the rise the gear would sit at the top right of the 70ch
-// column and then jump to the corner. It only fades with the frame.
-const settingsVeilStyle = computed(() =>
-  store.gardenVeil === 0 ? undefined : { opacity: 1 - store.gardenVeil }
-)
-onMounted(playGardenEnter)
+// the #111 background on arrival from home and sinks back into it on the way there. The
+// settings menu sits outside the frame and only fades: a transform makes the frame the box
+// its fixed gear is placed in, so during the rise the gear would sit at the top right of
+// the 70ch column and then jump to the corner.
+const { risingVeilStyle, fadingVeilStyle } = usePageVeilStyles()
+onMounted(playPageEnter)
 </script>
 
 <template>
   <div>
-    <div :class="READING_LANGUAGE_GATE_CLASS" :style="settingsVeilStyle">
+    <div :class="READING_LANGUAGE_GATE_CLASS" :style="fadingVeilStyle">
       <SettingsMenu :options="['readingLanguage']">
         <template #readingLanguage><ReadingLanguageToggle /></template>
       </SettingsMenu>
     </div>
-    <div :class="['garden', READING_LANGUAGE_GATE_CLASS]" :style="gardenVeilStyle">
+    <div :class="['garden', READING_LANGUAGE_GATE_CLASS]" :style="risingVeilStyle">
       <header class="garden__header">
         <nav class="garden__nav" :aria-label="t('garden.navLabel')">
           <NuxtLink v-if="isOnEntryPage" to="/garden">

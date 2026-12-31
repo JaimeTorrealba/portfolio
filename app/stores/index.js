@@ -43,11 +43,12 @@ export const useMainStore = defineStore('main', () => {
   // hides the whole view; fogDarkening then turns it to #111. Both outlive the scene on
   // purpose: a scene rebuilt after the Garden starts behind the dark fog, which clears.
   // screenVeil covers the home page in #111 (pages/index.vue): the hand-off to the
-  // Garden's exact #111. gardenVeil fades the Garden frame out (layouts/garden.vue).
+  // Garden's exact #111. pageVeil fades the Garden or Demos frame out (layouts/garden.vue,
+  // layouts/demos.vue).
   const fogCover = ref(0)
   const fogDarkening = ref(0)
   const screenVeil = ref(0)
-  const gardenVeil = ref(0)
+  const pageVeil = ref(0)
   // Hides the menu (theMenu.vue) once the fog covers the view on the way to the Garden.
   const isLeavingHome = ref(false)
 
@@ -128,7 +129,7 @@ export const useMainStore = defineStore('main', () => {
     fogCover,
     fogDarkening,
     screenVeil,
-    gardenVeil,
+    pageVeil,
     isLeavingHome,
     tierOverride,
     setTierOverride,

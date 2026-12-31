@@ -10,8 +10,10 @@ import {
   getResourceLanguageSuffix
 } from '#shared/gardenEntryEnglishText'
 import {
+  DEMOS_PAGE_URL,
   GARDEN_PAGE_URL,
   HOME_PAGE_URL,
+  demoListItems,
   currentExperiences,
   currentRolesText,
   joinPlainTextBlocks,
@@ -139,6 +141,11 @@ Jaime's digital garden at ${GARDEN_PAGE_URL}. Every Entry is either a Note, read
 
 ${gardenEntries.map(toGardenEntryDetails).join('\n\n')}`
       : null,
+    `## Demos
+
+Jaime's real-time 3D demos at ${DEMOS_PAGE_URL}, each on its own page.
+
+${demoListItems}`,
     `## Profiles and contact
 
 ${[...Object.values(socials), ...Object.values(sites)]
@@ -152,7 +159,7 @@ ${[...Object.values(socials), ...Object.values(sites)]
 - Built with Nuxt (Vue.js), prerendered as static HTML and hosted on Netlify.
 - The home screen is a real-time 3D scene made with TresJS and Three.js (WebGPU renderer with TSL node materials): a first-person walk at night down a lane between two stands of wind-blown grass, with trees passing by, drifting mist, fireflies, a moon, a cloudy sky and fog. A spotlight follows the pointer, the camera sways with a walking gait, and depth of field and film grain are applied in post-processing.
 - The scene adapts its detail to the visitor's GPU, and respects the reduced-motion preference: the scene stops animating, text animations are skipped and the footsteps sound is disabled.
-- The home screen's text lives in two cards opened from the menu (About me, Experience), which also links to the Garden (${GARDEN_PAGE_URL}), ${sites.lab.label} and ${sites.demos.label}; see ${site.url}/index.md for all of it in reading order.`,
+- The home screen's text lives in two cards opened from the menu (About me, Experience), which also links to the Garden (${GARDEN_PAGE_URL}), the Demos (${DEMOS_PAGE_URL}) and ${sites.lab.label}; see ${site.url}/index.md for all of it in reading order.`,
     `## Frequently asked questions
 
 ${buildFaq(gardenEntries)

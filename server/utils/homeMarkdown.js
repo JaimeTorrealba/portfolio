@@ -5,8 +5,10 @@
 import { site, person, socials, sites, experiences } from '#shared/profile'
 import { getGardenEntryLink } from '#shared/gardenEntryEnglishText'
 import {
+  DEMOS_PAGE_URL,
   GARDEN_PAGE_URL,
   HOME_PAGE_URL,
+  demosForPlainText,
   describeGardenEntry,
   joinPlainTextBlocks,
   toPlainTextSentence
@@ -27,6 +29,15 @@ The Garden's Entries are not shown on the home screen; they are listed at [${GAR
 ${gardenEntries.map(toNumberedGardenEntry).join('\n')}`
     : null
 
+const toNumberedDemo = (demo, index) =>
+  `${index + 1}. **[${demo.title}](${demo.url})**: ${toPlainTextSentence(demo.description)}`
+
+const buildDemosSection = () => `## Demos
+
+The demos are not shown on the home screen; they are listed at [${DEMOS_PAGE_URL}](${DEMOS_PAGE_URL}), each one a real-time 3D scene on its own page.
+
+${demosForPlainText.map(toNumberedDemo).join('\n')}`
+
 export const buildHomeMarkdown = (gardenEntries) =>
   joinPlainTextBlocks([
     `---
@@ -39,7 +50,7 @@ language: ${site.language}
     `> Markdown version of ${HOME_PAGE_URL}, the portfolio of ${person.name}. It lists every piece of text on the home screen in reading order and explains what each element is. Full profile: ${site.url}/llms-full.txt.`,
     `## How the page works
 
-The home screen is not a scrolling page. It is a full-screen, real-time 3D night scene: a first-person walk down a lane between tall grass, with trees passing by, mist, fireflies, a moon and a cloudy sky. A loading screen is shown while the scene loads. Then the menu appears at the bottom centre: two buttons, a link to the Garden and two external links. Each button opens a glass card over the scene, and the card's close button (×, top-left corner) closes it and brings the menu back. A round gear button in the top-right corner opens a settings menu whose options fan out around it: an EN / ES switch for the reading language, and a sound button that plays or mutes a looping footsteps sound (left out when the visitor prefers reduced motion).`,
+The home screen is not a scrolling page. It is a full-screen, real-time 3D night scene: a first-person walk down a lane between tall grass, with trees passing by, mist, fireflies, a moon and a cloudy sky. A loading screen is shown while the scene loads. Then the menu appears at the bottom centre: two buttons, links to the Garden and the Demos, and an external link. Each button opens a glass card over the scene, and the card's close button (×, top-left corner) closes it and brings the menu back. A round gear button in the top-right corner opens a settings menu whose options fan out around it: an EN / ES switch for the reading language, and a sound button that plays or mutes a looping footsteps sound (left out when the visitor prefers reduced motion).`,
     `## Loading screen
 
 A dark screen with a small emblem in the centre, surrounded by three rings of slowly rotating text:
@@ -58,6 +69,7 @@ ${Object.values(sites)
       `- **${ownSite.label}** (external-link icon): opens [${ownSite.url}](${ownSite.url}) in a new tab. ${ownSite.description}`
   )
   .join('\n')}
+- **Demos**: goes to the Demos at [${DEMOS_PAGE_URL}](${DEMOS_PAGE_URL}) in the same tab: Jaime's real-time 3D demos.
 - Sound button (icon only): labelled "Unmute" while muted and "Mute" while the footsteps play.`,
     `## About me card
 
@@ -76,6 +88,7 @@ ${Object.values(socials)
   )
   .join('\n')}`,
     buildGardenSection(gardenEntries),
+    buildDemosSection(),
     `## Experience card
 
 Title: **Experience**. Each entry shows the company logo, company name, period, a one-line description and a role badge. Most recent first.

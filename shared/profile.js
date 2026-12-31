@@ -17,9 +17,9 @@ export const site = {
   twitter: '@jaimebboyjt',
   // When the home page's content last changed (YYYY-MM-DD). The sitemap's <lastmod> for
   // `/` reads it, so bump it with any edit to the bio, socials or experiences, and when a
-  // Garden Entry is added, removed or its title or description changes: the hidden
-  // accessible layer and the Markdown twin of the home page list every Entry.
-  updated: '2026-12-29',
+  // Garden Entry or a demo (shared/demos.ts) is added, removed or its title or description
+  // changes: the hidden accessible layer and the Markdown twin of the home page list them all.
+  updated: '2026-12-31',
   image: {
     path: '/img/Foto_Perfil.webp',
     width: 547,
@@ -61,16 +61,13 @@ export const socials = {
 }
 
 // Jaime's own sites, linked straight from the menu (theMenu.vue); each opens in a new tab.
+// The Demos used to be one of them (demos.jaimetorrealba.com); they are pages of this site
+// now (shared/demos.ts).
 export const sites = {
   lab: {
     label: 'Creative lab',
     url: 'https://lab.jaimetorrealba.com/',
     description: 'Creative lab of standalone 3D, shader and animation demos.'
-  },
-  demos: {
-    label: 'Demos',
-    url: 'https://demos.jaimetorrealba.com/',
-    description: 'Collection of demos.'
   }
 }
 
