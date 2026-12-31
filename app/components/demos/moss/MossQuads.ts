@@ -1,5 +1,6 @@
 import { Fn, If, instanceIndex, int, Return, select, storage, uint } from 'three/tsl'
 import type { Node, StorageBufferNode } from 'three/webgpu'
+import { writeQuadIndices } from '../snow/QuadIndices'
 import { atomicAddUint, createIntStorage } from '../snow/TslShims'
 import { splitCellIndex } from './MossField'
 import { MAX_CELLS, type MossGrid } from './MossGrid'
@@ -83,14 +84,6 @@ export const createQuadStitching = (
       Return()
     })
 
-    const next = first.toVar()
-    for (const quad of quads) {
-      If(quad.isNeeded, () => {
-        quad.corners.forEach((vertex, offset) =>
-          indices.element(next.add(uint(offset))).assign(vertex.toUint())
-        )
-        next.addAssign(uint(6))
-      })
-    }
+    writeQuadIndices(indices, first, quads)
   })().compute(MAX_CELLS)
 }

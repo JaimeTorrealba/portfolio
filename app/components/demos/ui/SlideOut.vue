@@ -186,26 +186,24 @@ const onDialogClick = (event: MouseEvent) => {
 
 /* Fade instead of slide. The !important outranks base.css's global reduced-motion rule,
    which would cut the fade. */
-@media (prefers-reduced-motion: reduce) {
-  .slide-out {
+:global(html.motion-reduced) .slide-out {
+  transform: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    display 200ms allow-discrete,
+    overlay 200ms allow-discrete !important;
+}
+
+:global(html.motion-reduced) .slide-out[open] {
+  transform: none;
+  opacity: 1;
+}
+
+@starting-style {
+  :global(html.motion-reduced) .slide-out[open] {
     transform: none;
     opacity: 0;
-    transition:
-      opacity 200ms ease-out,
-      display 200ms allow-discrete,
-      overlay 200ms allow-discrete !important;
-  }
-
-  .slide-out[open] {
-    transform: none;
-    opacity: 1;
-  }
-
-  @starting-style {
-    .slide-out[open] {
-      transform: none;
-      opacity: 0;
-    }
   }
 }
 </style>

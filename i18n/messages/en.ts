@@ -34,6 +34,13 @@ export default {
     open: 'Settings'
   },
 
+  // The settings menu option that pauses every animation on the site (reduced motion), and
+  // plays them again. Accessible names: the button only shows an icon.
+  motion: {
+    pause: 'Pause animations',
+    play: 'Play animations'
+  },
+
   // The cookie banner (CookieBanner.vue) and the settings menu option that reopens it.
   cookies: {
     // The banner's accessible name.

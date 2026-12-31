@@ -18,6 +18,7 @@ import {
 } from 'three/tsl'
 import { IndirectStorageBufferAttribute, StorageBufferAttribute, type Node } from 'three/webgpu'
 import { MAX_CELLS, type SnowGrid } from './SnowGrid'
+import { writeQuadIndices } from './QuadIndices'
 import { cellIndexOf } from './SnowSplat'
 import { atomicAddUint, atomicLoadUint, createIntStorage } from './TslShims'
 
@@ -214,15 +215,7 @@ export const createSnowMesher = (grid: SnowGrid) => {
       Return()
     })
 
-    const next = first.toVar()
-    for (const quad of quads) {
-      If(quad.isNeeded, () => {
-        quad.corners.forEach((vertex, offset) =>
-          indices.element(next.add(uint(offset))).assign(vertex.toUint())
-        )
-        next.addAssign(uint(6))
-      })
-    }
+    writeQuadIndices(indices, first, quads)
   })().compute(MAX_CELLS)
 
   const handIndexCountToDraw = Fn(() => {

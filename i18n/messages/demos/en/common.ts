@@ -19,10 +19,7 @@ export default {
     // demo's title, {position} and {count} are numbers ("Snow, 3 of 4").
     slideLabel: '{title}, {position} of {count}',
     // Stands in for {title} when a card has none.
-    untitledSlide: 'Image {position}',
-    // The button that stops and restarts the rotation.
-    pause: 'Pause',
-    play: 'Play'
+    untitledSlide: 'Image {position}'
   },
   // The info button at the bottom right of a demo page and the panel it opens.
   aboutLabel: 'About this demo',

@@ -108,6 +108,19 @@ const disposeSceneBeforeRenderer = () => {
 }
 onBeforeUnmount(disposeSceneBeforeRenderer)
 
+// Play after a still frame (the settings menu's Pause / Play, the #debug pane, the OS
+// setting). TresJS 5.13 only draws while it has frames queued, and switching the render
+// mode from 'on-demand' to 'always' queues none: once the still frame has been drawn the
+// loop would never draw again. So queue one while the canvas is still on-demand (sync
+// flush: before the render-mode prop updates); 'always' then keeps it going.
+watch(
+  () => store.staticScene,
+  (isStaticScene) => {
+    if (!isStaticScene) tresContext?.renderer.invalidate()
+  },
+  { flush: 'sync' }
+)
+
 const showDebug = ref(false)
 onMounted(() => {
   // Never trap a visitor behind the loader if a child never resolves.

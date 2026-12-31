@@ -307,3 +307,19 @@
 
 ### Card loading
 **Answer:** Card-shaped placeholder (burnt-brown slot with the card's name and a slow pulse; the real card fades in when its scene is ready)
+
+## Look like we have a misunderstanding, I want the background the original demos has; Home link and settings floating — 2026-12-31 22:33
+
+### Look of the /demos index
+**Answer:** The old demos site's look: the GridScan background behind a centred carousel, with the Home link and the settings gear floating. Replaces "Look of the /demos index: Match the portfolio" (Migrate the demos subdomain repo into the portfolio as /demos — 2026-12-31 10:00).
+
+## Hide the moss demo; move the carousel pause into settings as a site-wide motion toggle — 2026-12-31 23:59
+
+### Carousel pause
+**Answer:** No Pause button on the carousel. The Pause / Play option lives in the settings menu and works as reduced motion for the whole site (home scene, carousel, GridScan background, CSS animations). Its first state follows the OS setting. Replaces "Carousel: Pause button + quiet" (Fix the /audit-all top issues — 2026-12-31 23:59); the carousel still stops on keyboard focus, hover and touch.
+
+## are this settings on localStorage or sessionStorage? — 2026-12-31 23:05
+
+### Where settings are stored
+**Answer:** All in localStorage: move the sound choice and the #debug GPU tier override from sessionStorage to localStorage, next to motion, reading language and cookie consent.
+**Why:** They all should be in the same place.

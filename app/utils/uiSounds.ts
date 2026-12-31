@@ -28,8 +28,13 @@ const playHoverSound = createUISound(scifiHoverUrl)
 export const playCardOpenSound = createUISound(scifiDragStartUrl)
 export const playCardCloseSound = createUISound(scifiDropUrl)
 
-// UI sounds stay silent unless the visitor chose the full experience or unmuted.
-export const isUISoundOn = () => useMainStore().soundPreference === 'on'
+// UI sounds stay silent unless the visitor chose the full experience or unmuted, and while
+// motion is paused (the settings menu's Pause option or the OS setting): a paused home is
+// silent, like the walking sound and the music in SoundToggle.vue.
+export const isUISoundOn = () => {
+  const store = useMainStore()
+  return store.soundPreference === 'on' && !store.reducedMotion
+}
 
 // For @pointerenter on the menu buttons and the social links. Mouse only: on touch,
 // pointerenter fires with the tap, which already opens the card or the link.

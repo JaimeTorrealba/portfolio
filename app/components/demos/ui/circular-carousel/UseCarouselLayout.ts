@@ -1,4 +1,6 @@
-import { computed, onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
+import { computed, type Ref } from 'vue'
+import { useMounted } from '@vueuse/core'
+import { useMainStore } from '@/stores'
 import { clamp, INTRO_LENGTH, OVERLAP, PRESETS, TILES } from './CarouselMath'
 import type {
   CarouselSettings,
@@ -9,20 +11,12 @@ import type {
   Tile
 } from './CarouselTypes'
 
+// Reduced motion as the store sees it: the OS setting, or the settings menu's Pause / Play
+// option, live. False until mounted, so the first render matches the prerendered HTML.
 export const usePrefersReducedMotion = () => {
-  const reduced = ref(false)
-  let reducedQuery: MediaQueryList | undefined
-  const updateReduced = () => {
-    reduced.value = Boolean(reducedQuery?.matches)
-  }
-  onMounted(() => {
-    reducedQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)')
-    if (!reducedQuery) return
-    updateReduced()
-    reducedQuery.addEventListener?.('change', updateReduced)
-  })
-  onBeforeUnmount(() => reducedQuery?.removeEventListener?.('change', updateReduced))
-  return reduced
+  const store = useMainStore()
+  const isMounted = useMounted()
+  return computed(() => isMounted.value && store.reducedMotion)
 }
 
 const buildCardTiles = (curved: number, size: number, radius: number, inward: boolean, axis: 'x' | 'y'): Tile[] => {

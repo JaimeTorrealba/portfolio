@@ -11,7 +11,7 @@ import { useCarouselInput } from './UseCarouselInput'
 import { useShownItems, watchItemSources } from './UseCarouselItems'
 import { useCarouselLabels } from './UseCarouselLabels'
 import { useCarouselLayout, usePrefersReducedMotion } from './UseCarouselLayout'
-import { useCarouselPause } from './UseCarouselPause'
+import { useCarouselFocusHold } from './UseCarouselFocusHold'
 
 const props = withDefaults(defineProps<CircularCarouselProps>(), {
   preset: 'cylinder',
@@ -52,7 +52,7 @@ const dragSign = computed(() => (layout.value.inward ? -1 : 1))
 const directionSign = computed(() => (props.direction === 'right' ? 1 : -1) * dragSign.value)
 const runtime = createCarouselRuntime(settings, directionSign.value)
 const { t, getSlideLabel, announcement, announceFrontItem } = useCarouselLabels(runtime, count)
-const { isPaused, togglePaused, holdOnKeyboardFocus, releaseOnFocusLeave } = useCarouselPause(runtime)
+const { holdOnKeyboardFocus, releaseOnFocusLeave } = useCarouselFocusHold(runtime)
 
 const ready = ref(false)
 const active = ref(0)
@@ -222,25 +222,9 @@ const rootStyle = computed(() => ({
         <span>{{ String(count).padStart(2, '0') }}</span>
       </span>
     </div>
-    <!-- Holds the autoplay until pressed again (UseCarouselPause.ts). Gone when there is no
-         autoplay, as under reduced motion. Its pointerdown stops here, so it never starts a drag. -->
-    <button
-      v-if="settings.autoplay !== 'off'"
-      type="button"
-      class="circular-carousel__pause"
-      @pointerdown.stop
-      @click.stop="togglePaused"
-    >
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-        <path v-if="isPaused" d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
-        <path v-else d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
-      </svg>
-      <span>{{ isPaused ? t('demos.carousel.play') : t('demos.carousel.pause') }}</span>
-    </button>
     <div class="circular-carousel__live" aria-live="polite" aria-atomic="true">{{ announcement }}</div>
   </div>
 </template>
 
 <style src="./CircularCarousel.css"></style>
 <style src="./CircularCarouselCardTitle.css"></style>
-<style src="./CircularCarouselPause.css"></style>

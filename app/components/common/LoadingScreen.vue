@@ -205,12 +205,10 @@ onMounted(async () => {
 /* The loader is in the prerendered HTML, so without this the rings would show at full
    opacity until the JS loads, then vanish and fade back in. Under reduced motion there is
    no fade, so they keep their normal opacity. */
-@media (prefers-reduced-motion: no-preference) {
-  .center-svg-inner,
-  .center-svg-second,
-  .center-svg-outer {
-    opacity: 0;
-  }
+html:not(.motion-reduced) .center-svg-inner,
+html:not(.motion-reduced) .center-svg-second,
+html:not(.motion-reduced) .center-svg-outer {
+  opacity: 0;
 }
 
 .center-svg-inner {

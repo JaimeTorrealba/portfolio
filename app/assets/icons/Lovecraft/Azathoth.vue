@@ -182,10 +182,8 @@ onMounted(() => {
 
 /* The icon is in the prerendered HTML, so without this it would show filled until the JS
    loads, then vanish to be drawn on. Under reduced motion there is no draw-on. */
-@media (prefers-reduced-motion: no-preference) {
-  .cls-1,
-  .cls-2 {
-    fill-opacity: 0;
-  }
+:global(html:not(.motion-reduced)) .cls-1,
+:global(html:not(.motion-reduced)) .cls-2 {
+  fill-opacity: 0;
 }
 </style>

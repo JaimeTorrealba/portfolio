@@ -26,6 +26,11 @@ export default {
     open: 'Ajustes'
   },
 
+  motion: {
+    pause: 'Pausar animaciones',
+    play: 'Reanudar animaciones'
+  },
+
   cookies: {
     label: 'Cookies',
     message: 'Este sitio usa cookies de Google Analytics para contar las visitas. Solo se guardan si las aceptas.',

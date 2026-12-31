@@ -21,7 +21,9 @@ export const DEMOS_PAGE_PATH = '/demos'
 export const demos: DemoListItem[] = [
   { slug: 'hair-mesh', image: '/demos/assets/cards/hair-mesh.webp' },
   { slug: 'magic-card', image: '/demos/assets/cards/magic-card.webp' },
-  { slug: 'moss' },
+  // Moss is hidden for now (unfinished): off the list, the sitemap, llms.txt and the
+  // prerender. Its page and messages are still there, so /demos/moss still loads by URL.
+  // { slug: 'moss' },
   { slug: 'snow', image: '/demos/assets/cards/snow.webp' }
 ]
 

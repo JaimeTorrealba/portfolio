@@ -1,13 +1,11 @@
 // Moving specular highlight: a CSS radial gradient clipped to part of the art (the
 // button's face), following the pointer through --lx / --ly. Pure CSS on
 // its own element: it never touches the SVG, so moving it never re-runs a filter.
-// Off under prefers-reduced-motion.
+// Off under reduced motion (the OS setting or the settings menu's Pause option);
+// red-button.css also hides it if motion is paused later.
+import { prefersReducedMotion } from '@/utils/motion'
 import { serializeCommands } from './rectWalker'
 import type { PathCommand } from './redButtonTypes'
-
-const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)'
-
-export const prefersReducedMotion = () => window.matchMedia(REDUCED_MOTION_QUERY).matches
 
 // clip-path: path() is resolved against the overlay's own box, which starts at -overflow.
 // Several command lists are joined into one even-odd path (outer + inner = a band).

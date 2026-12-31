@@ -179,7 +179,7 @@ export const useCarouselInput = ({ props, runtime, rootRef, shownItems, getActiv
 
   // Only keys pressed on the carousel itself: Enter or Space on its Pause button must not
   // also open the front demo. A key press means a keyboard user is here, so the drift holds
-  // until the focus leaves (UseCarouselPause.ts).
+  // until the focus leaves (UseCarouselFocusHold.ts).
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.target !== event.currentTarget) return
     state.focused = true

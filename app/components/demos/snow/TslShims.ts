@@ -11,9 +11,14 @@ type IntStorage = (value: StorageBufferAttribute, type: 'int', count: number) =>
 export const createIntStorage = (attribute: StorageBufferAttribute, count: number) =>
   (storage as unknown as IntStorage)(attribute, 'int', count)
 
-/** atomicAdd() on a uint counter, typed as the counter's previous value. */
+/**
+ * atomicAdd() on a uint counter, typed as the counter's previous value. Held in a variable
+ * so the add runs once: after three r186 an atomic node isn't cached, so every read of it
+ * (an If condition, then each write that uses the slot) would run the add again and
+ * reserve a new slot each time, scattering positions, normals and indices.
+ */
 export const atomicAddUint = (pointer: Node, value: Node<'uint'>) =>
-  atomicAdd(pointer, value) as unknown as Node<'uint'>
+  (atomicAdd(pointer, value) as unknown as Node<'uint'>).toVar()
 
 /** atomicLoad() on a uint counter, typed as its value. */
 export const atomicLoadUint = (pointer: Node) => atomicLoad(pointer) as unknown as Node<'uint'>

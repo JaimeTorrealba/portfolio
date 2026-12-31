@@ -28,8 +28,9 @@ const { t } = useI18n()
 <style scoped>
 .card-fullscreen-button {
   position: fixed;
-  top: 16px;
-  left: 16px;
+  /* Below the floating "All demos" link at the top left (layouts/demos.vue). */
+  top: calc(1rem + 2.25rem + 0.75rem);
+  left: 1rem;
   /* Above the overlay (1) and the expanded card (2) in ShowcaseCard's stacking context. */
   z-index: 3;
   display: inline-flex;

@@ -158,21 +158,21 @@ const onLeave = (el, done) => {
     -->
     <MenuButton
       v-if="showMenuButtons"
-      key="lab"
-      @pointerenter="playHoverSoundOnMouseEnter"
-      data-index="3"
-      :external-href="sitesInReadingLanguage.lab.url"
-    >
-      {{ sitesInReadingLanguage.lab.label }}
-    </MenuButton>
-    <MenuButton
-      v-if="showMenuButtons"
       key="demos"
       @pointerenter="playHoverSoundOnMouseEnter"
-      data-index="4"
+      data-index="3"
       :internal-href="DEMOS_PAGE_PATH"
     >
       {{ t('menu.demos') }}
+    </MenuButton>
+    <MenuButton
+      v-if="showMenuButtons"
+      key="lab"
+      @pointerenter="playHoverSoundOnMouseEnter"
+      data-index="4"
+      :external-href="sitesInReadingLanguage.lab.url"
+    >
+      {{ sitesInReadingLanguage.lab.label }}
     </MenuButton>
   </TransitionGroup>
 </template>

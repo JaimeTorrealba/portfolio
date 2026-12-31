@@ -85,22 +85,24 @@ p {
   border: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  /* `scroll-behavior: smooth !important` above needs an !important to beat it */
-  html,
-  body {
-    scroll-behavior: auto !important;
-  }
+/* Reduced motion: html.motion-reduced, set from the OS setting or the settings menu's Pause
+   option (shared/motionPreference.ts), instead of `@media (prefers-reduced-motion: reduce)`
+   so that Pause / Play reaches CSS too. Every component's reduced-motion rule hangs off it. */
 
-  /* Cuts every animation and transition. A component that keeps a gentle fade under reduced
-     motion (SettingsMenu, SlideOut) marks its own transition !important: its selector is
-     more specific than `*`, so it wins. */
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    transition-delay: 0ms !important;
-  }
+/* `scroll-behavior: smooth !important` above needs an !important to beat it */
+html.motion-reduced,
+html.motion-reduced body {
+  scroll-behavior: auto !important;
+}
+
+/* Cuts every animation and transition. A component that keeps a gentle fade under reduced
+   motion (SettingsMenu, SlideOut) marks its own transition !important: its selector is
+   more specific than `html.motion-reduced *`, so it wins. */
+html.motion-reduced *,
+html.motion-reduced *::before,
+html.motion-reduced *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
 }

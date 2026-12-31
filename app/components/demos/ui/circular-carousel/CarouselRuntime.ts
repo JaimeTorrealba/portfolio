@@ -9,7 +9,6 @@ const createCarouselState = (dir: number): CarouselState => ({
   press: null,
   drag: false,
   hover: false,
-  paused: false,
   focused: false,
   touching: false,
   pointer: { inside: false, x: 0, y: 0 },

@@ -3,6 +3,7 @@ import { computed, defineAsyncComponent, onUnmounted, watch } from 'vue'
 import { useMainStore } from '@/stores'
 import { READING_LANGUAGE_GATE_CLASS } from '#shared/readingLanguage'
 import { useHomePageHead } from '@/composables/useHomePageHead'
+import { useHomeAudio } from '@/composables/useHomeAudio'
 import { playFogClear } from '@/utils/framedPageTransition'
 import AccessibleContent from '@/components/AccessibleContent.vue'
 import LoadingScreen from '@/components/common/LoadingScreen.vue'
@@ -11,6 +12,7 @@ import SoundPrompt from '@/components/SoundPrompt.vue'
 import ReadingLanguageToggle from '@/components/common/ReadingLanguageToggle.vue'
 import SettingsMenu from '@/components/common/SettingsMenu.vue'
 import CookieSettingsOption from '@/components/common/CookieSettingsOption.vue'
+import MotionSettingsOption from '@/components/common/MotionSettingsOption.vue'
 
 // The page is prerendered, but the menu/cards and the WebGPU scene only make sense in a
 // browser (GSAP SplitText, three/webgpu). Loading them async inside <ClientOnly> keeps
@@ -22,13 +24,20 @@ const TheExperience = defineAsyncComponent(() => import('@/components/webgl/theE
 useHomePageHead()
 
 // Leaving `/` unmounts the scene, so coming back builds it again and the loader has to
-// wait for it again. The sound choice is kept for the session (see the store).
+// wait for it again. The sound choice is kept (localStorage, see the store).
 const store = useMainStore()
 onUnmounted(store.resetSceneReveal)
 
-// Reduced motion never plays the walking sound, so the menu has no sound option then.
+// The walking sound and music: off while motion is paused, back with Play.
+useHomeAudio()
+
+// Reduced motion never plays the walking sound, so the menu has no sound option then
+// (pausing with the motion option counts as reduced motion too). Motion goes last, so it
+// stays straight below the gear when pausing takes the sound option away.
 const homeSettingsOptions = computed(() =>
-  store.reducedMotion ? ['readingLanguage', 'cookies'] : ['readingLanguage', 'sound', 'cookies']
+  store.reducedMotion
+    ? ['readingLanguage', 'cookies', 'motion']
+    : ['readingLanguage', 'sound', 'cookies', 'motion']
 )
 
 // Back from the Garden, the rebuilt scene starts behind the dark fog; it clears as the
@@ -54,6 +63,7 @@ watch(
       <SettingsMenu :options="homeSettingsOptions">
         <template #readingLanguage><ReadingLanguageToggle /></template>
         <template #sound><SoundToggle /></template>
+        <template #motion><MotionSettingsOption /></template>
         <template #cookies><CookieSettingsOption /></template>
       </SettingsMenu>
     </div>

@@ -11,8 +11,11 @@ definePageMeta({ layout: 'demos' })
 useEnglishPageHead({
   path: DEMOS_PAGE_PATH,
   title: 'Demos',
+  // Moss is hidden for now (shared/demos.ts). With it back, the description was:
+  // "Jaime Torrealba's real-time 3D demos: snow and moss growing on any model, Magic: The
+  // Gathering cards with live 3D art, and hair rendering."
   description:
-    "Jaime Torrealba's real-time 3D demos: snow and moss growing on any model, Magic: The Gathering cards with live 3D art, and hair rendering.",
+    "Jaime Torrealba's real-time 3D demos: snow settling on any model, Magic: The Gathering cards with live 3D art, and hair rendering.",
   ogType: 'website'
 })
 
@@ -80,6 +83,12 @@ const openDemoAtIndex = (_item: unknown, index: number) => {
   max-width: 60ch;
   margin-bottom: 1.5rem;
   color: var(--text);
+}
+
+/* The layout centres the column (layouts/demos.vue); the cards take its full width. */
+.demos-list__grid,
+.demos-list__carousel {
+  align-self: stretch;
 }
 
 .demos-list__carousel {

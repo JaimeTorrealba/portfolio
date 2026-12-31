@@ -8,6 +8,7 @@ import {
   READING_LANGUAGE_LOCALES,
 } from './shared/readingLanguage'
 import { DEMOS_PAGE_PATH, DEMO_PATHS } from './shared/demos.ts'
+import { MOTION_PREFERENCE_HEAD_SCRIPT } from './shared/motionPreference.ts'
 
 // https://nuxt.com/docs/api/nuxt-config
 export default defineNuxtConfig({
@@ -86,7 +87,9 @@ export default defineNuxtConfig({
       // rendered (shared/readingLanguage.ts). Static, so it runs once per full page load and
       // never again on client-side navigation.
       style: [{ innerHTML: READING_LANGUAGE_GATE_STYLE }],
-      script: [{ innerHTML: READING_LANGUAGE_HEAD_SCRIPT }],
+      // The second one marks <html> as motion-reduced before first paint
+      // (shared/motionPreference.ts).
+      script: [{ innerHTML: READING_LANGUAGE_HEAD_SCRIPT }, { innerHTML: MOTION_PREFERENCE_HEAD_SCRIPT }],
     },
   },
 

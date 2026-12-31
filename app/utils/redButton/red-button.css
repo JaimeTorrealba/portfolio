@@ -207,18 +207,16 @@
   opacity: 0.6;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cf-btn {
-    transition: none;
-  }
+html.motion-reduced .cf-btn {
+  transition: none;
+}
 
-  .cf-btn__ember {
-    animation: none;
-  }
+html.motion-reduced .cf-btn__ember {
+  animation: none;
+}
 
-  .cf-btn__shine {
-    display: none;
-  }
+html.motion-reduced .cf-btn__shine {
+  display: none;
 }
 
 /* Fallback (no SVG lighting filters): a CSS-only plate with the same label. */

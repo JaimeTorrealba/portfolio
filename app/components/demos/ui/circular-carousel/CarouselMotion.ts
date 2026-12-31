@@ -75,12 +75,12 @@ const advanceParallax = (state: CarouselState, s: CarouselSettings, dt: number) 
   return Math.abs(aimYaw - state.yaw) > 0.01 || Math.abs(aimPitch - state.pitch) > 0.01
 }
 
-// Whether autoplay is on hold: the visitor paused it, has the keyboard focus or a finger on
-// it, hovers it with the mouse, drags it, or moved it a moment ago.
+// Whether autoplay is on hold: the visitor has the keyboard focus or a finger on it, hovers
+// it with the mouse, drags it, or moved it a moment ago. (Pausing in the settings menu turns
+// the autoplay off altogether, see UseCarouselLayout.ts.)
 export const isAutoplayHeld = (state: CarouselState, s: CarouselSettings, now: number) =>
   (s.pauseOnHover && state.hover) ||
   state.drag ||
-  state.paused ||
   state.focused ||
   state.touching ||
   now < state.holdUntil

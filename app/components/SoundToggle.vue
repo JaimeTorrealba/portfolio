@@ -1,104 +1,20 @@
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from '#imports'
 import { useMainStore } from '@/stores'
+import { isHomeAudioPlaying, pauseHomeAudio, startHomeAudio } from '@/utils/homeAudio'
 
 const store = useMainStore()
 const { t } = useI18n()
 
 // The sound option of the settings menu on the home page (SettingsMenu.vue styles the
-// button). It stays mounted while the menu is closed, so the audio keeps playing.
-//
-// Created on the first click rather than at load: the MP3 is large, and `new Audio()`
-// starts downloading straight away, even for visitors who never hear it.
-let walkingAudio = null
-const getWalkingAudio = () => {
-  if (!walkingAudio) {
-    walkingAudio = new Audio('/walking-sound.mp3')
-    walkingAudio.loop = true
-  }
-  return walkingAudio
-}
-
-// Background music sits under the walking sound. The track is long enough that it
-// plays once and ends instead of looping.
-const MUSIC_VOLUME = 0.35
-let musicAudio = null
-const getMusicAudio = () => {
-  if (!musicAudio) {
-    musicAudio = new Audio('/ambient-piano.mp3')
-    musicAudio.volume = MUSIC_VOLUME
-  }
-  return musicAudio
-}
-
-const playing = ref(false)
-
-// play() rejects when the browser blocks playback; keep the button showing the truth.
-// The music's own rejection is ignored: the walking sound drives the button state.
-const startWalkingAudio = () => {
-  playing.value = true
-  getWalkingAudio()
-    .play()
-    .catch(() => {
-      playing.value = false
-    })
-  getMusicAudio()
-    .play()
-    .catch(() => {})
-}
-
-const pauseAllAudio = () => {
-  walkingAudio?.pause()
-  musicAudio?.pause()
-  playing.value = false
-}
-
-// The click on "Full experience" is the user gesture browsers want before playing audio.
-// A sync watcher calls play() inside that click rather than after it, which Safari needs.
-watch(
-  () => store.soundPreference,
-  (preference, previous) => {
-    if (previous === null && preference === 'on') startWalkingAudio()
-  },
-  { flush: 'sync' }
-)
-
-const startAudioOnFirstClick = () => {
-  if (store.reducedMotion || store.soundPreference !== 'on') return
-  startWalkingAudio()
-}
-
-onMounted(() => {
-  // The loop is a walking sound: with the scene frozen there is nothing to be
-  // walking through, so never arm the autoplay under reduced motion.
-  if (store.reducedMotion) return
-  // Only a reload (or a return to `/`) with "on" already saved lands here: there was no
-  // click to play from, so wait for the first one.
-  if (store.soundPreference !== 'on') return
-  document.addEventListener('pointerdown', startAudioOnFirstClick, { once: true })
-})
-
-// The Audio objects are not in the DOM, so they would keep playing on other pages.
-onUnmounted(() => {
-  document.removeEventListener('pointerdown', startAudioOnFirstClick)
-  pauseAllAudio()
-})
-
-watch(
-  () => store.reducedMotion,
-  (reduce) => {
-    if (!reduce) return
-    pauseAllAudio()
-  }
-)
-
+// button). Only the button: the audio and when it plays live in utils/homeAudio.ts and
+// composables/useHomeAudio.ts, since this option leaves the menu while motion is paused.
 const toggle = () => {
-  if (playing.value) {
-    pauseAllAudio()
+  if (isHomeAudioPlaying.value) {
+    pauseHomeAudio()
     store.setSoundPreference('off')
   } else {
-    startWalkingAudio()
+    startHomeAudio()
     store.setSoundPreference('on')
   }
 }
@@ -110,12 +26,12 @@ const toggle = () => {
     @pointerdown.stop
     @click="toggle"
     class="sound-toggle"
-    :aria-label="t(playing ? 'sound.mute' : 'sound.unmute')"
+    :aria-label="t(isHomeAudioPlaying ? 'sound.mute' : 'sound.unmute')"
   >
     <svg
       aria-hidden="true"
       focusable="false"
-      v-if="playing"
+      v-if="isHomeAudioPlaying"
       xmlns="http://www.w3.org/2000/svg"
       width="18"
       height="18"

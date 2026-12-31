@@ -7,7 +7,7 @@ import { animateMenuButtonIn, animateMenuButtonOut } from '@/utils/menuTransitio
 import MenuButton from '@/components/common/MenuButton.vue'
 
 // The first thing a visitor sees, on top of the loading screen: whether to come in with
-// sound. Skipped when the session already has an answer (see the store). Behind the
+// sound. Skipped when the visitor already has an answer (see the store). Behind the
 // reading-language gate: it shows before a returning Spanish reader's choice is applied.
 const SOUND_CHOICES = [
   { preference: 'on', labelKey: 'sound.fullExperience' },

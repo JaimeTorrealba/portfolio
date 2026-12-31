@@ -1,7 +1,8 @@
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { defineStore, skipHydrate } from 'pinia'
 import { usePreferredReducedMotion } from '@vueuse/core'
 import type { TierResult } from 'detect-gpu'
+import { MOTION_PREFERENCE_STORAGE_KEY, readStoredMotionPreference } from '#shared/motionPreference'
 
 export type SoundPreference = 'on' | 'off'
 
@@ -10,33 +11,56 @@ export const useMainStore = defineStore('main', () => {
   const gpuTier = ref<TierResult | null>(null)
 
   const preferredMotion = usePreferredReducedMotion()
-  // null = follow the OS preference. The #debug pane writes a boolean here to
-  // force either state without touching system settings.
-  const motionOverride = ref<boolean | null>(null)
+  // null = follow the OS preference. The Pause / Play option of the settings menu and the
+  // #debug pane write a boolean here to force either state without touching system
+  // settings. Kept in localStorage (shared/motionPreference.ts), so a paused visitor stays
+  // paused on the next visit; skipHydrate for the same reason as the tier override below.
+  const storedMotion = import.meta.client ? readStoredMotionPreference() : null
+  const motionOverride = skipHydrate(ref<boolean | null>(storedMotion === null ? null : storedMotion === 'paused'))
+  const saveMotionOverride = (value: boolean | null) => {
+    try {
+      if (value === null) localStorage.removeItem(MOTION_PREFERENCE_STORAGE_KEY)
+      else localStorage.setItem(MOTION_PREFERENCE_STORAGE_KEY, value ? 'paused' : 'playing')
+    } catch {
+      // Storage blocked: the choice still holds until the tab closes.
+    }
+  }
   const reducedMotion = computed({
     get: () => motionOverride.value ?? preferredMotion.value === 'reduce',
     set: (value) => {
       motionOverride.value = value
+      saveMotionOverride(value)
     }
   })
   const followSystemMotion = () => {
     motionOverride.value = null
+    saveMotionOverride(null)
   }
 
   // 'on' | 'off' | null, from the sound choice screen (SoundPrompt.vue) and the sound
-  // toggle. Session-scoped like the tier override, and skipHydrate for the same reason.
+  // toggle. Kept in localStorage like every other setting, so a returning visitor isn't
+  // asked again; skipHydrate for the same reason as the tier override below.
   const SOUND_PREFERENCE_KEY = 'soundPreference'
-  const storedSound = import.meta.client ? sessionStorage.getItem(SOUND_PREFERENCE_KEY) : null
+  const storedSound = import.meta.client ? localStorage.getItem(SOUND_PREFERENCE_KEY) : null
   const soundPreference = skipHydrate(ref(storedSound as SoundPreference | null))
   const setSoundPreference = (value: SoundPreference) => {
     soundPreference.value = value
-    sessionStorage.setItem(SOUND_PREFERENCE_KEY, value)
+    localStorage.setItem(SOUND_PREFERENCE_KEY, value)
   }
-  // Reduced motion never plays the walking sound, so there is nothing to ask.
-  const soundChosen = computed(() => soundPreference.value !== null || reducedMotion.value)
+  // Reduced motion never plays the walking sound, so there is nothing to ask. Once the
+  // scene is revealed the question stays settled until `/` unmounts: a visitor who came in
+  // paused (no prompt, so no choice) and presses Play must not get the loading screen and
+  // the prompt back. The sound stays off for them until they unmute.
+  const hasRevealedScene = ref(false)
+  const soundChosen = computed(
+    () => soundPreference.value !== null || reducedMotion.value || hasRevealedScene.value
+  )
   // The loading screen stays up until the scene is ready and the visitor has chosen;
   // the menu only shows once it has lifted.
   const sceneRevealed = computed(() => finishLoading.value && soundChosen.value)
+  watch(sceneRevealed, (isSceneRevealed) => {
+    if (isSceneRevealed) hasRevealedScene.value = true
+  })
   // Set by LoadingScreen.vue near the end of its exit, so the menu enters as it clears
   // instead of while it is still on screen.
   const loaderAlmostGone = ref(false)
@@ -59,19 +83,20 @@ export const useMainStore = defineStore('main', () => {
   // loader plays again; soundPreference is left alone, so the choice is not asked twice.
   const resetSceneReveal = () => {
     finishLoading.value = false
+    hasRevealedScene.value = false
     loaderAlmostGone.value = false
     screenVeil.value = 0
     isLeavingHome.value = false
   }
 
   // null = use whatever detect-gpu reports. The #debug pane writes a tier here to see
-  // how the scene builds itself for another class of GPU. Session-scoped, so closing
-  // the tab drops back to the real device.
+  // how the scene builds itself for another class of GPU. Kept in localStorage like every
+  // other setting, so it lasts until the pane is set back to Auto.
   // The page is prerendered, so this also runs on the server, where there is no
-  // sessionStorage. skipHydrate stops the server's null from overwriting the value the
+  // localStorage. skipHydrate stops the server's null from overwriting the value the
   // client just read back.
   const TIER_OVERRIDE_KEY = 'debug:gpuTierOverride'
-  const storedOverride = import.meta.client ? sessionStorage.getItem(TIER_OVERRIDE_KEY) : null
+  const storedOverride = import.meta.client ? localStorage.getItem(TIER_OVERRIDE_KEY) : null
   const tierOverride = skipHydrate(ref(storedOverride === null ? null : Number(storedOverride)))
 
   let _gpuTierPromise: Promise<TierResult> | null = null
@@ -102,8 +127,8 @@ export const useMainStore = defineStore('main', () => {
   // boot, which is the point of the control, and sidesteps re-adding every pane folder to
   // the global Pane on remount. The #debug hash survives the reload.
   const setTierOverride = (value: number | null) => {
-    if (value === null) sessionStorage.removeItem(TIER_OVERRIDE_KEY)
-    else sessionStorage.setItem(TIER_OVERRIDE_KEY, String(value))
+    if (value === null) localStorage.removeItem(TIER_OVERRIDE_KEY)
+    else localStorage.setItem(TIER_OVERRIDE_KEY, String(value))
     window.location.reload()
   }
 

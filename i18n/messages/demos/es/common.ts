@@ -12,9 +12,7 @@ export default {
     roleDescription: 'carrusel',
     slideRoleDescription: 'diapositiva',
     slideLabel: '{title}, {position} de {count}',
-    untitledSlide: 'Imagen {position}',
-    pause: 'Pausar',
-    play: 'Reanudar'
+    untitledSlide: 'Imagen {position}'
   },
   aboutLabel: 'Sobre esta demo',
   closeLabel: 'Cerrar',

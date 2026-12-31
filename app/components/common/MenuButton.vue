@@ -106,10 +106,8 @@ defineExpose({ focus: () => buttonRef.value?.focus() })
   scale: 1.5;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .menu-btn__label {
-    transition: none;
-  }
+:global(html.motion-reduced) .menu-btn__label {
+  transition: none;
 }
 
 .menu-btn--wip {

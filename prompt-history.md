@@ -226,3 +226,24 @@
 ## Fix the /audit-all top issues (cookie consent, Magic Card keyboard, demo cards, h1, carousel, CSS) — 2026-12-31 23:59
 
 1. Top issues list from the audit, with: 1) cookie banner, analytics only after consent (Nuxt plugin ok) 2) fix Magic Card keyboard 3) convert demo cards to webp 4) dummy h1 on demo pages 5) propose options for the carousel 6) load the Magic Card cards separately, show each as soon as it loads 7) fix About button transition 8) fix reduced-motion rule 9) fix EN/ES contrast. The last 2 (loader blur, files over 250) should already be fixed.
+
+## Demos: GridScan background on the list, snow artifacts after the three upgrade — 2026-12-31 22:33
+
+1. Look like we have a misundertanding, I don't want this background I want the one the original demos has, can you add it please. Keep the Home link and the setting but as floating
+2. For some reason the snow demo appears broken, can you double check the code? it should work but look like a precision error is happening and the snow is not rendering correctly (it has artifacts)
+3. Nop the snow is still having problems open a chrome instance and check, we have this same problem on the original repo check on it's git history I guess. On the online version the snow render well: https://github.com/JaimeTorrealba/creative-demos
+
+## Hide the moss demo, move the carousel pause into settings as a site-wide motion toggle — 2026-12-31 23:59
+
+1. hide the moss demo for now (comment it I'll get back to it later) and put the pause button on the settings (the pause button should also stop the background animations it should match the reduce-motion)
+2. the All demos button (that appear on the demos) should go on the top left (follow the standard of the other buttons)
+3. standards we need standars, on the garden page we need the same glass pill looking for the home link. Why is a play/pause button on the `/garden`? delete it. On the home the new play/pause button is broken
+
+## Fix the Pause / Play option (home scene resume, sounds off when paused, hidden on demo pages) — 2026-12-31 23:05
+
+1. recently we add a play/pause button, on the home is broken. THe play/pause button should active the reduce-motion state, they should keep it in localstorage (or session storage I don't remember where we save the other settings files). no error on console but on the home all the animation are stopped now and the play/pause does nothing can you fix it? The idea is that if I pause on demos it should also pause on home (garden is excluded for now)
+2. 2 errors, first on the demos, the play/pause button should not appear hide it. Second if I am on the home, and the scene is pause, I expect all the sounds also be off (including the SFX hoverinf the menu items)
+3. there is an error. In some situations, if I press play then pause then play then pause (or similar combination) the scene is running, no sounds, but the SFX are still playing, this doesn't happen when loading
+4. are this settings on localStorage or sessionStorage?
+5. They all should be in the same place.... move sounds and GPU tier to localStorage
+6. One last move the creative lab link to the last position

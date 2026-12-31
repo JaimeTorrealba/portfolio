@@ -77,8 +77,11 @@ const isMotionReduced = computed(() => isMounted.value && store.reducedMotion)
   --settings-inset: 1rem;
   --settings-toggle-size: 2.25rem;
   --settings-option-size: 2.75rem;
-  /* From the gear's centre to each option's centre. */
-  --settings-radius: 3.75rem;
+  /* From the gear's centre to each option's centre, at least; more options push it out
+     (see .settings-menu__option). */
+  --settings-min-radius: 3.75rem;
+  /* The least space between two neighbouring options. */
+  --settings-option-gap: 0.35rem;
   --settings-glass-border: 1px solid rgba(255, 255, 255, 0.15);
   --settings-glass-background: rgba(255, 255, 255, 0.08);
   --settings-glass-hover: rgba(255, 255, 255, 0.18);
@@ -144,9 +147,18 @@ const isMotionReduced = computed(() => isMounted.value && store.reducedMotion)
 }
 
 /* A quarter circle from 180deg (left of the gear) to 90deg (below it), screen y pointing
-   down. One option alone sits on the left. */
+   down. One option alone sits on the left. The radius grows with the count so neighbours
+   never overlap: the chord between two of them (2r·sin(step/2)) is at least one option plus
+   the gap. Four options at the minimum radius would overlap by almost a third. */
 .settings-menu__option {
   --settings-angle-step: calc(90deg / max(var(--settings-option-count) - 1, 1));
+  --settings-radius: max(
+    var(--settings-min-radius),
+    calc(
+      (var(--settings-option-size) + var(--settings-option-gap)) /
+        (2 * sin(var(--settings-angle-step) / 2))
+    )
+  );
   --settings-angle: calc(180deg - var(--settings-angle-step) * var(--settings-option-index));
   --settings-open-translate: calc(cos(var(--settings-angle)) * var(--settings-radius))
     calc(sin(var(--settings-angle)) * var(--settings-radius));

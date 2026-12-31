@@ -227,14 +227,12 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .circular-carousel__stage,
-  .circular-carousel__reel {
-    transition: none;
-  }
+html.motion-reduced .circular-carousel__stage,
+html.motion-reduced .circular-carousel__reel {
+  transition: none;
+}
 
-  .circular-carousel__caption,
-  .circular-carousel__title {
-    animation: none;
-  }
+html.motion-reduced .circular-carousel__caption,
+html.motion-reduced .circular-carousel__title {
+  animation: none;
 }

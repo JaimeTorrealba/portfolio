@@ -105,8 +105,7 @@ export interface CarouselState {
   press: PointerPress | null
   drag: boolean
   hover: boolean
-  // Autoplay holds: the Pause button, keyboard focus inside, a finger on the carousel.
-  paused: boolean
+  // Autoplay holds: keyboard focus inside, a finger on the carousel.
   focused: boolean
   touching: boolean
   pointer: { inside: boolean; x: number; y: number }
