@@ -247,3 +247,6 @@
 4. are this settings on localStorage or sessionStorage?
 5. They all should be in the same place.... move sounds and GPU tier to localStorage
 6. One last move the creative lab link to the last position
+
+## Fix Netlify build: Blizzard.vue case mismatch in git — 2027-01-01 00:00
+1. The Netlify deploy errored: UNRESOLVED_IMPORT './Blizzard.vue' in app/components/demos/snow/SnowScene.vue (pasted Netlify diagnosis and build log)
